@@ -1,0 +1,285 @@
+# Rescue Drone Simulation: project plan
+
+## Goal (Karol's description, 2026-12-25)
+
+The drone receives a call: an approximate location (an area of X by Z) and what is wrong with the person. It decides by itself what to take. It flies there, searches, and finds a place to land or works from a hover, depending on the terrain (for example trees). Then it either leaves the help or reports the position and returns, or it takes the person to hospital (point B) and returns to base (point A).
+
+Effectiveness of the help comes first, speed second. The weights can be changed later.
+
+## Mission flow
+
+1. Call: area, description of the person's condition, weather.
+2. Decision before take-off: equipment and strategy (delivery or evacuation).
+3. Flight to the area.
+4. Search.
+5. Site assessment: landing, hover with a winch, or a drop nearby.
+6. Help: delivery and position report, or transport to hospital.
+7. Return to base.
+
+The plan can change at any moment: low battery, bad weather, or a condition different from the one in the call.
+
+## Starting scenarios (approved by Karol)
+
+Simplified for the simulation, not medical advice. They do not have to match real procedures exactly (Karol's decision).
+
+| Call | Equipment | Strategy |
+|---|---|---|
+| Lost, hypothermic, conscious | thermal blanket, radio, light | leave it, report the position, return |
+| Severe bleeding | dressings, radio | deliver as fast as possible, then decide on evacuation |
+| Leg injury, cannot walk | stretcher | evacuate to hospital |
+| Unconscious | stretcher | evacuate or call rescuers |
+
+## How we measure success
+
+- Karol's decision: the weight of time depends on the case. For severe bleeding a faster drone is better, even if it reaches slightly fewer people.
+- Karol's decision: there is no time limit. We measure how quickly help arrived. The mission reward comes only after completion, and it is larger the faster the help.
+- An uncompleted mission (collision, empty battery, wrong help) gives 0. The battery naturally ends the mission.
+- Proposed scoring: a fixed part for completion plus a bonus for speed. The bonus is larger for bleeding than for hypothermia. The weights are a setting that can be changed.
+- The end-only reward applies to the whole mission. Learning to fly and land (stages 3-4) needs small rewards along the way, because otherwise the drone rarely reaches a success it could learn from.
+- Main metric: percentage of missions completed with the right help.
+- Second metric: time from call to help. It decides between versions of similar effectiveness. We look at the whole distribution of times, not only the mean.
+- Safety: any collision with a person is a failed mission.
+- With 100 missions, a result of about 80% has an uncertainty of roughly 8 percentage points each way, so important comparisons use more missions.
+
+## Two versions of the project
+
+- Version 1 (stages 0-8): light drone only. Search, delivery of help, position report. A finished portfolio project.
+- Version 2 (stages 9-11): adds the heavy drone. Winch and stretcher, hospital, fully autonomous decision.
+
+## Two drones (approved by Karol 2026-12-25)
+
+| | Light | Heavy |
+|---|---|---|
+| Task | searches, delivers small equipment, reports the exact position | takes the person to hospital |
+| Strength | fast take-off and flight | payload |
+| When it flies | always first | when evacuation is needed |
+
+The heavy drone does not need to search, because it flies to the position reported by the light one. The dispatcher decides whether to send it immediately or wait for confirmation.
+
+## How we work (Karol's wishes)
+
+- Plan and definition first, then build step by step.
+- Understanding matters more than pace: what I am doing and why.
+- Karol writes part of the code himself and vibe-codes part. The split: he vibe-codes the visuals, and he understands the decisions, data and evaluation.
+- Blender: vibe coding through MCP (Karol's decision). We do not learn Blender from scratch; the basics come along the way.
+- The drone's learning must be visible live, in 3D.
+- The project should be as close as possible to real projects.
+- Pace: no fixed hours or deadlines. The project grows slowly, like AI Training Coach.
+- Theory comes only in the stage that needs it, not in advance (Karol's decision). Karol wants to learn RL and rewards:
+  - Stage 3: the RL loop, observation, action, reward, policy, gamma, PPO in brief, reward hacking (exercise: the drone gets points only for getting closer to the target; how will it exploit that?).
+  - Stage 4: sparse reward, small rewards along the way, learning from easy to hard.
+  - Stage 6: exploration versus exploitation.
+  - Stage 8: reward for the whole mission, completion versus speed.
+  - Stage 10: decisions under uncertainty.
+
+## Where we work (proposal)
+
+- Project on claude.ai: plan, decisions, theory, discussing results.
+- Claude Code in VS Code: code, tests, commits.
+- The GitHub repo connects them: `docs/plan.md` (main version of the plan from stage 0), `docs/journal.md` (what is done and what is next). `CLAUDE.md` (rules) and `.claude/` stay local and are not in the repo.
+
+## The cycle of every stage
+
+1. Question and success criterion (a number).
+2. Theory in a nutshell, only what is needed now.
+3. The simplest version that works.
+4. Experiment: predict first, then run. We change one thing at a time.
+5. Exam on 100 random trials the model has not seen.
+6. Short note (what works, what does not, why) and a commit.
+
+## Architecture: five separate parts
+
+1. Flying: motor control and flight to a point.
+2. Vision: camera and person detection.
+3. Search: which way to fly to find the person quickly.
+4. Mission: the order of actions (search, land, leave, return) and the reaction to a low battery.
+5. Decision: what to take and which strategy to choose. First an explicit rule table, then a comparison with a method that learns.
+
+We test each part separately, because otherwise we cannot tell what is breaking.
+
+## World: large, generated, varied
+
+Karol's decision: the places do not have to be real. A large world with varied cases matters more.
+
+- A generator creates the world: you give it a number (seed) and settings, and you get terrain. The same number always gives the same world, so errors can be reproduced.
+- Zones: meadow, forest, steep rocks, valley with a river, snow, buildings with the base and hospital.
+- The size grows with the stages: 100 m (learning to fly), 1 km (terrain and search), 4 km (full missions).
+- Training uses some world numbers, the exam uses others the drone has not seen.
+- Real mountains (Patscherkofel, Nordkette) as an optional exam at the end.
+- Measured 2026-12-25 on an ordinary CPU: a 4 x 4 km terrain with a 2 m grid computes as fast as a 200 m one. Trees slow it down: about 2400 times faster than real time without trees, about 300 times with 5 thousand trees, about 60 times with 20 thousand. Conclusion: trees with physics are placed only near the drone, the rest is a forest map.
+
+## Hard cases (Karol's list)
+
+First we test each one separately, then in combinations (for example fog and forest).
+
+| Case | Generator setting | What it tests |
+|---|---|---|
+| Narrow valley | valley width | flying close to walls, turning back |
+| Steep slope | gradient | whether landing is possible or a hover is needed |
+| Dense forest | trees per hectare | visibility of the person, collisions, dropping between trees |
+| Deep mud | ground type | recognising that flat does not mean safe to land on |
+| Steep peak | ridge sharpness, height | precise hover, little space |
+| Strong wind | strength and gusts | stability, battery use |
+| Fog | visibility range | searching with a weak camera |
+
+For later (Karol's decision: not now, but write it down): ski-lift cables and power lines; a wrong call (the person is outside the given area).
+
+## How learning is shown
+
+- Live 3D window: every few thousand steps training pauses and the drone shows a flight at normal speed.
+- Recordings from successive moments of learning side by side: before, during, after.
+- Live progress chart (TensorBoard).
+
+## Two 3D worlds from the same terrain
+
+- MuJoCo: physics and training. Fast, simpler look.
+- Blender: realistic images for learning vision. Slow, good-looking.
+
+How we connect them (Karol wants a good-looking Blender version linked to the simulation):
+
+1. Models from Blender to MuJoCo: drone, trees, person, base, hospital. The live window looks better, while simple shapes handle collisions.
+2. Flight from MuJoCo to Blender: we save the drone's position and rotation at every moment and replay them in Blender as a film.
+3. Images from Blender to YOLO: learning vision (stage 7).
+
+Physics and training stay in MuJoCo. Blender does not run in the training loop, because rendering is too slow.
+
+Rules for working with Blender through MCP:
+
+- The result is a script in the repo that creates the scene from scratch, not only a saved scene. This lets us generate many variants.
+- Save the file before every larger change, because the AI runs real code in Blender.
+- Karol decides what we randomise (light, weather, clothing, the person's pose, camera height) and checks the labels himself.
+
+## Stages
+
+### 0. Definition and setup
+
+- We do: project card (goal, scope, what we are NOT doing, success metrics), repository, environment.
+- You learn: how to narrow a problem, repo structure, uv, git.
+- Done when: the card is approved and an empty project runs on the laptop.
+
+### 1. World and physics
+
+- We do: a 3D drone in MuJoCo, manual motor control, first flights and crashes.
+- You learn: thrust, gravity, tilt; the difference between the world model and its state; the time step.
+- Yourself: experiments with thrust and tilt. AI: window and drawing.
+- Done when: you can predict what the drone will do after a change in thrust or tilt.
+
+### 2. A pilot without AI, and an exam
+
+- We do: a simple PID controller that holds altitude, and a 100-flight test.
+- You learn: feedback, baseline, success metric.
+- Yourself: the controller and the definition of a successful flight. AI: plots.
+- Done when: the PID has a numerical score to compare the AI with.
+
+### 3. First live learning
+
+- We do: the drone learns to hold altitude, and the 3D window regularly shows its progress.
+- You learn: observation, action, reward, policy, PPO, learning curve, training randomness, reward hacking.
+- Yourself: observation and reward. AI: live preview.
+- Done when: the error is below 10 cm in 95 out of 100 flights and you can compare the result with the PID.
+
+### 4. Flight to a point and landing
+
+- We do: 3D movement, flight to a target, landing on flat ground, then on a slope.
+- You learn: learning from easy to hard, control layers, reward design.
+- Done when: it reaches the target in 95 out of 100 trials and lands without tipping over in 90 out of 100.
+
+### 5. Large world and weather
+
+- We do: a world generator with zones, a distance sensor, wind. Option: real Tyrolean terrain from elevation data.
+- You learn: generating terrain from noise, collisions, noisy sensors, randomising conditions (domain randomization), splitting worlds into training and test sets.
+- Yourself: generator rules (where the forest is, where the rocks are). AI: textures and look.
+- Done when: flight without collision in 90 out of 100 trials on terrain outside the training set.
+
+### 6. Search
+
+- We do: the call as a probability map (where the person may be), battery, three methods: grid flight, Bayesian search (the map changes after every place viewed), and finally RL.
+- You learn: Bayes' theorem in practice, area search, fair comparison of methods.
+- Room for psychology: the map can reflect how lost people behave.
+- Done when: you know the percentage found and the time for each method. The winner stays, even if it is the grid.
+
+### 7. The drone's eyes
+
+- We do: scenes in Blender (people, snow, light, fog), a dataset with automatic labels, a YOLO detector.
+- You learn: synthetic data, what to randomise and why, precision, recall, mAP, the gap between simulation and reality.
+- Yourself: randomisation rules, label checks, evaluation on real photos. AI through MCP: models, materials, light, Blender scripts.
+- Done when: you know the score on scenes outside the training set and on real aerial photos.
+
+### 8. Delivery mission (end of version 1)
+
+- We do: connecting the parts; equipment choice from the rule table; choosing between landing, a drop or only the position; return to base; reaction to a low battery. At the end, the first film and README.
+- You learn: system integration, state machine, failure analysis.
+- Done when: you know the percentage of successful missions and the three most common causes of failure.
+
+### 9. Evacuation (version 2)
+
+- We do: a heavier drone, hover with a winch and stretcher above trees or a slope, transport to hospital, return to base.
+- You learn: how a load on a line changes flight, stability, retraining after changing the drone.
+- Simplifying assumption: the person is already secured in the stretcher. In a real operation someone has to do that.
+- Done when: transport without collision and without large swinging in 90 out of 100 trials.
+
+### 10. Dispatcher: the drone decides by itself
+
+- We do: the decision on equipment, strategy, and which drone flies and when, given an uncertain call; comparing the rule table with a learning method; an effectiveness versus speed slider.
+- You learn: decisions under uncertainty, cost function, explaining the model's decisions.
+- Option: an LLM agent turns a voice or text call into data for the drone and writes a report on the operation.
+- Done when: you know in which scenarios learning helps and in which rules are enough.
+
+### 11. Demo and portfolio
+
+- We do: a film of a full operation, a README with decisions and limitations, a comparison of experiments, a simple dashboard.
+- You learn: experiment tracking (MLflow), telling the story of a project.
+- Option for realism: a check in a simulator with the PX4 autopilot.
+
+The thresholds are starting values and may change after the first results. We set no deadlines; completing the stage is what counts.
+
+## Tools and when we need them
+
+| When | Tool | What for |
+|---|---|---|
+| Stage 0 | VS Code, Git, GitHub, uv, Python 3.12 | work and code versions |
+| Stage 1 | MuJoCo, NumPy, Matplotlib, Skydio X2 model from MuJoCo Menagerie | physics, 3D drone, plots |
+| Stage 3 | Gymnasium, Stable-Baselines3 (installs PyTorch), TensorBoard | learning and progress preview |
+| Stage 5 | NumPy, SciPy; option: rasterio and Tyrolean elevation data | world generator; real mountains |
+| Stage 7 | Blender 5.2 LTS, an MCP server for Blender, Ultralytics YOLO | synthetic data and vision |
+| Stage 9 | our own heavier drone model (MuJoCo, Blender) | evacuation |
+| Stage 10, option | Claude API | dispatcher agent |
+| Stage 11 | MLflow | comparing experiments |
+
+We do not install everything at once. Everything except the Claude API is free. The laptop (RTX 5060, 32 GB RAM) is enough for the plan. We skip Isaac Sim, because it officially requires 16 GB of VRAM.
+
+## Facts and sources (checked 2026-12-25)
+
+- Terrain: Land Tirol provides laser-scan data for free, in 1.25 km2 sheets, GeoTIFF: https://tirol.gv.at/sicherheit/geoinformationen-karten/freie-laserscandaten-und-orthofotos . We check the terms of use and source attribution before publishing.
+- Blender 5.2 LTS is supported until July 2028.
+- Ultralytics YOLO is licensed under AGPL-3.0: fine for a public, open repo; a closed product needs a paid licence.
+- Trial test: a simplified stage 3 (vertical movement only, no noise or wind) learned in about a minute on two CPU cores; 50 out of 50 test flights ended closer than 10 cm to the target, for 3 random seeds.
+- An hfield terrain works with this drone model in one scene.
+- The Skydio X2 model weighs 1.3 kg, so it suits version 1 but not carrying a person.
+- Evacuation realism: in October 2026 the first case of moving a wounded person by drone was reported (Ukraine, a 98 kg machine): https://uavcoach.com/ukraine-drone-medevac/ . Sources give different payloads, from about 70 to 130 kg.
+- Delivery realism: mountain rescuers in Bavaria are testing a drone that delivers up to 30 kg of equipment, also with a winch: https://www.bike-magazin.de/en/magazine/backgrounds/mountain-rescue-service-tests-dji-flycart-30-giant-drone-to-save-lives-in-mountain-accidents/
+- Search with a map of the missing person's behaviour (psychological profile), Glasgow: https://eprints.gla.ac.uk/306445/1/306445.pdf
+- Search with RL and a probability map, same group: https://arxiv.org/abs/2405.12800
+
+## What we are not doing (for now)
+
+A real drone, a drone swarm (two at most: light and heavy), one big network for everything, our own RL algorithm from scratch.
+
+## Link to the roadmap
+
+RL is in Phase 5, after deep learning. Until stage 4 we use ready-made PPO as a practical introduction. The maths track continues unchanged.
+
+## Open decisions
+
+- [x] Mission: described by Karol 2026-12-25 (Goal section)
+- [x] What counts as successful help: the right help arrived, no time limit; faster gives a larger reward
+- [ ] Weights: how many points for completion and how many for speed (set at stage 8)
+- [x] Split into a light and a heavy drone: approved by Karol 2026-12-25
+- [x] Split into versions 1 and 2: approved by Karol 2026-12-25. Evacuation to hospital is part of the project goal and is built second
+- [x] Starting scenarios: hypothermia, severe bleeding, leg injury, unconscious person
+- [x] Place: a large generated world, real mountains optional at the end
+- [x] List of hard cases the world must contain (7 items)
+- [x] Cables and wrong call: postponed
+- [ ] Which MCP server for Blender (chosen before stage 7, when we also check compatibility with the Blender version)
+- [x] Name: Rescue Drone Simulation (repo name: `autonomous-rescue-drone`, Karol's decision 2026-12-25)
+- [x] Time: no fixed number of hours, at our own pace

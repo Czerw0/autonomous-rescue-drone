@@ -1,0 +1,17 @@
+[project]
+name = "autonomous-rescue-drone"
+version = "0.1.0"
+description = "A simulated drone that finds people in the mountains, delivers help or evacuates them to hospital"
+readme = "README.md"
+authors = [
+    { name = "Karol Czerwiński" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+autonomous-rescue-drone = "autonomous_rescue_drone:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
