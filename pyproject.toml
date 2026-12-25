@@ -7,7 +7,9 @@ authors = [
     { name = "Karol Czerwiński" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "mujoco>=4.2.0",
+]
 
 [project.scripts]
 autonomous-rescue-drone = "autonomous_rescue_drone:main"

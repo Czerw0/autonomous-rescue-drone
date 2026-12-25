@@ -160,9 +160,9 @@ Rules for working with Blender through MCP:
 ### 1. World and physics
 
 - We do: a 3D drone in MuJoCo, manual motor control, first flights and crashes.
-- You learn: thrust, gravity, tilt; the difference between the world model and its state; the time step.
+- You learn: thrust, gravity, tilt; the difference between the world model and its state.
 - Yourself: experiments with thrust and tilt. AI: window and drawing.
-- Done when: you can predict what the drone will do after a change in thrust or tilt.
+- Done when: you can predict what the drone will do after a change in thrust or tilt. Test: 10 motor settings not tried before; a hit means all three are right (up or down, tilt direction, flight direction). Pass: 8 out of 10 (Karol's decision 2026-12-25).
 
 ### 2. A pilot without AI, and an exam
 
@@ -174,7 +174,7 @@ Rules for working with Blender through MCP:
 ### 3. First live learning
 
 - We do: the drone learns to hold altitude, and the 3D window regularly shows its progress.
-- You learn: observation, action, reward, policy, PPO, learning curve, training randomness, reward hacking.
+- You learn: the simulation time step (moved from stage 1, Karol's decision 2026-12-25), observation, action, reward, policy, PPO, learning curve, training randomness, reward hacking.
 - Yourself: observation and reward. AI: live preview.
 - Done when: the error is below 10 cm in 95 out of 100 flights and you can compare the result with the PID.
 
@@ -255,7 +255,7 @@ We do not install everything at once. Everything except the Claude API is free. 
 - Ultralytics YOLO is licensed under AGPL-3.0: fine for a public, open repo; a closed product needs a paid licence.
 - Trial test: a simplified stage 3 (vertical movement only, no noise or wind) learned in about a minute on two CPU cores; 50 out of 50 test flights ended closer than 10 cm to the target, for 3 random seeds.
 - An hfield terrain works with this drone model in one scene.
-- The Skydio X2 model weighs 1.3 kg, so it suits version 1 but not carrying a person.
+- The Skydio X2 model weighs 1.325 kg, so it suits version 1 but not carrying a person.
 - Evacuation realism: in October 2026 the first case of moving a wounded person by drone was reported (Ukraine, a 98 kg machine): https://uavcoach.com/ukraine-drone-medevac/ . Sources give different payloads, from about 70 to 130 kg.
 - Delivery realism: mountain rescuers in Bavaria are testing a drone that delivers up to 30 kg of equipment, also with a winch: https://www.bike-magazin.de/en/magazine/backgrounds/mountain-rescue-service-tests-dji-flycart-30-giant-drone-to-save-lives-in-mountain-accidents/
 - Search with a map of the missing person's behaviour (psychological profile), Glasgow: https://eprints.gla.ac.uk/306445/1/306445.pdf
@@ -280,6 +280,7 @@ RL is in Phase 5, after deep learning. Until stage 4 we use ready-made PPO as a 
 - [x] Place: a large generated world, real mountains optional at the end
 - [x] List of hard cases the world must contain (7 items)
 - [x] Cables and wrong call: postponed
+- [ ] Light drone model: Skydio X2 stays for stages 1-4. Before stage 5, test it with wind and a payload of about 1 kg, then keep it or choose a larger one, for example 5-10 kg (postponed by Karol 2026-12-25). A change means tuning the PID and training again
 - [ ] Which MCP server for Blender (chosen before stage 7, when we also check compatibility with the Blender version)
 - [x] Name: Rescue Drone Simulation (repo name: `autonomous-rescue-drone`, Karol's decision 2026-12-25)
 - [x] Time: no fixed number of hours, at our own pace

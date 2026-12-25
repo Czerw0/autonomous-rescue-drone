@@ -1,0 +1,208 @@
+{
+  "experiment": "s1_05_exam",
+  "seed": 1,
+  "hits": 5,
+  "pass_hits": 8,
+  "flights": [
+    {
+      "flight": 1,
+      "change_n": [
+        0.1,
+        0.08,
+        0.12,
+        0.1
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "fr",
+        "flight": "fr"
+      },
+      "truth": {
+        "height": "u",
+        "tilt": "fr",
+        "flight": "fr"
+      },
+      "hit": false
+    },
+    {
+      "flight": 2,
+      "change_n": [
+        0.1,
+        0.1,
+        0.08,
+        0.08
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "b",
+        "flight": "b"
+      },
+      "truth": {
+        "height": "u",
+        "tilt": "b",
+        "flight": "b"
+      },
+      "hit": false
+    },
+    {
+      "flight": 3,
+      "change_n": [
+        -0.02,
+        0.0,
+        -0.02,
+        0.0
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "l",
+        "flight": "l"
+      },
+      "truth": {
+        "height": "d",
+        "tilt": "l",
+        "flight": "l"
+      },
+      "hit": true
+    },
+    {
+      "flight": 4,
+      "change_n": [
+        -0.06,
+        -0.06,
+        -0.04,
+        -0.04
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "b",
+        "flight": "b"
+      },
+      "truth": {
+        "height": "d",
+        "tilt": "f",
+        "flight": "f"
+      },
+      "hit": false
+    },
+    {
+      "flight": 5,
+      "change_n": [
+        -0.02,
+        0.0,
+        0.0,
+        0.02
+      ],
+      "answer": {
+        "height": "u",
+        "tilt": "n",
+        "flight": "n"
+      },
+      "truth": {
+        "height": "d",
+        "tilt": "fl",
+        "flight": "fl"
+      },
+      "hit": false
+    },
+    {
+      "flight": 6,
+      "change_n": [
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "answer": {
+        "height": "u",
+        "tilt": "n",
+        "flight": "n"
+      },
+      "truth": {
+        "height": "u",
+        "tilt": "n",
+        "flight": "n"
+      },
+      "hit": true
+    },
+    {
+      "flight": 7,
+      "change_n": [
+        0.01,
+        0.01,
+        -0.01,
+        -0.01
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "b",
+        "flight": "b"
+      },
+      "truth": {
+        "height": "d",
+        "tilt": "b",
+        "flight": "b"
+      },
+      "hit": true
+    },
+    {
+      "flight": 8,
+      "change_n": [
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.05
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "n",
+        "flight": "n"
+      },
+      "truth": {
+        "height": "d",
+        "tilt": "n",
+        "flight": "n"
+      },
+      "hit": true
+    },
+    {
+      "flight": 9,
+      "change_n": [
+        -0.01,
+        0.01,
+        -0.01,
+        0.01
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "l",
+        "flight": "l"
+      },
+      "truth": {
+        "height": "d",
+        "tilt": "l",
+        "flight": "l"
+      },
+      "hit": true
+    },
+    {
+      "flight": 10,
+      "change_n": [
+        0.11,
+        0.09,
+        0.11,
+        0.09
+      ],
+      "answer": {
+        "height": "d",
+        "tilt": "r",
+        "flight": "r"
+      },
+      "truth": {
+        "height": "u",
+        "tilt": "r",
+        "flight": "r"
+      },
+      "hit": false
+    }
+  ]
+}
