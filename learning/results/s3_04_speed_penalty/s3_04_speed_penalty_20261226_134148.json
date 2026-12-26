@@ -1,0 +1,79 @@
+{
+ "experiment": "s3_04_speed_penalty",
+ "validation_seed": 31,
+ "training_steps": 49152,
+ "rows": [
+  {
+   "speed_weight": 0.0,
+   "training_seed": 0,
+   "successes": 100,
+   "median_time_to_target_s": 0.75,
+   "median_overshoot_m": 0.002,
+   "max_overshoot_m": 0.434
+  },
+  {
+   "speed_weight": 0.0,
+   "training_seed": 1,
+   "successes": 100,
+   "median_time_to_target_s": 0.65,
+   "median_overshoot_m": 0.086,
+   "max_overshoot_m": 0.702
+  },
+  {
+   "speed_weight": 0.0,
+   "training_seed": 2,
+   "successes": 100,
+   "median_time_to_target_s": 0.7,
+   "median_overshoot_m": 0.001,
+   "max_overshoot_m": 0.42
+  },
+  {
+   "speed_weight": 0.2,
+   "training_seed": 0,
+   "successes": 100,
+   "median_time_to_target_s": 1.0,
+   "median_overshoot_m": 0.004,
+   "max_overshoot_m": 0.181
+  },
+  {
+   "speed_weight": 0.2,
+   "training_seed": 1,
+   "successes": 100,
+   "median_time_to_target_s": 1.2,
+   "median_overshoot_m": 0.0,
+   "max_overshoot_m": 0.004
+  },
+  {
+   "speed_weight": 0.2,
+   "training_seed": 2,
+   "successes": 100,
+   "median_time_to_target_s": 1.5,
+   "median_overshoot_m": 0.0,
+   "max_overshoot_m": 0.002
+  },
+  {
+   "speed_weight": 5.0,
+   "training_seed": 0,
+   "successes": 0,
+   "median_time_to_target_s": 15.0,
+   "median_overshoot_m": 0.0,
+   "max_overshoot_m": 0.253
+  },
+  {
+   "speed_weight": 5.0,
+   "training_seed": 1,
+   "successes": 0,
+   "median_time_to_target_s": 15.0,
+   "median_overshoot_m": 0.0,
+   "max_overshoot_m": 0.24
+  },
+  {
+   "speed_weight": 5.0,
+   "training_seed": 2,
+   "successes": 4,
+   "median_time_to_target_s": 15.0,
+   "median_overshoot_m": 0.0,
+   "max_overshoot_m": 0.032
+  }
+ ]
+}

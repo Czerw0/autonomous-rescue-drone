@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **Stage:** 2, a pilot without AI
-- **Status:** done, confirmed by Karol 2026-12-26
-- **Next step:** open stage 3, first live learning, with `/start-stage 3`. The score to beat is 96 of 100 (`s2_07_final_exam`).
+- **Stage:** 3, first live learning
+- **Status:** criterion met 2026-12-26, waiting for Karol's confirmation
+- **Next step:** open stage 4, flight to a point and landing, with `/start-stage 4`. Known problem to solve there: overshoot of up to 0.8 m.
 
 ### Stage 0 checklist
 
@@ -19,6 +19,29 @@
 ## Log
 
 Newest entry first.
+
+### 2026-12-26: Stage 3, the network beats the PID
+
+- Gymnasium, Stable-Baselines3 and TensorBoard added through uv (PyTorch for the processor, enough for a network this small).
+- New folder `learning/` with the environment, scripts, results and saved networks. Described in `learning/README.md`. Trainings show progress in the terminal and a live 3D window (`live_preview.py`).
+- Karol wrote the observation and the reward. Claude wrote the rest of the environment, the training and exam scripts and the preview.
+- Karol's decisions: observation = error, vertical speed, last action; reward = −|error| − 0.2 · |speed|; full motor power for the network, as for the PID.
+
+| Experiment | Karol's prediction | Result |
+|---|---|---|
+| `s3_02_train`, seed 0, exact mass | none recorded | reaches the target after 8,192 decisions, without overshoot after 16,384; later faster, but with an overshoot |
+| `s3_03_exam`, seed 30, exact mass | none recorded | network 100 of 100 in 1.0 s, PD 100 of 100 in 3.5 s; largest overshoot of the network 0.86 m |
+| `s3_04_speed_penalty`, 3 trainings per weight | none recorded | weight 0.2: overshoot 0.00-0.18 m; weight 5: the drone does not reach the target |
+| `s3_05_payload`, seed 32, payload 0-1 kg | none recorded | 96, 70, 93 without the last action, 92, 94, 97 with it |
+| `s3_06_full_thrust`, seed 32 | none recorded | 100, 100, 100 |
+| `s3_07_final_exam`, seed 20, the flights of the stage 2 exam | none recorded | **networks 100, 100, 100, PID 96** |
+| `s3_08_decision_step`, decision every 0.05 / 0.1 / 0.25 / 0.5 s | irregular flight with rare decisions | correct: 100, 74, 0, 0 of 100 |
+
+- What works: the network is 2.5-3 times faster than the PID, also with an unknown payload.
+- What does not: it leaves an error of almost 1 cm, while the PID leaves none, and it sometimes overshoots, by 0.8 m at most.
+- Mistakes by Claude, corrected: the environment first allowed only half of the motor power, so heavy drones could not brake and hit the ground. The claim that a network without the third number must fail with a payload was wrong.
+- Not proven: that the last action helps. The difference comes mostly from one weak training.
+- Fine-tuning is prepared (`START_FROM` in `s3_06`), but not tested.
 
 ### 2026-12-26: Stage 2 done, PID controller and exam
 

@@ -179,6 +179,7 @@ Rules for working with Blender through MCP:
 - You learn: the simulation time step (moved from stage 1, Karol's decision 2026-12-25), observation, action, reward, policy, PPO, learning curve, training randomness, reward hacking.
 - Yourself: observation and reward. AI: live preview.
 - Done when: the error is below 10 cm in 95 out of 100 flights and you can compare the result with the PID.
+- Result (2026-12-26): three networks trained from different seeds each pass 100 of 100 flights of the stage 2 exam (`s3_07_final_exam`, seed 20, unknown payload 0-1 kg), PID 96. Observation: error, vertical speed, last action. Reward: −|error| − 0.2 · |speed|. Full motor power, a decision every 0.05 s.
 
 ### 4. Flight to a point and landing
 

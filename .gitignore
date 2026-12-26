@@ -225,3 +225,6 @@ __marimo__/
 # Claude Code (local only)
 .claude/
 CLAUDE.md
+
+# TensorBoard logs
+learning/runs/

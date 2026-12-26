@@ -330,3 +330,265 @@ Karol's tuning on the validation flights (Kp = 30, zone 1 m, one value changed a
 - Why down is harder: above the target the error is negative, so I first pushes **down**, up to about 5 N.
   A heavy payload needs up to about 10 N **up**. The drone drops 0.3 to 0.5 m below the target, and only there does I start to add up
   in the right direction. On the way up, I pushes in the right direction from the start.
+
+## Stage 3: first live learning
+
+### The reinforcement learning loop
+
+Nobody tells the network the right thrust. It tries, gets points, and does more of what brought more points.
+
+| Term | What it is | For our drone |
+|---|---|---|
+| observation | what the network sees at each step | chosen by Karol |
+| action | what the network can do | the thrust, the same for all four motors |
+| reward | points for each step | chosen by Karol |
+| policy | the network: observation in, action out | replaces the PID formula |
+| episode | one attempt from start to end | one 15 s flight |
+
+One step: the network sees the observation, chooses the action, MuJoCo computes the next state, the drone gets a reward.
+Then the loop repeats. It is the same feedback loop as in stage 2, only the formula is replaced by a network.
+
+Difference from supervised learning: there are no correct answers in the data. The network creates its own data by flying,
+and the reward only says how good the result was, not what should have been done.
+
+The network knows only what is in the observation. Anything missing there does not exist for it.
+
+### What makes a good observation
+
+- It must change with the situation. A number that is the same in every flight (such as Kp, Ki, Kd) carries no information.
+- It should describe **now**. Where the flight started does not matter any more: at the same height, with the same speed
+  and target, the right thrust is the same, wherever the drone came from.
+- Fewer, more useful numbers are easier to learn from.
+- Observation is what the network sees, action is what it sets. The motor thrust is an action.
+- Four separate motors would let the drone tilt and crash. In stage 3 it only flies up and down, so one thrust is enough.
+  Separate motors come back in stage 4.
+
+### Observation for stage 3, step 1 (exact mass)
+
+| Number | What it tells the network | Same role in PD |
+|---|---|---|
+| error = target − height | how far and in which direction | P |
+| vertical speed | whether to brake | D |
+
+- Speed 0 already means "standing still", so rest does not need its own number.
+- The error replaces two numbers, height and target. From 2 m to 3 m and from 6 m to 7 m the task is the same,
+  so the network learns it once and not separately for every height.
+
+### Reward
+
+- The reward is a number after every step. The network looks for behaviour with the largest **sum of rewards in the whole flight**.
+- It does not know our intention. It optimises exactly what we wrote down, not what we meant.
+- Finding a way to collect points without doing the task is called **reward hacking**.
+
+Exercise: +1 for every step in which the drone is closer to the target than one step before, otherwise 0.
+
+- Karol's exploit: creep towards the target forever. Moving 1 mm per step earns the same +1 as moving fast,
+  so creeping collects a point in all 1500 steps. An honest flight arrives in about 2 s, hovers, and earns only about 200 points.
+- Another exploit: swing around the target. Every approach earns points again, and moving away costs nothing.
+- The mistake: the reward pays for **approaching**, but we want the drone **to be at the target**.
+- Test for every reward: compare the sum of points for the flight we want and for the laziest or strangest flight we can imagine.
+  The good flight must win.
+
+### Designing the reward: Karol's idea and the simplest version
+
+Karol's idea: reward for being near the target, a time penalty that starts only after the time limit, and a large bonus
+with the end of the flight after 2-3 s within 5 cm of the target.
+
+- The network sees only the error and the speed. It does not see the time or how long it has already stayed at the target.
+  A reward that depends on something the network cannot see looks random to it. It would need extra observations.
+- A bonus only at the end is a **sparse reward**: a beginner that moves at random almost never earns it, so it learns little from it.
+  Small rewards at every step show the direction. The sparse bonus comes back in stage 4.
+- A penalty for distance at **every step** already contains the time penalty: every second away from the target costs points.
+
+Simplest version: **reward = −|error|** at every step. Sums for a flight that starts 1 m from the target (1500 steps, calculated):
+
+| Behaviour | Sum of rewards |
+|---|---|
+| flies there quickly and stays (like PD with 2 / 0 / 3) | about −150 |
+| creeps at a constant speed for the whole flight | about −750 |
+| swings 1 m up and down around the target | about −950 |
+| does not move | −1500 |
+
+The exam still uses the success rule from stage 2. The reward teaches, the success rule judges. They do not have to be the same.
+
+Karol's decision for step 1: **reward = −|error|**, observation = error and vertical speed.
+
+### Penalty or reward?
+
+- The network only compares sums of points. In a flight of fixed length, −|error| and 10 − |error| lead to the same best behaviour,
+  because every flight gets the same extra points.
+- The sign matters when the flight can **end early**:
+  - only penalties: ending early stops the losses, so the drone may learn to crash on purpose;
+  - only rewards: ending early stops the income, so the drone may delay finishing the task.
+- Rule of thumb: penalties push to finish quickly, rewards push to keep going. Holding a height is "keep going",
+  so if a crash ends the flight, use positive points for being near the target or a large penalty for the crash.
+
+### How PPO learns, in short
+
+1. The network flies with some randomness: it does not always choose the thrust it thinks is best, it tries values around it. This is **exploration**.
+2. After about 2000 decisions it checks which attempts gave more points than expected, and which gave fewer.
+3. It changes its weights a little: better attempts become more likely, worse ones less likely.
+4. It throws the old data away, collects new flights and repeats.
+
+PPO limits how much the network may change in one update. A too large change could destroy what it has already learned.
+
+- **gamma** (0.99) says how much future points count. A reward one decision later counts 0.99, a reward 100 decisions
+  (5 s) later about 0.37. With gamma 0 the drone would look only at the very next step.
+- **Learning curve**: the mean reward of a training flight over time. Here it is always negative, and closer to 0 is better.
+- The random **seed** sets the first weights and the random attempts. Another seed gives another training.
+
+Result of `learning/s3/s3_02_train.py` (seed 0, gamma 0.99, test flight from 3 m to 6 m):
+
+- Before training: the drone sinks slowly, from 3.0 to 2.5 m in 6 s. A new network gives an action close to 0, which is almost hover.
+- After 8192 decisions (about 27 flights): it reaches the target, but overshoots to 6.45 m and swings.
+- After 16384 decisions: it reaches 6.0 m without an overshoot and stays there.
+- Later it flies faster and faster. The last network is near the target after 1 s, but overshoots again, to 6.30 m.
+  The reward does not forbid an overshoot, it only counts distance from the target. Arriving sooner earns more than the overshoot costs.
+- The mean reward grew from about −480 to −44. It is a mean of the last 100 flights, so it reacts late:
+  the test flight was already good when the mean was still around −400.
+
+Result of `learning/s3/s3_03_exam.py` (step 1, exact mass, 100 new flights, seed 30):
+
+| Pilot | Successful flights | Median time to target | Median overshoot | Largest overshoot |
+|---|---|---|---|---|
+| PD (2 / 0 / 3) | 100 | 3.5 s | 0.00 m | 0.00 m |
+| network | 100 | **1.0 s** | 0.15 m | **0.86 m** |
+
+### Does a shorter flight or a stricter time limit reduce the overshoot?
+
+- The time limit is only in the exam. The network never sees it, so changing it does not change how the drone flies.
+- Test by Claude: 3 trainings with 5 s flights and 3 with 15 s flights. The largest overshoot was 0.45-0.58 m and 0.46-0.75 m.
+  With 3 trainings each, this is no clear difference. A time pressure rewards arriving fast, not braking.
+- The typical (median) overshoot changes between trainings from 0.00 to 0.15 m, with the same settings.
+  So a part of it is **training randomness**. One training is not enough to judge a setting.
+- To change the behaviour, change the reward.
+
+### Where should the speed penalty work?
+
+Karol's idea: penalise the speed only within 10 cm of the target.
+
+- The zone is 20 cm wide. At 4 m/s the drone crosses it in 0.05 s, which is one decision of the network.
+  The network gets the penalty at most once or misses it completely, and it comes too late to brake.
+- Crossing the zone faster means fewer steps with a penalty, so the penalty partly rewards the wrong behaviour.
+- A penalty everywhere, weight · |speed|, does not forbid fast flying: speed added up over time is the **distance flown**.
+  A direct flight of 3 m costs the same penalty, fast or slow. An overshoot of 0.5 m adds 1 m of extra way, there and back,
+  and only that costs more.
+
+Result of `learning/s3/s3_04_speed_penalty.py`, reward = −|error| − weight · |speed| (3 trainings per weight, validation seed 31):
+
+| Weight | Successful flights | Median time to target | Largest overshoot |
+|---|---|---|---|
+| 0 | 100, 100, 100 | 0.65-0.75 s | 0.42-0.70 m |
+| **0.2** | 100, 100, 100 | 1.0-1.5 s | **0.00-0.18 m** |
+| 5 | 0, 0, 4 | not reached in 15 s | (does not matter) |
+
+- Weight 0.2 almost removes the overshoot. The price is about half a second. It is still much faster than PD (about 3.5 s).
+- Weight 5: 1 m of way costs 100 points, and waiting 1 m from the target costs 20 points per second.
+  Flying pays off only after 5 s, and gamma makes such distant points count much less. So the drone does not fly to the target.
+- A side goal (calm flight) needs a small weight. If it is too large, it replaces the main goal.
+- The three trainings with the same weight differ, so compare weights, not single trainings.
+
+### Step 2: unknown payload, what must the network see?
+
+- With only error and speed, two drones hanging still 20 cm below the target look the same, with or without a payload.
+  The network must give both the same thrust, but they need different ones.
+- **Correction (2026-12-26):** this does not mean that a network with two numbers must fail. It can react very strongly to a small error.
+  This is like a PD with a huge Kp: the remaining error is payload · 9.81 / Kp, so with Kp = 500 a 1 kg payload costs only 2 cm.
+  In a trial by Claude (one training, 150,000 decisions) such a network passed 96 of 100 flights.
+  An error always remains, but it can fit within 10 cm. Whether the third number helps must be measured.
+- `dt_s` does not help: it is always the same number (0.05 s), so it carries no information. In the PID it was only
+  a part of the sum: **error sum += error · dt**. The information is in the **sum**.
+
+Karol's decision for step 2: the third number is **the last action** (the thrust the network set one decision earlier).
+
+- How it can reveal the payload: the network sees what it did (thrust), and what came of it (speed and error).
+  Example: thrust well above hover, but the drone does not rise, so something heavy is hanging from it.
+- The network can also use it as memory: "keep the last thrust, and add a little, as long as I am too low".
+
+### Fine-tuning
+
+- Every training now saves its network in `learning/models/<experiment>/`. Fine-tuning loads it and continues the training
+  on a new task, instead of starting from random weights.
+- It helps when the tasks are similar. The network already knows how to fly and brake, and only has to get used to the payload.
+- The number of inputs must be the same. A network with two inputs cannot be continued with three.
+- To compare two versions fairly, both must start in the same way: both from zero or both from a trained network.
+- Always measure the network **before** fine-tuning. The network from step 1, which never saw a payload, already passes
+  88 of 100 flights with an unknown payload (validation seed 32). Fine-tuning is worth only what it adds to these 88.
+
+Result of `learning/s3/s3_05_payload.py` (unknown payload 0-1 kg, 150,000 decisions from zero, validation seed 32):
+
+| Version | Successful flights (3 trainings) | Mean |
+|---|---|---|
+| `no_last_action` (error, speed) | 96, 70, 93 | 86 |
+| `last_action` (error, speed, last action) | 92, 94, 97 | 94 |
+
+- The version with the last action was better on average and more even. But most of the difference comes from one weak training (70),
+  and the other results overlap. Three trainings are not enough to prove that the last action helps.
+- For comparison: PID passed 96 of 100 on its own exam.
+
+Why flights fail (all three trainings with the last action and two of the three without it):
+
+- Every failure has a heavy payload (more than 0.8 kg) and a flight **down**. In most of them the drone hits the ground and stays there.
+- The action allows at most twice the hover thrust, 26 N for all motors. With 1 kg the drone weighs 22.8 N,
+  so only 3.2 N is left for braking: about 1.4 m/s². The empty drone can brake with 9.8 m/s².
+- The PID in stage 2 could use the full 52 N of the motors. So the comparison was not fair: the limit was set by Claude in the environment.
+
+Karol's decision: from `s3_06` the network may use the full motor power, 0 to 52 N, as the PID did (`full_thrust=True`).
+Action −1 is motors off, 0 is hover without a payload, 1 is full power. Networks from s3_02 to s3_05 do not fit this setting,
+because the same action now means a different thrust.
+
+Result of `learning/s3/s3_06_full_thrust.py` (unknown payload 0-1 kg, 150,000 decisions from zero, validation seed 32):
+
+| Largest thrust | Successful flights (3 trainings) | Median time to target | Largest final error |
+|---|---|---|---|
+| 26 N (`last_action` in s3_05) | 92, 94, 97 | 1.3-1.4 s | 4.1 m (on the ground) |
+| **52 N** | **100, 100, 100** | **0.8 s** | **2 cm** |
+
+- No drone hits the ground any more. The network was able to learn, but it did not have enough thrust to brake.
+- When learning fails, check first whether the task is possible with the given actions, and only then change the reward or train longer.
+- The overshoot is still there in some flights: at most 0.53-0.70 m, usually 0.
+
+### Stage 3 final score
+
+`learning/s3/s3_07_final_exam.py`: exactly the 100 flights of the stage 2 exam (seed 20), unknown payload 0-1 kg:
+
+| Pilot | Successful flights | Median time to target | Largest overshoot | Median final error |
+|---|---|---|---|---|
+| PID (30 / 18 / 12.325) | 96 | 1.96 s | 0.48 m | 0.0 cm |
+| network, training 0 | **100** | 0.75 s | 0.64 m | 0.8 cm |
+| network, training 1 | **100** | 0.68 s | 0.74 m | 0.9 cm |
+| network, training 2 | **100** | 0.63 s | 0.81 m | 0.6 cm |
+
+- All three networks also pass the 4 flights that the PID failed. They were trained from different random starts, so the result is repeatable.
+- The network is better at speed. The PID is better at precision: I removes the remaining error completely, the network leaves almost 1 cm.
+- The largest overshoot is bigger for the networks, but it is rarer: more than 10 cm in 10-18 flights, for the PID in 52.
+- 100 of 100 does not mean "never fails". It means a true success rate of roughly 96% or more. 100 against 96 on 100 flights
+  is a small difference. The gain in speed is the clearer one.
+- The PID was tuned by hand with 3 numbers, the network with 150,000 decisions. A better tuned PID could also be faster.
+
+### Time step
+
+- MuJoCo computes the world in small steps of 0.01 s. During one step the forces are treated as constant.
+  A smaller step is more accurate but slower, and a too large one can make the simulation unstable.
+- The network decides every 5 steps, so every 0.05 s. Between decisions the thrust stays the same.
+- These are two different settings: the **physics step** (how accurate the world is) and the **decision step** (how often the pilot reacts).
+
+Result of `learning/s3/s3_08_decision_step.py` (the network from s3_06, trained with a decision every 0.05 s, no new training):
+
+| Decision every | Successful flights | Median overshoot | Median swing in the last 5 s |
+|---|---|---|---|
+| 0.05 s | 100 | 0.00 m | 0.00 m |
+| 0.10 s | 74 | 0.01 m | 0.04 m |
+| 0.25 s | 0 | 0.67 m | 1.44 m |
+| 0.50 s | 0 | 2.89 m | 5.01 m |
+
+- Karol predicted an irregular flight. Correct: with rare decisions the drone keeps a strong thrust for too long and swings around the target.
+- A pilot that reacts strongly must react often. A delay turns strong corrections into swinging. The same is true for a PID with a large Kp.
+- The decision step is a part of what the network has learned. We keep 0.05 s. If it ever changes, for example because
+  the camera in stage 7 is slow, the network must be trained again with the new step.
+
+### Looking ahead: overshoot and landing
+
+- Why it overshoots: the reward counts distance and, weakly, speed. Arriving sooner saves more points than a short overshoot costs.
+- Karol: high in the air a small overshoot does not matter, but at landing it means a crash. The same error has a different
+  price in different places, so the reward for landing must be different from the reward for flying.

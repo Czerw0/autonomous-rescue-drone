@@ -1,0 +1,31 @@
+{
+ "experiment": "s3_08_decision_step",
+ "validation_seed": 32,
+ "network": "s3_06_full_thrust_20261226_140600_seed0.zip",
+ "rows": [
+  {
+   "decision_step_s": 0.05,
+   "successes": 100,
+   "median_overshoot_m": 0.003,
+   "median_swing_m": 0.0
+  },
+  {
+   "decision_step_s": 0.1,
+   "successes": 74,
+   "median_overshoot_m": 0.012,
+   "median_swing_m": 0.042
+  },
+  {
+   "decision_step_s": 0.25,
+   "successes": 0,
+   "median_overshoot_m": 0.667,
+   "median_swing_m": 1.439
+  },
+  {
+   "decision_step_s": 0.5,
+   "successes": 0,
+   "median_overshoot_m": 2.887,
+   "median_swing_m": 5.007
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "experiment": "s3_06_full_thrust",
+ "validation_seed": 32,
+ "training_steps": 150000,
+ "start_from": null,
+ "speed_weight": 0.2,
+ "max_payload_kg": 1.0,
+ "rows": [
+  {
+   "training_seed": 0,
+   "successes": 100,
+   "median_time_to_target_s": 0.8,
+   "median_final_error_m": 0.0052,
+   "max_final_error_m": 0.017
+  },
+  {
+   "training_seed": 1,
+   "successes": 100,
+   "median_time_to_target_s": 0.8,
+   "median_final_error_m": 0.0064,
+   "max_final_error_m": 0.019
+  },
+  {
+   "training_seed": 2,
+   "successes": 100,
+   "median_time_to_target_s": 0.78,
+   "median_final_error_m": 0.0054,
+   "max_final_error_m": 0.012
+  }
+ ]
+}
