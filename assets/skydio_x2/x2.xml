@@ -17,6 +17,12 @@
           <geom type="ellipsoid" size=".13 .13 .01"/>
         </default>
       </default>
+      <!-- Added in stage 4, not part of the original model: legs from the middle of the body to four sides, with the
+           feet under the motors and 6 cm below the belly, so that the
+           propellers stay off a slope. They have no mass, so the flight is the same as before. -->
+      <default class="leg">
+        <geom type="capsule" size=".008" group="2" rgba=".1 .1 .1 1"/>
+      </default>
       <site group="5"/>
     </default>
   </default>
@@ -39,6 +45,10 @@
       <geom class="collision" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision" size=".05 .027 .02" pos="-.07 0 .065"/>
       <geom class="collision" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 1"/>
+      <geom name="leg1" class="leg" fromto="0 0 .01 -.14 -.18 -.052"/>
+      <geom name="leg2" class="leg" fromto="0 0 .01 -.14 .18 -.052"/>
+      <geom name="leg3" class="leg" fromto="0 0 .01 .14 .18 -.052"/>
+      <geom name="leg4" class="leg" fromto="0 0 .01 .14 -.18 -.052"/>
       <geom name="rotor1" class="rotor" pos="-.14 -.18 .05" mass=".25"/>
       <geom name="rotor2" class="rotor" pos="-.14 .18 .05" mass=".25"/>
       <geom name="rotor3" class="rotor" pos=".14 .18 .08" mass=".25"/>

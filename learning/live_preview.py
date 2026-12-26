@@ -49,9 +49,9 @@ class Progress(BaseCallback):
             pass  # the window is reading the old snapshot right now, the next one will replace it
 
 
-def draw_route(viewer, route):
+def draw_route(viewer, route, start_m=(0.0, 0.0, 5.0)):
     """Blue balls are checkpoints, the orange one is the final target, thin lines show the path. Nothing can be hit."""
-    corners_m = np.vstack([[0.0, 0.0, 5.0], route])  # every route starts 5 m above the middle of the world
+    corners_m = np.vstack([start_m, route])  # most routes start 5 m above the middle of the world
     for i, point_m in enumerate(route):
         ball, line = viewer.user_scn.geoms[2 * i], viewer.user_scn.geoms[2 * i + 1]
         color = [1.0, 0.5, 0.0, 0.8] if i == len(route) - 1 else [0.2, 0.5, 1.0, 0.6]

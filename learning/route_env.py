@@ -15,8 +15,8 @@ MIN_HEIGHT_M, MAX_HEIGHT_M = 2.0, 8.0
 CHECKPOINT_RADIUS_M = 0.20  # Karol's rule: fly through a checkpoint, stop only at the final target
 FINAL_RADIUS_M = 0.05  # Karol's rule: stop this close to the final target
 # After a checkpoint the visible points slide to the next ones in this time instead of jumping. 0 = jump.
-# Longer is smoother, but slower.
-SLIDE_S = 0.2
+# Longer is smoother, but slower. The exams s4_06 and s4_08 were flown with 0.2, changed to 0.6 after s4_09.
+SLIDE_S = 0.6
 SEE_LAST_ACTION = True  # True adds the last 4 motor settings to the observation, needed for a penalty for jerky motors
 POINTS_SEEN = 3  # the current target and 2 more ahead (Karol's idea)
 JERK_WEIGHT = 0.5  # penalty for changing the motor settings too much, chosen by Karol in s4_04
@@ -60,11 +60,11 @@ class RouteEnv(PointEnv):
     def points_ahead_m(self):
         """Offsets to the current target and the next ones. After the last point the final target is repeated,
         so three equal offsets tell the network that this is where to stop."""
-        numbers = np.minimum(self.reached + np.arange(POINTS_SEEN), TARGETS - 1)
+        numbers = np.minimum(self.reached + np.arange(POINTS_SEEN), len(self.route) - 1)
         points_m = self.route[numbers]
         since_checkpoint_s = self.data.time - self.passed_at_s + DECISION_EVERY_S
         if self.reached > 0 and since_checkpoint_s < SLIDE_S:
-            before = np.minimum(self.reached - 1 + np.arange(POINTS_SEEN), TARGETS - 1)
+            before = np.minimum(self.reached - 1 + np.arange(POINTS_SEEN), len(self.route) - 1)
             part = since_checkpoint_s / SLIDE_S
             points_m = (1.0 - part) * self.route[before] + part * points_m
         return points_m - self.position_m()
@@ -84,7 +84,7 @@ class RouteEnv(PointEnv):
     def reward(self, crashed, passed_checkpoint):
         if crashed:
             return CRASH_REWARD
-        if self.reached == TARGETS - 1 and np.linalg.norm(self.target_offset_m()) <= FINAL_RADIUS_M:
+        if self.reached == len(self.route) - 1 and np.linalg.norm(self.target_offset_m()) <= FINAL_RADIUS_M:
             return 0.1  # every step, so it pays to stay here
         excess_deg = max(0.0, self.tilt_deg() - SOFT_TILT_DEG)
         penalty = self.speed_weight * abs(self.velocity_m_s()[2]) + self.tilt_weight * excess_deg
@@ -101,13 +101,14 @@ class RouteEnv(PointEnv):
         self.limit_s = BASE_TIME_S + TIME_PER_METRE_S * float(length_m)
         return self.start_flight(route[0] - points_m[0])
 
-    def step(self, action):
+    def fly(self, action):
+        """Move by one decision and update the progress and the current target."""
         before_m, way_left_before_m = self.position_m(), self.way_left_m()
         action_before = self.last_action
         crashed = self.move(action)
         self.action_change = float(np.abs(self.last_action - action_before).mean())
         passed_checkpoint = bool(
-            self.reached < TARGETS - 1
+            self.reached < len(self.route) - 1
             and closest_approach_m(before_m, self.position_m(), self.target_m) <= CHECKPOINT_RADIUS_M
         )
         if passed_checkpoint:
@@ -115,5 +116,9 @@ class RouteEnv(PointEnv):
             self.target_m = self.route[self.reached].copy()
             self.passed_at_s = self.data.time
         self.progress_m = way_left_before_m - self.way_left_m()
+        return crashed, passed_checkpoint
+
+    def step(self, action):
+        crashed, passed_checkpoint = self.fly(action)
         truncated = bool(self.data.time >= self.limit_s)
         return self.observation(), self.reward(crashed, passed_checkpoint), crashed, truncated, {}

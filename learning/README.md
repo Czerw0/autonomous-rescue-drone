@@ -5,6 +5,8 @@
 | `altitude_env.py` | the environment: observation, action, reward |
 | `point_env.py` | stage 4 environment: four motors, flight to a point |
 | `route_env.py` | stage 4 environment: a smooth route of many points, 3 points visible |
+| `landing_env.py` | stage 4 environment: a route of 8 points and a landing in a zone on flat ground |
+| `hops_env.py` | stage 4 environment: take-off, 8 points, landing, and again from the place where it landed |
 | `live_preview.py` | progress messages, the live 3D window for trainings in other processes, drawing of routes |
 | `s3/` | scripts of stage 3, in the order they were made; stage 4 gets `s4/` |
 | `results/<experiment>/` | numbers and plots of every run |

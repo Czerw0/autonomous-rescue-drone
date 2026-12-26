@@ -1,0 +1,1825 @@
+{
+ "experiment": "s4_08_landing_exam",
+ "exam_seed": 81,
+ "networks": "s4_05_train_route_20261226_184634",
+ "pilot_seed": 1,
+ "slope_deg": [
+  5.0,
+  20.0
+ ],
+ "pass_mark": 90,
+ "exams": [
+  {
+   "ground": "flat",
+   "flights": [
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.39,
+     "touch_speed_m_s": 0.048,
+     "touch_tilt_deg": 2.3,
+     "touch_distance_m": 0.032,
+     "result": "landed",
+     "end_distance_m": 0.032
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.89,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.017,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.49,
+     "touch_speed_m_s": 0.044,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.68,
+     "touch_speed_m_s": 0.042,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.01,
+     "result": "landed",
+     "end_distance_m": 0.01
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 8.59,
+     "touch_speed_m_s": 0.075,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.006,
+     "result": "landed",
+     "end_distance_m": 0.006
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.92,
+     "touch_speed_m_s": 0.037,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.023,
+     "result": "landed",
+     "end_distance_m": 0.023
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.48,
+     "touch_speed_m_s": 0.044,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.89,
+     "touch_speed_m_s": 0.041,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.017,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.78,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.1,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.29,
+     "touch_speed_m_s": 0.044,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.7,
+     "touch_speed_m_s": 0.049,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.7,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.017,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.26,
+     "touch_speed_m_s": 0.044,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.47,
+     "touch_speed_m_s": 0.041,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.85,
+     "touch_speed_m_s": 0.053,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.61,
+     "touch_speed_m_s": 0.057,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.19,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.11,
+     "touch_speed_m_s": 0.049,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.79,
+     "touch_speed_m_s": 0.037,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.08,
+     "touch_speed_m_s": 0.037,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.33,
+     "touch_speed_m_s": 0.048,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.54,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.007,
+     "result": "landed",
+     "end_distance_m": 0.007
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.38,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.12,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.46,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.58,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.53,
+     "touch_speed_m_s": 0.05,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.36,
+     "touch_speed_m_s": 0.037,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.52,
+     "touch_speed_m_s": 0.044,
+     "touch_tilt_deg": 1.7,
+     "touch_distance_m": 0.02,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 12.02,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.022,
+     "result": "landed",
+     "end_distance_m": 0.022
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 8.95,
+     "touch_speed_m_s": 0.042,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.78,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.36,
+     "touch_speed_m_s": 0.226,
+     "touch_tilt_deg": 1.4,
+     "touch_distance_m": 0.037,
+     "result": "landed",
+     "end_distance_m": 0.036
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.23,
+     "touch_speed_m_s": 0.05,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.004,
+     "result": "landed",
+     "end_distance_m": 0.005
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.47,
+     "touch_speed_m_s": 0.046,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 8.86,
+     "touch_speed_m_s": 0.036,
+     "touch_tilt_deg": 1.4,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.83,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.76,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.03,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.99,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.73,
+     "touch_speed_m_s": 0.095,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.44,
+     "touch_speed_m_s": 0.042,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.18,
+     "touch_speed_m_s": 0.039,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.017,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.1,
+     "touch_speed_m_s": 0.033,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.54,
+     "touch_speed_m_s": 0.054,
+     "touch_tilt_deg": 0.1,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.05,
+     "touch_speed_m_s": 0.04,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.91,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.23,
+     "touch_speed_m_s": 0.042,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.017,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.37,
+     "touch_speed_m_s": 0.054,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.41,
+     "touch_speed_m_s": 0.044,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.85,
+     "touch_speed_m_s": 0.051,
+     "touch_tilt_deg": 2.4,
+     "touch_distance_m": 0.025,
+     "result": "landed",
+     "end_distance_m": 0.025
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.37,
+     "touch_speed_m_s": 0.042,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.22,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.5,
+     "touch_speed_m_s": 0.05,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.5,
+     "touch_speed_m_s": 0.054,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.43,
+     "touch_speed_m_s": 0.039,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.06,
+     "touch_speed_m_s": 0.041,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.42,
+     "touch_speed_m_s": 0.044,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 8.9,
+     "touch_speed_m_s": 0.046,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.43,
+     "touch_speed_m_s": 0.069,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.002,
+     "result": "landed",
+     "end_distance_m": 0.002
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.63,
+     "touch_speed_m_s": 0.05,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.004,
+     "result": "landed",
+     "end_distance_m": 0.004
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.0,
+     "touch_speed_m_s": 0.039,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.5,
+     "touch_speed_m_s": 0.041,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.92,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.022,
+     "result": "landed",
+     "end_distance_m": 0.021
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.95,
+     "touch_speed_m_s": 0.046,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.1,
+     "touch_speed_m_s": 0.051,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.31,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.89,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.17,
+     "touch_speed_m_s": 0.038,
+     "touch_tilt_deg": 1.8,
+     "touch_distance_m": 0.025,
+     "result": "landed",
+     "end_distance_m": 0.025
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.35,
+     "touch_speed_m_s": 0.039,
+     "touch_tilt_deg": 1.4,
+     "touch_distance_m": 0.023,
+     "result": "landed",
+     "end_distance_m": 0.023
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.02,
+     "touch_speed_m_s": 0.265,
+     "touch_tilt_deg": 1.1,
+     "touch_distance_m": 0.058,
+     "result": "landed",
+     "end_distance_m": 0.056
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.64,
+     "touch_speed_m_s": 0.042,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.99,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.21,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.85,
+     "touch_speed_m_s": 0.041,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.017,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.83,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.23,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.63,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 1.5,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.7,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.01,
+     "result": "landed",
+     "end_distance_m": 0.01
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 8.61,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.003,
+     "result": "landed",
+     "end_distance_m": 0.003
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.27,
+     "touch_speed_m_s": 0.046,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.21,
+     "touch_speed_m_s": 0.053,
+     "touch_tilt_deg": 0.1,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.26,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.82,
+     "touch_speed_m_s": 0.07,
+     "touch_tilt_deg": 2.7,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.86,
+     "touch_speed_m_s": 0.091,
+     "touch_tilt_deg": 1.9,
+     "touch_distance_m": 0.026,
+     "result": "landed",
+     "end_distance_m": 0.026
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.4,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.23,
+     "touch_speed_m_s": 0.039,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 8.85,
+     "touch_speed_m_s": 0.066,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.009,
+     "result": "landed",
+     "end_distance_m": 0.009
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.5,
+     "touch_speed_m_s": 0.051,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.89,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.15,
+     "touch_speed_m_s": 0.047,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.49,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.07,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.012,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 8.5,
+     "touch_speed_m_s": 0.098,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.38,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.78,
+     "touch_speed_m_s": 0.05,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.003,
+     "result": "landed",
+     "end_distance_m": 0.003
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.2,
+     "touch_speed_m_s": 0.053,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.01,
+     "result": "landed",
+     "end_distance_m": 0.01
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 10.06,
+     "touch_speed_m_s": 0.051,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 11.59,
+     "touch_speed_m_s": 0.048,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 0.0,
+     "time_s": 9.14,
+     "touch_speed_m_s": null,
+     "touch_tilt_deg": null,
+     "touch_distance_m": null,
+     "result": "fell over in the air",
+     "end_distance_m": 1.794
+    }
+   ],
+   "landed": 99
+  },
+  {
+   "ground": "slope",
+   "flights": [
+    {
+     "slope_deg": 16.3,
+     "time_s": 9.11,
+     "touch_speed_m_s": 0.147,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.035,
+     "result": "landed",
+     "end_distance_m": 0.041
+    },
+    {
+     "slope_deg": 7.1,
+     "time_s": 9.38,
+     "touch_speed_m_s": 0.061,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.006,
+     "result": "landed",
+     "end_distance_m": 0.008
+    },
+    {
+     "slope_deg": 7.0,
+     "time_s": 9.83,
+     "touch_speed_m_s": 0.061,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 9.0,
+     "time_s": 10.26,
+     "touch_speed_m_s": 0.048,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 15.9,
+     "time_s": 9.06,
+     "touch_speed_m_s": 0.096,
+     "touch_tilt_deg": 2.0,
+     "touch_distance_m": 0.027,
+     "result": "landed",
+     "end_distance_m": 0.022
+    },
+    {
+     "slope_deg": 12.7,
+     "time_s": 10.46,
+     "touch_speed_m_s": 0.097,
+     "touch_tilt_deg": 1.6,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 17.1,
+     "time_s": 11.72,
+     "touch_speed_m_s": 0.15,
+     "touch_tilt_deg": 2.1,
+     "touch_distance_m": 0.029,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 7.4,
+     "time_s": 10.47,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 14.1,
+     "time_s": 9.2,
+     "touch_speed_m_s": 0.1,
+     "touch_tilt_deg": 2.6,
+     "touch_distance_m": 0.035,
+     "result": "landed",
+     "end_distance_m": 0.032
+    },
+    {
+     "slope_deg": 12.3,
+     "time_s": 10.65,
+     "touch_speed_m_s": 0.069,
+     "touch_tilt_deg": 1.6,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 12.4,
+     "time_s": 10.16,
+     "touch_speed_m_s": 0.055,
+     "touch_tilt_deg": 1.5,
+     "touch_distance_m": 0.029,
+     "result": "landed",
+     "end_distance_m": 0.031
+    },
+    {
+     "slope_deg": 5.1,
+     "time_s": 11.26,
+     "touch_speed_m_s": 0.066,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.011
+    },
+    {
+     "slope_deg": 12.9,
+     "time_s": 9.69,
+     "touch_speed_m_s": 0.059,
+     "touch_tilt_deg": 1.6,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 18.2,
+     "time_s": 10.03,
+     "touch_speed_m_s": 0.135,
+     "touch_tilt_deg": 2.6,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.028
+    },
+    {
+     "slope_deg": 10.2,
+     "time_s": 9.78,
+     "touch_speed_m_s": 0.121,
+     "touch_tilt_deg": 2.4,
+     "touch_distance_m": 0.024,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 13.1,
+     "time_s": 9.74,
+     "touch_speed_m_s": 0.077,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.006,
+     "result": "landed",
+     "end_distance_m": 0.008
+    },
+    {
+     "slope_deg": 12.1,
+     "time_s": 8.82,
+     "touch_speed_m_s": 0.069,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.01,
+     "result": "landed",
+     "end_distance_m": 0.01
+    },
+    {
+     "slope_deg": 5.3,
+     "time_s": 10.8,
+     "touch_speed_m_s": 0.043,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.02,
+     "result": "landed",
+     "end_distance_m": 0.021
+    },
+    {
+     "slope_deg": 12.2,
+     "time_s": 8.96,
+     "touch_speed_m_s": 0.087,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.009,
+     "result": "landed",
+     "end_distance_m": 0.008
+    },
+    {
+     "slope_deg": 8.0,
+     "time_s": 10.04,
+     "touch_speed_m_s": 0.086,
+     "touch_tilt_deg": 3.9,
+     "touch_distance_m": 0.045,
+     "result": "landed",
+     "end_distance_m": 0.043
+    },
+    {
+     "slope_deg": 18.7,
+     "time_s": 10.8,
+     "touch_speed_m_s": 0.064,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 13.9,
+     "time_s": 9.43,
+     "touch_speed_m_s": 0.096,
+     "touch_tilt_deg": 1.4,
+     "touch_distance_m": 0.023,
+     "result": "landed",
+     "end_distance_m": 0.024
+    },
+    {
+     "slope_deg": 16.2,
+     "time_s": 8.13,
+     "touch_speed_m_s": 1.482,
+     "touch_tilt_deg": 52.9,
+     "touch_distance_m": 0.156,
+     "result": "outside the zone",
+     "end_distance_m": 0.156
+    },
+    {
+     "slope_deg": 7.6,
+     "time_s": 10.45,
+     "touch_speed_m_s": 0.156,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.033,
+     "result": "landed",
+     "end_distance_m": 0.029
+    },
+    {
+     "slope_deg": 18.7,
+     "time_s": 10.34,
+     "touch_speed_m_s": 0.04,
+     "touch_tilt_deg": 1.9,
+     "touch_distance_m": 0.023,
+     "result": "landed",
+     "end_distance_m": 0.026
+    },
+    {
+     "slope_deg": 11.0,
+     "time_s": 11.58,
+     "touch_speed_m_s": 0.063,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 5.8,
+     "time_s": 10.93,
+     "touch_speed_m_s": 0.048,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 11.0,
+     "time_s": 10.07,
+     "touch_speed_m_s": 0.05,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 12.9,
+     "time_s": 10.28,
+     "touch_speed_m_s": 0.162,
+     "touch_tilt_deg": 2.7,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 9.5,
+     "time_s": 8.44,
+     "touch_speed_m_s": 0.066,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.006,
+     "result": "landed",
+     "end_distance_m": 0.004
+    },
+    {
+     "slope_deg": 19.7,
+     "time_s": 10.16,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 18.7,
+     "time_s": 10.09,
+     "touch_speed_m_s": 0.083,
+     "touch_tilt_deg": 1.1,
+     "touch_distance_m": 0.025,
+     "result": "landed",
+     "end_distance_m": 0.022
+    },
+    {
+     "slope_deg": 19.4,
+     "time_s": 11.67,
+     "touch_speed_m_s": 0.053,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 5.1,
+     "time_s": 9.72,
+     "touch_speed_m_s": 0.074,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.02,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 10.2,
+     "time_s": 10.19,
+     "touch_speed_m_s": 0.082,
+     "touch_tilt_deg": 1.8,
+     "touch_distance_m": 0.03,
+     "result": "landed",
+     "end_distance_m": 0.03
+    },
+    {
+     "slope_deg": 18.6,
+     "time_s": 10.92,
+     "touch_speed_m_s": 0.086,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.025,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 19.2,
+     "time_s": 11.11,
+     "touch_speed_m_s": 0.072,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.022,
+     "result": "landed",
+     "end_distance_m": 0.022
+    },
+    {
+     "slope_deg": 11.1,
+     "time_s": 10.92,
+     "touch_speed_m_s": 0.1,
+     "touch_tilt_deg": 1.1,
+     "touch_distance_m": 0.021,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 10.2,
+     "time_s": 9.7,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 1.4,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 15.5,
+     "time_s": 9.29,
+     "touch_speed_m_s": 0.059,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.02,
+     "result": "landed",
+     "end_distance_m": 0.023
+    },
+    {
+     "slope_deg": 7.3,
+     "time_s": 11.64,
+     "touch_speed_m_s": 0.086,
+     "touch_tilt_deg": 1.8,
+     "touch_distance_m": 0.031,
+     "result": "landed",
+     "end_distance_m": 0.031
+    },
+    {
+     "slope_deg": 15.5,
+     "time_s": 11.32,
+     "touch_speed_m_s": 0.094,
+     "touch_tilt_deg": 1.2,
+     "touch_distance_m": 0.03,
+     "result": "landed",
+     "end_distance_m": 0.031
+    },
+    {
+     "slope_deg": 9.8,
+     "time_s": 9.81,
+     "touch_speed_m_s": 0.102,
+     "touch_tilt_deg": 1.2,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 8.2,
+     "time_s": 11.05,
+     "touch_speed_m_s": 0.078,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.027,
+     "result": "landed",
+     "end_distance_m": 0.026
+    },
+    {
+     "slope_deg": 8.5,
+     "time_s": 10.49,
+     "touch_speed_m_s": 0.045,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 12.4,
+     "time_s": 9.26,
+     "touch_speed_m_s": 0.082,
+     "touch_tilt_deg": 1.1,
+     "touch_distance_m": 0.026,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 9.3,
+     "time_s": 10.18,
+     "touch_speed_m_s": 0.038,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 14.9,
+     "time_s": 9.56,
+     "touch_speed_m_s": 0.069,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.022,
+     "result": "landed",
+     "end_distance_m": 0.023
+    },
+    {
+     "slope_deg": 5.9,
+     "time_s": 10.91,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 1.5,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 12.0,
+     "time_s": 10.15,
+     "touch_speed_m_s": 0.057,
+     "touch_tilt_deg": 0.2,
+     "touch_distance_m": 0.017,
+     "result": "landed",
+     "end_distance_m": 0.022
+    },
+    {
+     "slope_deg": 5.8,
+     "time_s": 11.15,
+     "touch_speed_m_s": 0.046,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.02,
+     "result": "landed",
+     "end_distance_m": 0.021
+    },
+    {
+     "slope_deg": 10.7,
+     "time_s": 9.92,
+     "touch_speed_m_s": 0.104,
+     "touch_tilt_deg": 1.9,
+     "touch_distance_m": 0.029,
+     "result": "landed",
+     "end_distance_m": 0.024
+    },
+    {
+     "slope_deg": 13.9,
+     "time_s": 10.3,
+     "touch_speed_m_s": 0.061,
+     "touch_tilt_deg": 0.3,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 5.7,
+     "time_s": 9.55,
+     "touch_speed_m_s": 0.061,
+     "touch_tilt_deg": 1.1,
+     "touch_distance_m": 0.023,
+     "result": "landed",
+     "end_distance_m": 0.022
+    },
+    {
+     "slope_deg": 15.9,
+     "time_s": 10.21,
+     "touch_speed_m_s": 0.061,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.024
+    },
+    {
+     "slope_deg": 8.5,
+     "time_s": 9.4,
+     "touch_speed_m_s": 0.063,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 8.4,
+     "time_s": 11.55,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 14.3,
+     "time_s": 10.45,
+     "touch_speed_m_s": 0.057,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.023,
+     "result": "landed",
+     "end_distance_m": 0.028
+    },
+    {
+     "slope_deg": 7.5,
+     "time_s": 11.55,
+     "touch_speed_m_s": 0.051,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.015
+    },
+    {
+     "slope_deg": 6.6,
+     "time_s": 9.85,
+     "touch_speed_m_s": 0.106,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.026,
+     "result": "landed",
+     "end_distance_m": 0.024
+    },
+    {
+     "slope_deg": 16.4,
+     "time_s": 10.1,
+     "touch_speed_m_s": 0.054,
+     "touch_tilt_deg": 1.6,
+     "touch_distance_m": 0.031,
+     "result": "landed",
+     "end_distance_m": 0.037
+    },
+    {
+     "slope_deg": 10.4,
+     "time_s": 9.89,
+     "touch_speed_m_s": 0.06,
+     "touch_tilt_deg": 2.6,
+     "touch_distance_m": 0.034,
+     "result": "landed",
+     "end_distance_m": 0.032
+    },
+    {
+     "slope_deg": 13.7,
+     "time_s": 8.2,
+     "touch_speed_m_s": 0.084,
+     "touch_tilt_deg": 1.1,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.007
+    },
+    {
+     "slope_deg": 9.3,
+     "time_s": 9.23,
+     "touch_speed_m_s": 0.076,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.024,
+     "result": "landed",
+     "end_distance_m": 0.023
+    },
+    {
+     "slope_deg": 19.2,
+     "time_s": 10.15,
+     "touch_speed_m_s": 0.072,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.038
+    },
+    {
+     "slope_deg": 6.1,
+     "time_s": 10.47,
+     "touch_speed_m_s": 0.076,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.025,
+     "result": "landed",
+     "end_distance_m": 0.024
+    },
+    {
+     "slope_deg": 9.3,
+     "time_s": 10.58,
+     "touch_speed_m_s": 0.061,
+     "touch_tilt_deg": 0.1,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 17.0,
+     "time_s": 10.56,
+     "touch_speed_m_s": 0.082,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.026,
+     "result": "landed",
+     "end_distance_m": 0.006
+    },
+    {
+     "slope_deg": 16.7,
+     "time_s": 10.81,
+     "touch_speed_m_s": 0.059,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.023
+    },
+    {
+     "slope_deg": 7.4,
+     "time_s": 10.15,
+     "touch_speed_m_s": 0.055,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 16.1,
+     "time_s": 11.08,
+     "touch_speed_m_s": 0.067,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 8.5,
+     "time_s": 9.23,
+     "touch_speed_m_s": 0.135,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.031,
+     "result": "landed",
+     "end_distance_m": 0.034
+    },
+    {
+     "slope_deg": 18.7,
+     "time_s": 10.53,
+     "touch_speed_m_s": 0.064,
+     "touch_tilt_deg": 1.7,
+     "touch_distance_m": 0.025,
+     "result": "landed",
+     "end_distance_m": 0.022
+    },
+    {
+     "slope_deg": 8.6,
+     "time_s": 10.26,
+     "touch_speed_m_s": 0.051,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.018,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 16.6,
+     "time_s": 8.56,
+     "touch_speed_m_s": 0.069,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.021
+    },
+    {
+     "slope_deg": 17.2,
+     "time_s": 9.32,
+     "touch_speed_m_s": 0.07,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.014,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 17.9,
+     "time_s": 10.38,
+     "touch_speed_m_s": 0.067,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 17.5,
+     "time_s": 10.48,
+     "touch_speed_m_s": 0.063,
+     "touch_tilt_deg": 0.5,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 5.2,
+     "time_s": 9.29,
+     "touch_speed_m_s": 0.127,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.012
+    },
+    {
+     "slope_deg": 15.9,
+     "time_s": 9.88,
+     "touch_speed_m_s": 0.059,
+     "touch_tilt_deg": 1.0,
+     "touch_distance_m": 0.011,
+     "result": "landed",
+     "end_distance_m": 0.013
+    },
+    {
+     "slope_deg": 16.9,
+     "time_s": 10.22,
+     "touch_speed_m_s": 0.057,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.009,
+     "result": "landed",
+     "end_distance_m": 0.014
+    },
+    {
+     "slope_deg": 7.2,
+     "time_s": 10.49,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.015,
+     "result": "landed",
+     "end_distance_m": 0.017
+    },
+    {
+     "slope_deg": 17.1,
+     "time_s": 9.75,
+     "touch_speed_m_s": 0.093,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.026,
+     "result": "landed",
+     "end_distance_m": 0.021
+    },
+    {
+     "slope_deg": 17.8,
+     "time_s": 9.07,
+     "touch_speed_m_s": 0.262,
+     "touch_tilt_deg": 4.3,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 19.4,
+     "time_s": 9.44,
+     "touch_speed_m_s": 0.068,
+     "touch_tilt_deg": 0.7,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.023
+    },
+    {
+     "slope_deg": 14.5,
+     "time_s": 10.78,
+     "touch_speed_m_s": 0.05,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.023,
+     "result": "landed",
+     "end_distance_m": 0.027
+    },
+    {
+     "slope_deg": 10.2,
+     "time_s": 9.96,
+     "touch_speed_m_s": 0.15,
+     "touch_tilt_deg": 1.8,
+     "touch_distance_m": 0.035,
+     "result": "landed",
+     "end_distance_m": 0.037
+    },
+    {
+     "slope_deg": 7.4,
+     "time_s": 10.99,
+     "touch_speed_m_s": 0.081,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.02,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 5.7,
+     "time_s": 8.23,
+     "touch_speed_m_s": 0.561,
+     "touch_tilt_deg": 20.0,
+     "touch_distance_m": 0.107,
+     "result": "too fast",
+     "end_distance_m": 0.107
+    },
+    {
+     "slope_deg": 6.3,
+     "time_s": 10.69,
+     "touch_speed_m_s": 0.052,
+     "touch_tilt_deg": 0.4,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.018
+    },
+    {
+     "slope_deg": 5.5,
+     "time_s": 8.24,
+     "touch_speed_m_s": 0.097,
+     "touch_tilt_deg": 1.7,
+     "touch_distance_m": 0.025,
+     "result": "landed",
+     "end_distance_m": 0.025
+    },
+    {
+     "slope_deg": 15.8,
+     "time_s": 10.46,
+     "touch_speed_m_s": 0.096,
+     "touch_tilt_deg": 1.6,
+     "touch_distance_m": 0.032,
+     "result": "landed",
+     "end_distance_m": 0.016
+    },
+    {
+     "slope_deg": 8.6,
+     "time_s": 8.93,
+     "touch_speed_m_s": 0.108,
+     "touch_tilt_deg": 1.4,
+     "touch_distance_m": 0.013,
+     "result": "landed",
+     "end_distance_m": 0.008
+    },
+    {
+     "slope_deg": 7.9,
+     "time_s": 10.09,
+     "touch_speed_m_s": 0.048,
+     "touch_tilt_deg": 0.9,
+     "touch_distance_m": 0.019,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 12.0,
+     "time_s": 11.01,
+     "touch_speed_m_s": 0.151,
+     "touch_tilt_deg": 2.4,
+     "touch_distance_m": 0.01,
+     "result": "landed",
+     "end_distance_m": 0.007
+    },
+    {
+     "slope_deg": 10.8,
+     "time_s": 10.52,
+     "touch_speed_m_s": 0.053,
+     "touch_tilt_deg": 0.6,
+     "touch_distance_m": 0.016,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 11.0,
+     "time_s": 10.51,
+     "touch_speed_m_s": 0.097,
+     "touch_tilt_deg": 1.3,
+     "touch_distance_m": 0.022,
+     "result": "landed",
+     "end_distance_m": 0.019
+    },
+    {
+     "slope_deg": 19.5,
+     "time_s": 9.7,
+     "touch_speed_m_s": 0.077,
+     "touch_tilt_deg": 0.8,
+     "touch_distance_m": 0.02,
+     "result": "landed",
+     "end_distance_m": 0.021
+    },
+    {
+     "slope_deg": 14.0,
+     "time_s": 9.66,
+     "touch_speed_m_s": 0.088,
+     "touch_tilt_deg": 1.1,
+     "touch_distance_m": 0.031,
+     "result": "landed",
+     "end_distance_m": 0.02
+    },
+    {
+     "slope_deg": 19.5,
+     "time_s": 8.94,
+     "touch_speed_m_s": 0.107,
+     "touch_tilt_deg": 2.9,
+     "touch_distance_m": 0.03,
+     "result": "landed",
+     "end_distance_m": 0.009
+    }
+   ],
+   "landed": 98
+  }
+ ]
+}

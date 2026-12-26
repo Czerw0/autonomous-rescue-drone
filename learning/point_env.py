@@ -94,13 +94,16 @@ class PointEnv(gym.Env):
         mujoco.mj_forward(self.model, self.data)
         return self.observation()
 
-    def move(self, action):
-        """Set the motors, move the physics by one decision and return True for a crash."""
+    def set_motors(self, action):
         self.last_action = np.clip(np.asarray(action, dtype=float), -1.0, 1.0)
         # One unit of action changes the thrust equally up and down. If "up" were stronger than "down", as in stage 3,
         # random attempts in training would lift the drone, and in a test without them it would hang too low.
         thrusts_n = HOVER_THRUST_N + self.last_action * (MAX_THRUST_N - HOVER_THRUST_N)
         self.data.ctrl[:] = np.clip(thrusts_n, 0.0, MAX_THRUST_N)
+
+    def move(self, action):
+        """Set the motors, move the physics by one decision and return True for a crash."""
+        self.set_motors(action)
         mujoco.mj_step(self.model, self.data, nstep=self.physics_steps)
         mujoco.mj_kinematics(self.model, self.data)  # mj_step leaves the rotation matrix one step behind
         position_m = self.position_m()

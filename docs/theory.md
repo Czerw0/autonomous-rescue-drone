@@ -892,3 +892,120 @@ but full routes fell from 100, 100, 100 to 97, 94, 95 and 5 crashes came back. T
 
 - Chosen: the networks from before the penalty, with a slide of 0.2 s. A slightly larger jump is a fair price for no crashes.
 - The rule for saving the best moment accepted 95% of routes, so it exchanged safety for smoothness. The rule decides what "best" means.
+
+### Exam of the routes
+
+`learning/s4/s4_06_route_exam.py`, seed 62, 100 new routes of 8 points, networks `184634`, slide 0.2 s:
+
+| Network | Full routes | Crashes | Median time | Speed at a checkpoint | Motor jump | Routes above 45 degrees |
+|---|---|---|---|---|---|---|
+| 0 | **100** | 0 | 9.6 s | 1.43 m/s | 0.10 | 3 |
+| 1 | **100** | 0 | 9.0 s | 1.68 m/s | 0.11 | 31 |
+| 2 | **100** | 0 | 9.7 s | 1.30 m/s | 0.10 | 10 |
+
+- Karol still sees the drone slow down at some checkpoints. He decided to leave it and to go on with landing.
+
+### Landing: what the simulator does not tell us
+
+- Test by Claude: the drone was dropped from 0.35 m with the motors off, at 0 to 3 m/s and tilted up to 30 degrees.
+  It always ended level and still. In the simulator nothing breaks, and this drone is low and wide, so it does not tip over on flat ground.
+- So "did not tip over" is too easy on flat ground. The limits for a safe touchdown (speed, tilt, place) must come from our rule.
+- Height matters now: the offset to a landing point on the ground also tells the network how high it is.
+
+### Landing without learning to land
+
+`s4_07_landing_test` (seed 80, 100 routes that end in a 15 cm zone on flat ground, networks `184634`, no landing training):
+
+| Network | Good landings | Failures |
+|---|---|---|
+| 0 | 1 | 73 too slow, 19 outside the zone, 4 fell over, 3 too fast |
+| 1 | **97** | 2 too fast, 1 fell over |
+| 2 | **97** | 2 too slow, 1 too fast |
+
+- The networks learned to brake and stop at the last point. When this point lies on the ground, stopping there is a soft landing.
+- All three networks had 100 of 100 in the route exam. Only the new task showed that network 0 is different.
+- Karol's decision: network 1 becomes the pilot, no landing training for now.
+
+Slopes, first test by Claude (40 routes each, network 1): 40 of 40 at 0, 10, 15 and 20 degrees.
+
+- The drone stays level until it touches the ground with one side, then the motors stop and it settles on the slope.
+- Without a drone pilot, only sitting on the ground: at 20 degrees it slides less than 7 cm, at 30 degrees 32 cm, at 40 degrees it rolls down.
+  So the limit comes from the ground and friction, not from the network. The friction here is that of a dry surface, wet grass or snow will be worse.
+- The first version of this test was wrong: the ground looked tilted in our numbers, but not in the physics. It showed only because the drone
+  stood perfectly level on a "20 degree slope". Always check a new world with a simple case whose result is known.
+
+### Exam of the landing
+
+`learning/s4/s4_08_landing_exam.py`, seed 81, network 1, new routes of 8 points that end with a landing. Karol gave no prediction.
+
+| Ground | Good landings | Median time | Median touch speed | Largest end distance | Failures |
+|---|---|---|---|---|---|
+| flat | **99 of 100** | 10.2 s | 0.05 m/s | 5.6 cm | 1 fell over in the air |
+| slope 5-20 degrees | **98 of 100** | 10.2 s | 0.07 m/s | 4.3 cm | 1 outside the zone (1.5 m/s, tilted 53 degrees), 1 too fast (0.56 m/s) |
+
+- All three failures ended after 8.1-9.1 s, earlier than the median flight. Two of them touched the ground too fast, the third fell over on the way.
+- The few landings in the 3D window all looked good. Rare failures show only in a large test.
+
+### Why it lands, and why the old reward could not teach landing
+
+- Karol's answer: the network already learned to brake at a point, and a landing is the same with the motors stopped at the end.
+- The reward of the routes pays 0.1 for every step within 5 cm of the final target. A landing ends the flight, so it ends the payments too.
+  Hovering just above the ground for 5 s is 250 steps, up to 25 points. The best plan for this reward would be to hover and never land.
+- A reward for landing therefore needs a large one-time prize for the good touchdown, larger than all that hovering can still earn.
+
+### Take off, land, and again on a steeper slope
+
+- Karol's idea, test `s4_09_hops_test`: flat ground, then landings on 5, 10, 15 and 20 degrees, then flat ground again. Each take-off starts where the drone landed.
+- New for the network: it always started level in the air. Now it starts on the ground, tilted as much as the slope.
+- In a sequence the chances multiply. With 98% for one hop, five hops in a row succeed in 0.98^5 = 90%.
+
+Result (seed 90, 100 sequences, no prediction). First row: Karol's run. The other rows: the same sequences with a longer slide of the visible points.
+
+| Slide | Full sequences | Median time of a hop | Rotation, 95th percentile | Tilt, 95th percentile |
+|---|---|---|---|---|
+| 0.2 s | 73 | 10.7 s | 193 deg/s | 36 deg |
+| 0.4 s | 94 | 11.4 s | 128 deg/s | 27 deg |
+| **0.6 s** | **97** | 12.3 s | 95 deg/s | 22 deg |
+
+- A calmer input gave a calmer flight and fewer failures, again without training. 94 and 97 are too close to call one better in safety.
+- The exams of the routes and of the landing were flown with 0.2 s. The new setting needs an exam with a new seed.
+
+### Propellers hit the slope (found by Karol)
+
+- The landing rule checks speed, tilt and place, but not which part touches the ground. A test sees only what its rule asks about.
+- Measured with a slide of 0.2 s: a propeller touched the ground during or after the touchdown in 32 of 94 landings at 5 degrees, 66 of 80 at 10,
+  68 of 77 at 15 and 68 of 75 at 20 degrees, up to 5 cm deep. On flat ground never. A real drone would break its propellers.
+- The reason is the shape: the X2 model has no legs, it lies on its belly, and the propellers are only 5-8 cm above it.
+
+### Legs, and a second mistake with the tilted ground
+
+- Karol's decision: the drone gets legs (6 cm below the belly, no mass, so the flight does not change), and a propeller that touches the ground means a failure.
+- MuJoCo noticed a touch of the tilted ground only when the drone was already 3-5 cm inside it. A quick filter of collisions still used the level floor
+  from the start of the program. **All slope results above are therefore wrong**, also the 98 of 100 in the exam. Flat ground was not affected.
+- How it was found: the legs sank equally deep at every stiffness. When a setting that should matter changes nothing, the cause is somewhere else.
+- After the fix (network 1, slide 0.6 s, not an exam):
+
+| Test | Result |
+|---|---|
+| no legs, 60 slopes of 12-20 degrees | 0 landings, a propeller hit the ground every time |
+| legs, flat ground (seed 85) | 100 of 100 |
+| legs, slopes 5-20 degrees (seed 85) | 93 of 100 |
+| legs, sequences of 5 hops (seed 90) | 77 of 100, most failures on 20 degrees |
+
+- Why it fails on steep slopes: the drone still flies sideways when a leg meets the slope. In 400 landings on 15-20 degrees it depended on how far
+  the zone was to the side of the last checkpoint: less than 10 cm 67 of 67, 40-50 cm 58 of 74.
+- Karol's decision: the zone lies at most 10 cm (was 50 cm) to the side of the last checkpoint. The same tests again: flat 100, slopes 94 (was 93),
+  sequences 87 (was 77). 10 of the 13 broken sequences failed on 20 degrees, 9 of them because the touch was too fast.
+- So flying sideways was only a part of the cause. 67 of 67 came from a small group of flights, and a small perfect group promises too much.
+
+### Second exam of the landing
+
+`learning/s4/s4_08_landing_exam.py`, seed 84, network 1, with legs, the propeller rule, a slide of 0.6 s and a vertical approach. Karol gave no prediction.
+
+| Ground | Good landings | Failures |
+|---|---|---|
+| flat | **100 of 100** | none |
+| slope 5-20 degrees | **98 of 100** | 2 too fast, both on slopes above 17 degrees |
+
+- After the exam Karol changed the look of the legs: from the middle of the body to four sides. The feet stay in the same places.
+  The tests on the same routes gave the same results as before (100 flat, 94 slope, 87 sequences), so the exam still holds.
