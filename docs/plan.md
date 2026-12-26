@@ -169,7 +169,9 @@ Rules for working with Blender through MCP:
 - We do: a simple PID controller that holds altitude, and a 100-flight test.
 - You learn: feedback, baseline, success metric.
 - Yourself: the controller and the definition of a successful flight. AI: plots.
+- Successful flight (Karol's decision 2026-12-25): at the latest 2 s + 1 s per metre of distance after the start, the drone is within 10 cm of the target height and stays there until the end of the 15 s flight. The AI in stage 3 gets the same rule.
 - Done when: the PID has a numerical score to compare the AI with.
+- Result (2026-12-26): PID 96 of 100 on new flights (`s2_07_final_exam`, seed 20), start and target 2-8 m, unknown payload 0-1 kg. PD: 3 of 100. The AI is compared with this score under the same conditions.
 
 ### 3. First live learning
 

@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **Stage:** 1, world and physics
-- **Status:** done, confirmed by Karol 2026-12-25
-- **Next step:** open stage 2, a pilot without AI, with `/start-stage 2`.
+- **Stage:** 2, a pilot without AI
+- **Status:** done, confirmed by Karol 2026-12-26
+- **Next step:** open stage 3, first live learning, with `/start-stage 3`. The score to beat is 96 of 100 (`s2_07_final_exam`).
 
 ### Stage 0 checklist
 
@@ -19,6 +19,35 @@
 ## Log
 
 Newest entry first.
+
+### 2026-12-26: Stage 2 done, PID controller and exam
+
+- Karol wrote the P, D and I parts, the success rule in code and the tuning. Claude wrote the script skeletons, plots and the simulation around them.
+- Success rule (Karol's decision, set before the exam): within 10 cm of the target at the latest 2 s + 1 s per metre after the start, until the end of the 15 s flight. His first version, 1.5 s per metre, failed all short flights, because it left no time for speeding up and braking.
+- Matplotlib added through uv. Theory notes for stage 2 are in `docs/theory.md`.
+- Order below: Kp / Ki / Kd. Single flights go from 4 m to 5 m and have no randomness, so no seed.
+
+| Experiment | Karol's prediction | Result |
+|---|---|---|
+| `s2_01_p_controller`, 2 / 0 / 0 | rises slowly forever | wrong: swings around the target, 5.86 m down to 4.25 m, and only air drag calms it |
+| `s2_01_p_controller`, motors off above 5 m (Karol's idea) | keeps swinging around 5 m | correct, but mostly below the target, on average at 4.59 m |
+| `s2_02_pd_controller`, 2 / 0 / 1 | none recorded | overshoot to 5.32 m, within 10 cm from 5.8 s |
+| `s2_02_pd_controller`, Kd = 10 | slower, too slow | correct: 4.87 m after 10 s |
+| `s2_02_pd_controller`, Kd = 3 | none, chosen by trying | best: within 10 cm from 2.9 s, no real overshoot |
+| `s2_03_exam`, seed 2, exact mass | PD passes all | P 3 of 100, PD 100 of 100 |
+| `s2_04_payload`, PD, random unknown payload | falls | correct for 0.56 and 0.81 kg; with 0.21 kg and Kp = 10 it climbed, but stopped at 4.79 m |
+| `s2_05_pid_controller`, payload 0.5 kg, 2 / 0.55 / 3 | none recorded | reaches the target, within 10 cm from 8.1 s (measured by Claude without the window) |
+| `s2_05_pid_controller`, Karol's grid search on one flight | none recorded | 5.63 / 3.10 / 3.27, within 10 cm from 2.4 s (grid run again by Claude) |
+| `s2_06_payload_validation`, seed 10, payload 0-1 kg | none recorded | the same gains pass only 29 of 100 |
+| `s2_06_payload_validation`, I works only within 1 m of the target, 5 / 3 / 3.5 | none recorded | 27 of 100; without the zone 10 |
+| `s2_06_payload_validation`, 30 / 18 / 12.325 | none recorded | 100 of 100 |
+| `s2_07_final_exam`, seed 20, new flights | none recorded | **PID 96 of 100**, PD 3 of 100 |
+
+- What works: PID holds the height with a payload it does not know.
+- What does not: short flights down with a heavy payload. All 4 exam failures are of this kind, 0.03 to 0.15 s too late, because I first adds up in the wrong direction. The gains were not changed after the exam.
+- Lesson: gains tuned on one flight did not carry over to other flights. Tuning, validation and exam flights are kept apart.
+- `s2_06_payload_validation_20261226_120648.json` records wrong gains: both controllers really flew 30 / 3 / 2.35.
+- The scripts keep only their latest version. Older variants (motors off above 5 m, the grid on 9 flights) are described here and in the notes, but are not in the code.
 
 ### 2026-12-25: Stage 1 done, world and physics
 

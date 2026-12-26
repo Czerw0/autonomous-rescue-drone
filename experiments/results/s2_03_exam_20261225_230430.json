@@ -1,0 +1,1224 @@
+{
+ "experiment": "s2_03_exam",
+ "seed": 2,
+ "flights": 100,
+ "flight_s": 15.0,
+ "max_error_m": 0.1,
+ "base_time_s": 2.0,
+ "time_per_metre_s": 1.0,
+ "kp_n_per_m": 2.0,
+ "controllers": {
+  "P": {
+   "kd_n_s_per_m": 0.0,
+   "successes": 3,
+   "rows": [
+    {
+     "start_m": 3.57,
+     "target_m": 4.643,
+     "success": false,
+     "final_error_m": 0.471
+    },
+    {
+     "start_m": 3.791,
+     "target_m": 3.814,
+     "success": true,
+     "final_error_m": 0.0205
+    },
+    {
+     "start_m": 6.885,
+     "target_m": 5.68,
+     "success": false,
+     "final_error_m": -0.4961
+    },
+    {
+     "start_m": 2.551,
+     "target_m": 3.713,
+     "success": false,
+     "final_error_m": 0.4881
+    },
+    {
+     "start_m": 5.601,
+     "target_m": 7.458,
+     "success": false,
+     "final_error_m": 0.5824
+    },
+    {
+     "start_m": 6.371,
+     "target_m": 7.771,
+     "success": false,
+     "final_error_m": 0.5276
+    },
+    {
+     "start_m": 3.127,
+     "target_m": 2.357,
+     "success": false,
+     "final_error_m": -0.3977
+    },
+    {
+     "start_m": 2.331,
+     "target_m": 3.254,
+     "success": false,
+     "final_error_m": 0.4378
+    },
+    {
+     "start_m": 3.65,
+     "target_m": 5.378,
+     "success": false,
+     "final_error_m": 0.5692
+    },
+    {
+     "start_m": 5.945,
+     "target_m": 6.624,
+     "success": false,
+     "final_error_m": 0.37
+    },
+    {
+     "start_m": 5.374,
+     "target_m": 2.384,
+     "success": false,
+     "final_error_m": -0.6521
+    },
+    {
+     "start_m": 2.9,
+     "target_m": 3.109,
+     "success": false,
+     "final_error_m": 0.1581
+    },
+    {
+     "start_m": 4.596,
+     "target_m": 4.74,
+     "success": false,
+     "final_error_m": 0.1157
+    },
+    {
+     "start_m": 6.016,
+     "target_m": 6.012,
+     "success": true,
+     "final_error_m": -0.0033
+    },
+    {
+     "start_m": 4.537,
+     "target_m": 7.42,
+     "success": false,
+     "final_error_m": 0.6481
+    },
+    {
+     "start_m": 5.799,
+     "target_m": 7.202,
+     "success": false,
+     "final_error_m": 0.5281
+    },
+    {
+     "start_m": 7.805,
+     "target_m": 6.763,
+     "success": false,
+     "final_error_m": -0.4645
+    },
+    {
+     "start_m": 6.098,
+     "target_m": 2.316,
+     "success": false,
+     "final_error_m": -0.6718
+    },
+    {
+     "start_m": 4.35,
+     "target_m": 7.86,
+     "success": false,
+     "final_error_m": 0.6668
+    },
+    {
+     "start_m": 3.124,
+     "target_m": 5.688,
+     "success": false,
+     "final_error_m": 0.6335
+    },
+    {
+     "start_m": 4.076,
+     "target_m": 2.517,
+     "success": false,
+     "final_error_m": -0.5494
+    },
+    {
+     "start_m": 5.066,
+     "target_m": 3.53,
+     "success": false,
+     "final_error_m": -0.5465
+    },
+    {
+     "start_m": 7.347,
+     "target_m": 5.725,
+     "success": false,
+     "final_error_m": -0.5572
+    },
+    {
+     "start_m": 6.653,
+     "target_m": 4.314,
+     "success": false,
+     "final_error_m": -0.6205
+    },
+    {
+     "start_m": 3.909,
+     "target_m": 4.68,
+     "success": false,
+     "final_error_m": 0.3977
+    },
+    {
+     "start_m": 7.545,
+     "target_m": 6.828,
+     "success": false,
+     "final_error_m": -0.382
+    },
+    {
+     "start_m": 4.825,
+     "target_m": 6.944,
+     "success": false,
+     "final_error_m": 0.605
+    },
+    {
+     "start_m": 6.163,
+     "target_m": 5.281,
+     "success": false,
+     "final_error_m": -0.4275
+    },
+    {
+     "start_m": 2.643,
+     "target_m": 6.755,
+     "success": false,
+     "final_error_m": 0.6758
+    },
+    {
+     "start_m": 2.627,
+     "target_m": 4.436,
+     "success": false,
+     "final_error_m": 0.5776
+    },
+    {
+     "start_m": 3.211,
+     "target_m": 7.847,
+     "success": false,
+     "final_error_m": 0.6785
+    },
+    {
+     "start_m": 7.307,
+     "target_m": 5.631,
+     "success": false,
+     "final_error_m": -0.5634
+    },
+    {
+     "start_m": 6.079,
+     "target_m": 7.806,
+     "success": false,
+     "final_error_m": 0.5691
+    },
+    {
+     "start_m": 7.095,
+     "target_m": 2.264,
+     "success": false,
+     "final_error_m": 2.1767
+    },
+    {
+     "start_m": 5.867,
+     "target_m": 7.296,
+     "success": false,
+     "final_error_m": 0.5319
+    },
+    {
+     "start_m": 4.439,
+     "target_m": 5.356,
+     "success": false,
+     "final_error_m": 0.4362
+    },
+    {
+     "start_m": 5.099,
+     "target_m": 6.282,
+     "success": false,
+     "final_error_m": 0.492
+    },
+    {
+     "start_m": 5.561,
+     "target_m": 3.156,
+     "success": false,
+     "final_error_m": -0.6245
+    },
+    {
+     "start_m": 7.173,
+     "target_m": 5.292,
+     "success": false,
+     "final_error_m": -0.5846
+    },
+    {
+     "start_m": 4.629,
+     "target_m": 3.736,
+     "success": false,
+     "final_error_m": -0.4304
+    },
+    {
+     "start_m": 7.353,
+     "target_m": 2.633,
+     "success": false,
+     "final_error_m": -0.6786
+    },
+    {
+     "start_m": 5.682,
+     "target_m": 2.019,
+     "success": false,
+     "final_error_m": 1.9319
+    },
+    {
+     "start_m": 6.976,
+     "target_m": 7.441,
+     "success": false,
+     "final_error_m": 0.2907
+    },
+    {
+     "start_m": 4.988,
+     "target_m": 6.025,
+     "success": false,
+     "final_error_m": 0.4634
+    },
+    {
+     "start_m": 6.155,
+     "target_m": 3.23,
+     "success": false,
+     "final_error_m": -0.6497
+    },
+    {
+     "start_m": 4.034,
+     "target_m": 3.547,
+     "success": false,
+     "final_error_m": -0.3001
+    },
+    {
+     "start_m": 5.137,
+     "target_m": 4.794,
+     "success": false,
+     "final_error_m": -0.2343
+    },
+    {
+     "start_m": 3.297,
+     "target_m": 6.91,
+     "success": false,
+     "final_error_m": 0.6689
+    },
+    {
+     "start_m": 2.604,
+     "target_m": 2.706,
+     "success": true,
+     "final_error_m": 0.0844
+    },
+    {
+     "start_m": 2.232,
+     "target_m": 7.807,
+     "success": false,
+     "final_error_m": 0.6745
+    },
+    {
+     "start_m": 6.212,
+     "target_m": 7.663,
+     "success": false,
+     "final_error_m": 0.5351
+    },
+    {
+     "start_m": 4.739,
+     "target_m": 3.468,
+     "success": false,
+     "final_error_m": -0.5074
+    },
+    {
+     "start_m": 7.386,
+     "target_m": 5.845,
+     "success": false,
+     "final_error_m": -0.5471
+    },
+    {
+     "start_m": 7.011,
+     "target_m": 4.161,
+     "success": false,
+     "final_error_m": -0.6468
+    },
+    {
+     "start_m": 4.311,
+     "target_m": 6.184,
+     "success": false,
+     "final_error_m": 0.5839
+    },
+    {
+     "start_m": 7.842,
+     "target_m": 2.521,
+     "success": false,
+     "final_error_m": 2.4343
+    },
+    {
+     "start_m": 5.552,
+     "target_m": 4.82,
+     "success": false,
+     "final_error_m": -0.3865
+    },
+    {
+     "start_m": 6.595,
+     "target_m": 5.531,
+     "success": false,
+     "final_error_m": -0.4691
+    },
+    {
+     "start_m": 4.443,
+     "target_m": 5.759,
+     "success": false,
+     "final_error_m": 0.5147
+    },
+    {
+     "start_m": 3.177,
+     "target_m": 6.157,
+     "success": false,
+     "final_error_m": 0.6518
+    },
+    {
+     "start_m": 3.031,
+     "target_m": 7.348,
+     "success": false,
+     "final_error_m": 0.6774
+    },
+    {
+     "start_m": 3.087,
+     "target_m": 3.448,
+     "success": false,
+     "final_error_m": 0.2427
+    },
+    {
+     "start_m": 5.623,
+     "target_m": 2.919,
+     "success": false,
+     "final_error_m": -0.6404
+    },
+    {
+     "start_m": 2.676,
+     "target_m": 4.344,
+     "success": false,
+     "final_error_m": 0.5625
+    },
+    {
+     "start_m": 2.119,
+     "target_m": 5.413,
+     "success": false,
+     "final_error_m": 0.6616
+    },
+    {
+     "start_m": 6.998,
+     "target_m": 7.763,
+     "success": false,
+     "final_error_m": 0.3961
+    },
+    {
+     "start_m": 2.596,
+     "target_m": 6.263,
+     "success": false,
+     "final_error_m": 0.6699
+    },
+    {
+     "start_m": 4.704,
+     "target_m": 6.431,
+     "success": false,
+     "final_error_m": 0.5691
+    },
+    {
+     "start_m": 4.931,
+     "target_m": 7.836,
+     "success": false,
+     "final_error_m": 0.649
+    },
+    {
+     "start_m": 5.722,
+     "target_m": 3.606,
+     "success": false,
+     "final_error_m": -0.6047
+    },
+    {
+     "start_m": 5.024,
+     "target_m": 3.557,
+     "success": false,
+     "final_error_m": -0.5372
+    },
+    {
+     "start_m": 7.624,
+     "target_m": 4.535,
+     "success": false,
+     "final_error_m": -0.6555
+    },
+    {
+     "start_m": 6.502,
+     "target_m": 3.773,
+     "success": false,
+     "final_error_m": -0.6416
+    },
+    {
+     "start_m": 5.447,
+     "target_m": 5.907,
+     "success": false,
+     "final_error_m": 0.2886
+    },
+    {
+     "start_m": 5.704,
+     "target_m": 7.71,
+     "success": false,
+     "final_error_m": 0.5959
+    },
+    {
+     "start_m": 5.039,
+     "target_m": 2.921,
+     "success": false,
+     "final_error_m": -0.605
+    },
+    {
+     "start_m": 7.789,
+     "target_m": 5.108,
+     "success": false,
+     "final_error_m": -0.6393
+    },
+    {
+     "start_m": 3.36,
+     "target_m": 6.065,
+     "success": false,
+     "final_error_m": 0.6405
+    },
+    {
+     "start_m": 6.134,
+     "target_m": 4.959,
+     "success": false,
+     "final_error_m": -0.4907
+    },
+    {
+     "start_m": 5.331,
+     "target_m": 7.482,
+     "success": false,
+     "final_error_m": 0.6075
+    },
+    {
+     "start_m": 2.252,
+     "target_m": 6.421,
+     "success": false,
+     "final_error_m": 0.6763
+    },
+    {
+     "start_m": 3.777,
+     "target_m": 7.293,
+     "success": false,
+     "final_error_m": 0.667
+    },
+    {
+     "start_m": 7.563,
+     "target_m": 2.671,
+     "success": false,
+     "final_error_m": 2.5834
+    },
+    {
+     "start_m": 6.707,
+     "target_m": 3.175,
+     "success": false,
+     "final_error_m": -0.6673
+    },
+    {
+     "start_m": 2.077,
+     "target_m": 2.394,
+     "success": false,
+     "final_error_m": 0.2207
+    },
+    {
+     "start_m": 3.78,
+     "target_m": 6.976,
+     "success": false,
+     "final_error_m": 0.6589
+    },
+    {
+     "start_m": 2.059,
+     "target_m": 7.777,
+     "success": false,
+     "final_error_m": 0.6731
+    },
+    {
+     "start_m": 6.965,
+     "target_m": 2.084,
+     "success": false,
+     "final_error_m": 1.9967
+    },
+    {
+     "start_m": 2.662,
+     "target_m": 6.736,
+     "success": false,
+     "final_error_m": 0.6755
+    },
+    {
+     "start_m": 2.345,
+     "target_m": 6.367,
+     "success": false,
+     "final_error_m": 0.6749
+    },
+    {
+     "start_m": 7.891,
+     "target_m": 7.449,
+     "success": false,
+     "final_error_m": -0.2809
+    },
+    {
+     "start_m": 4.675,
+     "target_m": 3.622,
+     "success": false,
+     "final_error_m": -0.4667
+    },
+    {
+     "start_m": 3.91,
+     "target_m": 6.289,
+     "success": false,
+     "final_error_m": 0.6229
+    },
+    {
+     "start_m": 2.294,
+     "target_m": 3.425,
+     "success": false,
+     "final_error_m": 0.4823
+    },
+    {
+     "start_m": 4.338,
+     "target_m": 2.456,
+     "success": false,
+     "final_error_m": -0.5847
+    },
+    {
+     "start_m": 4.196,
+     "target_m": 6.471,
+     "success": false,
+     "final_error_m": 0.6163
+    },
+    {
+     "start_m": 5.141,
+     "target_m": 2.253,
+     "success": false,
+     "final_error_m": -0.6483
+    },
+    {
+     "start_m": 2.041,
+     "target_m": 6.198,
+     "success": false,
+     "final_error_m": 0.6762
+    },
+    {
+     "start_m": 2.888,
+     "target_m": 3.701,
+     "success": false,
+     "final_error_m": 0.4095
+    },
+    {
+     "start_m": 3.259,
+     "target_m": 4.925,
+     "success": false,
+     "final_error_m": 0.5622
+    }
+   ]
+  },
+  "PD": {
+   "kd_n_s_per_m": 3.0,
+   "successes": 100,
+   "rows": [
+    {
+     "start_m": 3.57,
+     "target_m": 4.643,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.791,
+     "target_m": 3.814,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.885,
+     "target_m": 5.68,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.551,
+     "target_m": 3.713,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.601,
+     "target_m": 7.458,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.371,
+     "target_m": 7.771,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.127,
+     "target_m": 2.357,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.331,
+     "target_m": 3.254,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.65,
+     "target_m": 5.378,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.945,
+     "target_m": 6.624,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.374,
+     "target_m": 2.384,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.9,
+     "target_m": 3.109,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.596,
+     "target_m": 4.74,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.016,
+     "target_m": 6.012,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.537,
+     "target_m": 7.42,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.799,
+     "target_m": 7.202,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 7.805,
+     "target_m": 6.763,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 6.098,
+     "target_m": 2.316,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.35,
+     "target_m": 7.86,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.124,
+     "target_m": 5.688,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.076,
+     "target_m": 2.517,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.066,
+     "target_m": 3.53,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 7.347,
+     "target_m": 5.725,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 6.653,
+     "target_m": 4.314,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 3.909,
+     "target_m": 4.68,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 7.545,
+     "target_m": 6.828,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.825,
+     "target_m": 6.944,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.163,
+     "target_m": 5.281,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.643,
+     "target_m": 6.755,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.627,
+     "target_m": 4.436,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.211,
+     "target_m": 7.847,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 7.307,
+     "target_m": 5.631,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 6.079,
+     "target_m": 7.806,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 7.095,
+     "target_m": 2.264,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.867,
+     "target_m": 7.296,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.439,
+     "target_m": 5.356,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.099,
+     "target_m": 6.282,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.561,
+     "target_m": 3.156,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 7.173,
+     "target_m": 5.292,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.629,
+     "target_m": 3.736,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 7.353,
+     "target_m": 2.633,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.682,
+     "target_m": 2.019,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 6.976,
+     "target_m": 7.441,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.988,
+     "target_m": 6.025,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.155,
+     "target_m": 3.23,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.034,
+     "target_m": 3.547,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.137,
+     "target_m": 4.794,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 3.297,
+     "target_m": 6.91,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.604,
+     "target_m": 2.706,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.232,
+     "target_m": 7.807,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.212,
+     "target_m": 7.663,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.739,
+     "target_m": 3.468,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 7.386,
+     "target_m": 5.845,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 7.011,
+     "target_m": 4.161,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.311,
+     "target_m": 6.184,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 7.842,
+     "target_m": 2.521,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.552,
+     "target_m": 4.82,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 6.595,
+     "target_m": 5.531,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.443,
+     "target_m": 5.759,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.177,
+     "target_m": 6.157,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.031,
+     "target_m": 7.348,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.087,
+     "target_m": 3.448,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.623,
+     "target_m": 2.919,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.676,
+     "target_m": 4.344,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.119,
+     "target_m": 5.413,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.998,
+     "target_m": 7.763,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.596,
+     "target_m": 6.263,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.704,
+     "target_m": 6.431,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.931,
+     "target_m": 7.836,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.722,
+     "target_m": 3.606,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.024,
+     "target_m": 3.557,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 7.624,
+     "target_m": 4.535,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 6.502,
+     "target_m": 3.773,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.447,
+     "target_m": 5.907,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.704,
+     "target_m": 7.71,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.039,
+     "target_m": 2.921,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 7.789,
+     "target_m": 5.108,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 3.36,
+     "target_m": 6.065,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.134,
+     "target_m": 4.959,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 5.331,
+     "target_m": 7.482,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.252,
+     "target_m": 6.421,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.777,
+     "target_m": 7.293,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 7.563,
+     "target_m": 2.671,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 6.707,
+     "target_m": 3.175,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.077,
+     "target_m": 2.394,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.78,
+     "target_m": 6.976,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.059,
+     "target_m": 7.777,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 6.965,
+     "target_m": 2.084,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.662,
+     "target_m": 6.736,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.345,
+     "target_m": 6.367,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 7.891,
+     "target_m": 7.449,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.675,
+     "target_m": 3.622,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 3.91,
+     "target_m": 6.289,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.294,
+     "target_m": 3.425,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 4.338,
+     "target_m": 2.456,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 4.196,
+     "target_m": 6.471,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 5.141,
+     "target_m": 2.253,
+     "success": true,
+     "final_error_m": -0.0
+    },
+    {
+     "start_m": 2.041,
+     "target_m": 6.198,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 2.888,
+     "target_m": 3.701,
+     "success": true,
+     "final_error_m": 0.0
+    },
+    {
+     "start_m": 3.259,
+     "target_m": 4.925,
+     "success": true,
+     "final_error_m": 0.0
+    }
+   ]
+  }
+ }
+}
