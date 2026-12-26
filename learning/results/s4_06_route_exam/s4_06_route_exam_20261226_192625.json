@@ -1,0 +1,42 @@
+{
+ "experiment": "s4_06_route_exam",
+ "exam_seed": 62,
+ "networks": "s4_05_train_route_20261226_184634",
+ "pass_mark": 95,
+ "targets": 8,
+ "checkpoint_radius_m": 0.2,
+ "final_radius_m": 0.05,
+ "slide_s": 0.2,
+ "exams": [
+  {
+   "network_seed": 0,
+   "successes": 100,
+   "crashes": 0,
+   "median_time_s": 9.61,
+   "median_checkpoint_speed_m_s": 1.43,
+   "mean_motor_jump": 0.096,
+   "median_max_tilt_deg": 32.6,
+   "routes_above_tilt_limit": 3
+  },
+  {
+   "network_seed": 1,
+   "successes": 100,
+   "crashes": 0,
+   "median_time_s": 8.98,
+   "median_checkpoint_speed_m_s": 1.68,
+   "mean_motor_jump": 0.113,
+   "median_max_tilt_deg": 39.1,
+   "routes_above_tilt_limit": 31
+  },
+  {
+   "network_seed": 2,
+   "successes": 100,
+   "crashes": 0,
+   "median_time_s": 9.73,
+   "median_checkpoint_speed_m_s": 1.3,
+   "mean_motor_jump": 0.102,
+   "median_max_tilt_deg": 33.6,
+   "routes_above_tilt_limit": 10
+  }
+ ]
+}

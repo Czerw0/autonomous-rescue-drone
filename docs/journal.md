@@ -3,7 +3,7 @@
 ## Current state
 
 - **Stage:** 3, first live learning
-- **Status:** criterion met 2026-12-26, waiting for Karol's confirmation
+- **Status:** done, criterion met, closed by Karol with `/end-session` 2026-12-26
 - **Next step:** open stage 4, flight to a point and landing, with `/start-stage 4`. Known problem to solve there: overshoot of up to 0.8 m.
 
 ### Stage 0 checklist

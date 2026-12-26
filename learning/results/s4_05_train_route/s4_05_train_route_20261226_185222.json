@@ -1,0 +1,67 @@
+{
+ "experiment": "s4_05_train_route",
+ "validation_seed": 60,
+ "training_steps": 2000000,
+ "start_from": "s4_05_train_route_20261226_184634",
+ "speed_weight": 0.1,
+ "tilt_weight": 0.5,
+ "rows": [
+  {
+   "training_seed": 0,
+   "before": {
+    "successes": 74,
+    "crashes": 0,
+    "median_time_s": 10.6,
+    "median_checkpoint_speed_m_s": 1.05,
+    "median_max_tilt_deg": 35.7,
+    "routes_above_tilt_limit": 6
+   },
+   "after": {
+    "successes": 50,
+    "crashes": 0,
+    "median_time_s": 11.16,
+    "median_checkpoint_speed_m_s": 1.14,
+    "median_max_tilt_deg": 45.1,
+    "routes_above_tilt_limit": 51
+   }
+  },
+  {
+   "training_seed": 1,
+   "before": {
+    "successes": 95,
+    "crashes": 0,
+    "median_time_s": 11.0,
+    "median_checkpoint_speed_m_s": 1.18,
+    "median_max_tilt_deg": 46.3,
+    "routes_above_tilt_limit": 55
+   },
+   "after": {
+    "successes": 73,
+    "crashes": 1,
+    "median_time_s": 9.8,
+    "median_checkpoint_speed_m_s": 1.37,
+    "median_max_tilt_deg": 43.0,
+    "routes_above_tilt_limit": 33
+   }
+  },
+  {
+   "training_seed": 2,
+   "before": {
+    "successes": 89,
+    "crashes": 0,
+    "median_time_s": 10.88,
+    "median_checkpoint_speed_m_s": 1.02,
+    "median_max_tilt_deg": 41.3,
+    "routes_above_tilt_limit": 27
+   },
+   "after": {
+    "successes": 79,
+    "crashes": 0,
+    "median_time_s": 9.5,
+    "median_checkpoint_speed_m_s": 1.09,
+    "median_max_tilt_deg": 45.3,
+    "routes_above_tilt_limit": 54
+   }
+  }
+ ]
+}

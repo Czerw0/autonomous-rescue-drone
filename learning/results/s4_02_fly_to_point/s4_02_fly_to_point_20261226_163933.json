@@ -1,0 +1,30 @@
+{
+ "experiment": "s4_02_fly_to_point",
+ "validation_seed": 40,
+ "training_steps": 500000,
+ "drones": 8,
+ "steps_per_drone": 1024,
+ "batch_size": 256,
+ "start_log_std": -1.0,
+ "max_target_offset_m": 2.0,
+ "speed_weight": 0.0,
+ "rows": [
+  {
+   "training_seed": 0,
+   "crashes": 99,
+   "final_errors_m": [
+    5.5838
+   ]
+  },
+  {
+   "training_seed": 1,
+   "crashes": 100,
+   "final_errors_m": []
+  },
+  {
+   "training_seed": 2,
+   "crashes": 100,
+   "final_errors_m": []
+  }
+ ]
+}

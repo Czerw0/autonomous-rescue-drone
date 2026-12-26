@@ -185,6 +185,12 @@ Rules for working with Blender through MCP:
 
 - We do: 3D movement, flight to a target, landing on flat ground, then on a slope.
 - You learn: learning from easy to hard, control layers, reward design.
+- The network controls the four motors directly, without a tilt controller below it (Karol's decision 2026-12-26). First flight to a point in the air, then landing.
+- Reaching the target (Karol's decision 2026-12-26): the rule from stage 2 in 3D. At the latest 2 s + 1 s per metre of distance after the start, the drone is within 10 cm of the target and stays there until the end of the 10 s flight.
+- Result of the first part (2026-12-26): three networks each pass 100 of 100 new flights to a point up to 2 m away on each axis (`s4_03_point_exam`, seed 41). Landing is still open.
+- Several targets (Karol's decision 2026-12-26): the drone flies through a checkpoint (within 10 cm) without stopping and stops at the final target (within 5 cm). The light drone may turn at full speed, the heavy transport drone in stage 9 may not.
+- On a route the network sees the current target and 2 more points ahead (Karol's decision 2026-12-26), and no longer its position in the world: with it the drone got lost about 8 m from the start.
+- Order agreed with Karol 2026-12-26: several targets in a row, then landing on flat ground, then on a slope. Path planning around obstacles comes in stage 5. Karol wants the tilt to stay below 45 degrees; about a third of the flights exceed it now, to be solved with landing.
 - Done when: it reaches the target in 95 out of 100 trials and lands without tipping over in 90 out of 100.
 
 ### 5. Large world and weather

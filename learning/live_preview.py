@@ -49,6 +49,20 @@ class Progress(BaseCallback):
             pass  # the window is reading the old snapshot right now, the next one will replace it
 
 
+def draw_route(viewer, route):
+    """Blue balls are checkpoints, the orange one is the final target, thin lines show the path. Nothing can be hit."""
+    corners_m = np.vstack([[0.0, 0.0, 5.0], route])  # every route starts 5 m above the middle of the world
+    for i, point_m in enumerate(route):
+        ball, line = viewer.user_scn.geoms[2 * i], viewer.user_scn.geoms[2 * i + 1]
+        color = [1.0, 0.5, 0.0, 0.8] if i == len(route) - 1 else [0.2, 0.5, 1.0, 0.6]
+        mujoco.mjv_initGeom(ball, type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[0.1, 0, 0],
+                            pos=point_m, mat=np.eye(3).flatten(), rgba=color)
+        mujoco.mjv_initGeom(line, type=mujoco.mjtGeom.mjGEOM_CAPSULE, size=np.zeros(3), pos=np.zeros(3),
+                            mat=np.eye(3).flatten(), rgba=[0.2, 0.5, 1.0, 0.3])
+        mujoco.mjv_connector(line, mujoco.mjtGeom.mjGEOM_CAPSULE, 0.015, corners_m[i], corners_m[i + 1])
+    viewer.user_scn.ngeom = 2 * len(route)
+
+
 def fly_in_window(viewer, env, network, flight, flight_s):
     """Show one flight at normal speed. flight is (start_m, target_m, payload_kg)."""
     start_m, target_m, payload_kg = flight

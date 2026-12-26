@@ -1,0 +1,67 @@
+{
+ "experiment": "s4_05_train_route",
+ "validation_seed": 60,
+ "training_steps": 1000000,
+ "start_from": "zero",
+ "speed_weight": 0.1,
+ "tilt_weight": 0.5,
+ "rows": [
+  {
+   "training_seed": 0,
+   "before": {
+    "successes": 0,
+    "crashes": 100,
+    "median_time_s": null,
+    "median_checkpoint_speed_m_s": 3.83,
+    "median_max_tilt_deg": 91.4,
+    "routes_above_tilt_limit": 100
+   },
+   "after": {
+    "successes": 74,
+    "crashes": 0,
+    "median_time_s": 10.6,
+    "median_checkpoint_speed_m_s": 1.05,
+    "median_max_tilt_deg": 35.7,
+    "routes_above_tilt_limit": 6
+   }
+  },
+  {
+   "training_seed": 1,
+   "before": {
+    "successes": 0,
+    "crashes": 100,
+    "median_time_s": null,
+    "median_checkpoint_speed_m_s": 3.98,
+    "median_max_tilt_deg": 90.9,
+    "routes_above_tilt_limit": 100
+   },
+   "after": {
+    "successes": 95,
+    "crashes": 0,
+    "median_time_s": 11.0,
+    "median_checkpoint_speed_m_s": 1.18,
+    "median_max_tilt_deg": 46.3,
+    "routes_above_tilt_limit": 55
+   }
+  },
+  {
+   "training_seed": 2,
+   "before": {
+    "successes": 0,
+    "crashes": 100,
+    "median_time_s": null,
+    "median_checkpoint_speed_m_s": null,
+    "median_max_tilt_deg": 90.8,
+    "routes_above_tilt_limit": 100
+   },
+   "after": {
+    "successes": 89,
+    "crashes": 0,
+    "median_time_s": 10.88,
+    "median_checkpoint_speed_m_s": 1.02,
+    "median_max_tilt_deg": 41.3,
+    "routes_above_tilt_limit": 27
+   }
+  }
+ ]
+}

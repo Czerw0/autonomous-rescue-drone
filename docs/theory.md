@@ -592,3 +592,303 @@ Result of `learning/s3/s3_08_decision_step.py` (the network from s3_06, trained 
 - Why it overshoots: the reward counts distance and, weakly, speed. Arriving sooner saves more points than a short overshoot costs.
 - Karol: high in the air a small overshoot does not matter, but at landing it means a crash. The same error has a different
   price in different places, so the reward for landing must be different from the reward for flying.
+
+## Stage 4: flight to a point and landing
+
+### Why sideways flight is harder than height
+
+- Height: thrust changes the vertical speed directly. One decision, one effect.
+- Sideways there is a chain: **motor difference → rotation speed → tilt → sideways speed → position**.
+  The motors act only on the first link. The position reacts last, with a delay.
+- With the height held, the sideways acceleration is **g · tan(tilt)**: 10 degrees gives 1.7 m/s², 20 degrees 3.6 m/s².
+
+### Control layers
+
+Instead of one pilot that does everything, each layer gives an order to the one below:
+
+| Layer | Question it answers | Output |
+|---|---|---|
+| Position | where am I, where is the target? | wanted speed |
+| Speed | am I flying at the wanted speed? | wanted tilt and total thrust |
+| Tilt | am I tilted as ordered? | difference between the motors |
+
+- Each layer is simple and can be tested alone, from the bottom up.
+- A lower layer must be clearly faster than the one above. Otherwise the upper one corrects an order that has not been carried out yet.
+- The network can replace the upper layers and leave balancing to an ordinary controller (option C from stage 2).
+  It then does not have to learn from zero how not to fall over.
+
+### Karol's decision: the network controls all four motors
+
+- There is no tilt controller below the network (option A from stage 2). It must learn to balance, fly and brake at once.
+- The layers above still describe the physics: the network has to discover this chain by itself.
+- The price: longer training, and when something fails it is harder to tell which part is the cause.
+- Easy to hard: first a point up to 2 m away on each axis, in the air, without landing. Then further away, then landing.
+- The decision step is 0.02 s instead of 0.05 s, because balance needs quicker reactions than height.
+
+### A crash ends the flight
+
+In stage 3 every flight lasted 15 s. Now a flight ends early when the drone turns past 90 degrees, touches the ground
+or flies more than 10 m away from the target. So the sign of the reward starts to matter (see "Penalty or reward?" in stage 3).
+
+### Observation and reward for flight to a point (Karol's decisions)
+
+- Observation, 21 numbers: position (3), offset to the target in x, y, z (3), velocity (3), rotation matrix (9), rotation speed (3).
+- The offset is the error from stage 3, now with a direction on three axes. Without it every flight looks the same at the start,
+  so the network could not know which way to fly.
+- The tilt alone is not enough: a level drone can still be rotating. That is why the rotation speed is there.
+- Reward: **−(|x| + |y| + |z|)** of the offset at every step, **−1000** for a crash.
+- Why the crash must cost so much: hovering 2 m away for a whole flight gives 500 · (−2) = −1000 points in total. With gamma 0.99 the network
+  feels about −200 of it, because far future points count less. The penalty for a crash must be larger than that,
+  otherwise the cheapest thing is to crash at once.
+
+### The size of the reward numbers matters
+
+The first trainings failed: 99, 100 and 100 crashes in 100 flights (`s4_02_fly_to_point`, reward as above, 500,000 decisions).
+Raising the crash penalty to −10,000 and −100,000 did not help. Comparison made by Claude, 400,000 decisions, 2 trainings per version, 50 test flights:
+
+| Reward | Crashes | Median final distance |
+|---|---|---|
+| −distance, crash −1000 | 99-100 of 100 (the run above) | - |
+| 10 − distance, crash −1000 | 49 and 50 of 50 | - |
+| **(−distance, crash −1000) / 100** | **0 and 0 of 50** | 0.25-0.32 m |
+| (10 − distance, crash −1000) / 100 | 0 and 0 of 50 | 0.29-0.30 m |
+
+- Dividing everything by 100 does not change which flight is best. It only makes the learning possible.
+- Likely reason: PPO trains two networks at once. The **policy** flies, the **critic** predicts the sum of future points.
+  With sums in the thousands the critic makes huge errors. PPO limits the size of one update for both networks together,
+  so the critic uses up almost the whole limit and the policy hardly changes.
+- That is why a larger penalty makes it worse, not better.
+- Rule of thumb: rewards of about −1 to 1 per step, and a crash of about −10.
+
+Karol's run with the smaller numbers (`s4_02_fly_to_point_20261226_165621`, 500,000 decisions, 100 test flights): **0, 0, 0 crashes**,
+median final distance 25, 21 and 23 cm, largest 30 cm. The network can fly, but it stops next to the target.
+
+### Bonus for being at the target (Karol's idea)
+
+- At 25 cm from the target the drone loses only about 0.003 points per step, so there is little to gain from the last centimetres.
+  A bonus near the target makes them worth more.
+- A position is three decimal numbers. The drone will practically never be **exactly** at the target, so `position == target` never gives the bonus.
+  It needs a zone: distance smaller than a chosen radius.
+- A small zone is precise, but a beginner rarely finds it (sparse reward). A large zone is easy to find, but does not force precision.
+
+Karol's runs with bonus zones (100 test flights, 0 or 1 crash per network): median final distance 16-27 cm, no clear gain. Two separate reasons:
+
+1. **Order of the conditions.** `if d < 0.2 ... elif d < 0.1` never reaches the second level: 0.05 is also smaller than 0.2,
+   so the first condition always wins. Check the smallest zone first. A zone of 0 can never be reached.
+2. **Uneven action (mistake by Claude).** Action +1 added 9.75 N to a motor, −1 took away only 3.25 N. In training the network adds random attempts
+   to its actions, and with this scale they lift the drone on average. The network learned to compensate for that. In the test
+   there is no randomness, so the drone hung 14-25 cm **below** the target, although in x and y it was almost exact.
+
+Now one unit of action changes the thrust equally in both directions. Comparison by Claude (500,000 decisions, 2 trainings each, 50 test flights, no crashes):
+
+| Version | Median final distance |
+|---|---|
+| correct order only | 11.4 and 10.6 cm |
+| even action only | 7.5 and 6.1 cm |
+| **both** | **3.1 and 2.8 cm** |
+
+- Training score and test score can differ, because the training flies with random attempts and the test without them.
+  When they disagree, look at **where** the error is (here: only in height), not only at how large it is.
+- Networks saved before this change do not fit the new environment.
+
+Karol's run after both corrections (`s4_02_fly_to_point_20261226_172148`, 600,000 decisions, one zone of 5 cm with a bonus of 1.0, validation seed 40):
+
+| Training | Successful flights | Crashes | Median final distance |
+|---|---|---|---|
+| 0 | 85 | 15 | 2.9 cm |
+| 1 | 95 | 5 | 3.9 cm |
+| 2 | **100** | 0 | 2.7 cm |
+
+- One small zone was enough, several levels were not needed.
+- Every failed flight is a crash. No flight was too late or drifted away. All crashes are the drone turning past 90 degrees,
+  almost always to far, diagonal targets, and mostly within the first 1.2 s: when it tilts hard to speed up or to brake.
+- The reward counts distance and crashes, but says nothing about flying close to tipping over.
+- These are validation flights, used to choose the version. The stage result needs an exam on new flights.
+
+### Continuing the training of a network that already flies
+
+- `START_FROM` in `s4_02` loads the networks of an earlier run instead of random weights. The network keeps balancing and flying,
+  and learns only what the changed reward asks for.
+- It works only when the observation, the action and the network size stay the same. The reward may change.
+- The first moments can look worse: the critic still predicts points of the old reward and must adjust.
+- The old files stay untouched, so a failed attempt costs nothing.
+- A fair comparison: a changed reward against the same extra training **without** the change.
+  Otherwise it is not clear whether the new reward helped or simply the longer training.
+
+### Tilt penalty and the control training
+
+All six trainings continue the same three networks for 600,000 decisions (validation seed 40, 100 flights each).
+With the penalty: Karol's run `s4_02_fly_to_point_20261226_174012`, 0.5 per degree, divided by 100. Without: control run by Claude, not saved in the project.
+
+| | Successful flights | Crashes | Median of the largest tilt | Flights above 45 degrees |
+|---|---|---|---|---|
+| before (3 networks) | 85, 95, 100 | 15, 5, 0 | not measured | not measured |
+| longer training, no penalty | 100, 93, 92 | 0, 7, 8 | 41, 44, 50 | 43, 49, 60 |
+| **longer training, with penalty** | **100, 98, 100** | 0, 2, 0 | 43, 39, 42 | 45, 35, 44 |
+
+- Fewer crashes with the penalty: 2 against 15 in 300 flights. This suggests that it helps, but three trainings per version are not a proof.
+- It hardly changes the typical tilt. A penalty for every degree costs the same everywhere: the drone accepts it, because arriving sooner earns more.
+  It does not say that 45 degrees is a limit. A limit needs a penalty that starts near the limit and is clearly felt above it.
+- Flights above 45 degrees are the ones with a far target to the side: 2.1 m on average, against 1.1 m for the others.
+- Is a limit possible? At 30 degrees the sideways acceleration is 5.7 m/s². Speeding up and braking over 2.8 m then takes about 1.4 s,
+  and the rule allows 4.8 s. So there is plenty of time to fly more gently.
+
+### Exam of the flight to a point
+
+`learning/s4/s4_03_point_exam.py`, seed 41, 100 new flights, networks from `s4_02_fly_to_point_20261226_174012`:
+
+| Network | Successful flights | Crashes | Median time to target | Median final distance | Largest tilt | Flights above 45 degrees |
+|---|---|---|---|---|---|---|
+| 0 | **100** | 0 | 1.26 s | 2.2 cm | 84 degrees | 38 |
+| 1 | **100** | 0 | 1.32 s | 2.0 cm | 74 degrees | 28 |
+| 2 | **100** | 0 | 1.28 s | 1.5 cm | 81 degrees | 36 |
+
+- The pass mark of 95 is reached by all three networks. 100 of 100 again means "roughly 96% or more", not "never fails":
+  on the validation flights one of these networks crashed twice.
+- The exam covers only targets up to 2 m away on each axis and a start from a hover. It says nothing about longer flights.
+- Not solved yet: about a third of the flights exceed 45 degrees.
+
+### Routes: why the drone got lost
+
+`learning/s4/s4_04_route.py`, seed 50, smooth routes of 8 points, networks trained only on single targets
+(`s4_04_route_20261226_180513`; the second row was measured by Claude):
+
+| What the network sees | Full routes (3 networks) | Crashes |
+|---|---|---|
+| with its position in the world | 0, 0, 0 of 100 | 52, 46, 23 |
+| the same networks, position always reported as the start point | **100, 100, 100** | 0, 0, 0 |
+
+- In training the drone was never more than about 2 m from the start on each axis. The network got used to such numbers.
+  Around 8 m away it saw a position it had never met, and reacted badly. This is called leaving the **training distribution**.
+- The position was not needed at all: the way to fly depends on where the target is **relative to the drone**.
+- Rule: do not give the network numbers that it does not need. It can start to rely on them, and it shows only in a new situation.
+- A perfect exam did not reveal this, because the exam had the same short distances as the training.
+
+### Routes: why the drone stops at every checkpoint
+
+- Measured speed at a checkpoint: about 0.4-0.5 m/s, on average 1.0-1.2 m/s on the whole route. The drone almost stops at every point.
+- It does what it was taught: the reward paid for staying at the target. It also does not know what comes next, so it cannot prepare a turn.
+- Karol's idea: it should see **2 points further ahead**. After the last point the final target is repeated,
+  so three equal offsets mean "stop here".
+- New observation in `learning/route_env.py`, 24 numbers: offsets to 3 points (9), velocity (3), rotation (9), rotation speed (3). No position.
+- The old networks can still be used: the weights are moved to the new inputs, and the inputs for the 2 new points start with zero weight.
+  The moved networks fly 50 of 50 routes before any new training, so nothing learned is lost.
+
+### Why the drone kept stopping at the checkpoints
+
+Karol's first route training (`s4_05_train_route_20261226_182348`, 600,000 decisions, bonus 0.5 per checkpoint, 2.0 per step at the end) changed almost nothing:
+the speed at a checkpoint was 0.46, 0.34 and 0.69 m/s after, against 0.43, 0.39 and 0.54 before. Full routes: 100, 82, 97.
+
+Karol's idea: pay the final reward several times, so that arriving sooner gives more points. The thinking is right, and the reward already works
+this way, because 2.0 comes at every step. But the network does not feel it from far away: with gamma 0.99 and 50 decisions per second,
+a reward 8 s ahead counts 0.0003 of its value. A larger final reward does not change that.
+
+What Claude measured (100 validation routes, 2-3 trainings per row):
+
+| Start | Reward | Speed at a checkpoint | Full routes |
+|---|---|---|---|
+| old networks | Karol's, also with gamma 0.997 | 0.3-0.6 m/s | 86-100 |
+| old networks | for progress | 0.4-0.7 m/s | 74-100 |
+| zero, 1.5 million decisions | Karol's | 0.4-0.9 m/s | 0 |
+| **zero, 1.0 million decisions** | **for progress** | **1.2-1.5 m/s** | 96, 68, 83 |
+
+- **Reward for progress**: points for every metre by which the way to the end gets shorter. Flying faster pays at once, in the same second,
+  so the far end does not have to be felt. Going back costs the same points, so circling does not pay. Passing a checkpoint changes nothing in it.
+- **A strong habit**: the old networks practised stopping at a target for over a million decisions. Fine-tuning did not remove that.
+  Continuing the best network saves time when the new task extends the old one. Here the new task contradicts it.
+- The price: the fast networks often fail to stop well at the final target. They do not crash. More training did not fix it
+  (73, 60, 67 full routes after 1.5 million).
+
+Karol's training with the reward for progress, from zero (`s4_05_train_route_20261226_184634`, 1,000,000 decisions, validation seed 60):
+
+| Training | Full routes | Crashes | Median time | Speed at a checkpoint | Median of the largest tilt | Routes above 45 degrees |
+|---|---|---|---|---|---|---|
+| 0 | 74 | 0 | 10.6 s | 1.05 m/s | 36 | 6 |
+| 1 | 95 | 0 | 11.0 s | 1.18 m/s | 46 | 55 |
+| 2 | 89 | 0 | 10.9 s | 1.02 m/s | 41 | 27 |
+
+- The drone flies through the checkpoints more than twice as fast as before (0.34-0.69 m/s) and never crashes.
+- The first attempt at this reward had a mistake: the whole remaining way was subtracted at every step. Crashing at once cost −10,
+  hovering −12, so the drone learned to flip over at the start. Before every training compare three sums:
+  a good flight, hovering and a crash. The good flight must win and the crash must be the worst.
+
+### Jumping at the checkpoints
+
+Measured by Claude on the networks of `s4_05_train_route_20261226_184634`, 40 validation routes each:
+
+- **Before** a checkpoint the drone slows down from about 1.4-1.7 to 1.0-1.3 m/s, because it has to hit a zone of 10 cm.
+- **At** the checkpoint the current target changes in one moment to a point 1-2 m away. In the next decision the motors jump by about 0.6
+  (the whole range is 2), and the rotation grows from about 20-40 to over 200 degrees per second within 0.1 s. This is the visible jump.
+- Of 20 lost routes, 19 were lost at a checkpoint and only 1 at the final target.
+- Karol's guess: the radius is too small, so aiming is hard. **Confirmed.** The same networks on 100 validation routes, without any new training:
+
+| Checkpoint radius | Full routes (3 networks) | Median time | Speed at a checkpoint | Routes above 45 degrees |
+|---|---|---|---|---|
+| 10 cm | 74, 95, 89 | 10.6-11.0 s | 1.0-1.2 m/s | 6, 55, 27 |
+| **20 cm** | **100, 100, 100** | 8.6-9.2 s | 1.4-1.7 m/s | 4, 36, 10 |
+| 30 cm | 100, 100, 100 | 8.0-8.7 s | 1.6-2.0 m/s | 2, 21, 6 |
+
+- Before training longer, check whether the task itself is not harder than it needs to be.
+- Karol's second idea: a reward for changing the motor thrust smoothly. Right after a checkpoint every motor jumps by 4-5 N in one decision,
+  in the rest of the flight by about 0.1 N. All four motors behave similarly. The penalty would be for the difference between two
+  actions in a row. The network must then also see its last action, otherwise the penalty looks random to it.
+
+### Longer training did not help
+
+Karol expected the lost routes to be only a matter of longer training. `s4_05_train_route_20261226_185222` continued the networks
+for 2,000,000 more decisions with the 10 cm radius: full routes went **down** from 74, 95, 89 to 50, 73, 79.
+
+- The mean training reward stopped growing after about 800,000 decisions and later fell (training 0: from 38 to 18).
+- More training is not always better. PPO keeps changing the network, also when it has nothing more to gain, and can lose what it knew.
+  This is why every run is saved, and the next one continues the best run, not the last one.
+- With the 20 cm radius (Karol's decision) both the shorter and the longer trained networks fly 99-100 of 100 routes.
+  The difficulty was in the task, not in the amount of training.
+
+### Training with the 20 cm radius, and saving the best moment
+
+`s4_05_train_route_20261226_190540`, 500,000 more decisions: full routes went from 100, 100, 100 to 93, 93, 84, the median time from
+8.6-9.2 s to 8.1-9.5 s, and network 1 crashed 4 times. The mean reward was highest after about 250,000 decisions and then fell.
+
+- The reward pays for speed, so a network that already flies every route can only gain by taking more risk.
+- Now every training tests the network every 50,000 decisions on separate routes and keeps the **best moment**, not the last one.
+  The start network also takes part. This is called early stopping with checkpoints, as in ordinary deep learning.
+- Among the moments with at least 95% full routes, the one with the smallest motor jump wins.
+
+### Penalty for jerky motors: plain or squared?
+
+| How the motors change by 0.55 | Sum of the change | Sum of the **squared** change |
+|---|---|---|
+| in one decision | 0.55 | 0.30 |
+| in 5 equal steps | 0.55 | 0.06 |
+
+- The plain penalty costs the same for a jump and for a gentle change, so it does not ask for smoothness. The squared one does.
+
+### Where the jump really comes from: the target jumps
+
+The squared penalty (weight 0.5) makes the jump smaller, but slowly: from 0.55-0.63 to about 0.41-0.49 after 500,000 decisions.
+The reason is in the observation. At a checkpoint all visible points move by 1-2 m in one moment, and a network that sees a sudden change reacts suddenly.
+
+Test by Claude without any new training: after a checkpoint the visible points **slide** to the next ones (starting networks, 40 routes each):
+
+| Slide time | Full routes | Median time | Largest motor jump | Largest rotation |
+|---|---|---|---|---|
+| 0 s (jump) | 40, 40, 40 | 8.7-9.1 s | 0.55-0.63 | 206-221 deg/s |
+| 0.2 s | 40, 40, 40 | 9.2-9.6 s | 0.10-0.11 | 160-167 deg/s |
+| 0.4 s | 40, 40, 40 | 10.1-10.4 s | 0.05-0.06 | 94-101 deg/s |
+| 0.6 s | 40, 40, 40 | 10.9-11.3 s | 0.03-0.04 | 68-75 deg/s |
+
+- Smooth input gives smooth output. It is often easier to fix what the network sees than to fight the effect with the reward.
+- The price is time, because the drone turns towards the next point a little later.
+
+### Choosing the version for the routes
+
+Run `s4_05_train_route_20261226_191545` (penalty for jerky motors, weight 0.5) lowered the jump from 0.55-0.64 to 0.40-0.53,
+but full routes fell from 100, 100, 100 to 97, 94, 95 and 5 crashes came back. The same comparison with the sliding target (0.2 s, validation seed 60):
+
+| Networks | Full routes | Crashes | Median time | Motor jump |
+|---|---|---|---|---|
+| **before the penalty (`184634`)** | **100, 100, 100** | 0, 0, 0 | 9.2-9.7 s | 0.10-0.11 |
+| after the penalty (`191545`) | 98, 98, 96 | 1, 0, 0 | 8.4-9.2 s | 0.07-0.09 |
+
+- Chosen: the networks from before the penalty, with a slide of 0.2 s. A slightly larger jump is a fair price for no crashes.
+- The rule for saving the best moment accepted 95% of routes, so it exchanged safety for smoothness. The rule decides what "best" means.
