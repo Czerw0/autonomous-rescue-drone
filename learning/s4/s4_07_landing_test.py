@@ -16,8 +16,8 @@ import numpy as np
 import torch
 from s4_06_route_exam import NETWORK_SEEDS, NETWORKS, ROOT, load_network
 
-from landing_env import (MAX_LAST_HEIGHT_M, MAX_TOUCH_SPEED_M_S, MAX_TOUCH_TILT_DEG, MIN_LAST_HEIGHT_M, ZONE_RADIUS_M,
-                         LandingEnv, random_landing_route)
+from envs.landing_env import (MAX_LAST_HEIGHT_M, MAX_TOUCH_SPEED_M_S, MAX_TOUCH_TILT_DEG, MIN_LAST_HEIGHT_M, ZONE_RADIUS_M,
+                              LandingEnv, random_landing_route)
 from live_preview import draw_route
 
 VALIDATION_SEED = 80  # routes for comparing versions, not for the final exam

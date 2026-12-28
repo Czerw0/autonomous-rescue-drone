@@ -7,9 +7,9 @@ from the slope of the last landing to the slope of the next one. The drone canno
 import mujoco
 import numpy as np
 
-from landing_env import (MAX_LAST_HEIGHT_M, MAX_ZONE_OFFSET_M, MIN_CLEARANCE_M, MIN_LAST_HEIGHT_M, STAND_S, LandingEnv,
-                         ground_normal)
-from route_env import BASE_TIME_S, MAX_STEP_M, MAX_TURN_DEG, MIN_STEP_M, TARGETS, TIME_PER_METRE_S
+from envs.landing_env import (MAX_LAST_HEIGHT_M, MAX_ZONE_OFFSET_M, MIN_CLEARANCE_M, MIN_LAST_HEIGHT_M, STAND_S, LandingEnv,
+                              ground_normal)
+from envs.route_env import BASE_TIME_S, MAX_STEP_M, MAX_TURN_DEG, MIN_STEP_M, TARGETS, TIME_PER_METRE_S
 
 FIRST_HEIGHT_M = 1.5  # the first checkpoint is straight above the drone
 TOP_HEIGHT_M = 4.0

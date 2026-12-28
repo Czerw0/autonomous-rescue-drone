@@ -14,8 +14,8 @@ import mujoco
 import numpy as np
 from stable_baselines3 import PPO
 
-sys.path.append(str(Path(__file__).parent.parent))  # altitude_env.py is one folder up
-from altitude_env import HOVER_THRUST_N, AltitudeEnv
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
+from envs.altitude_env import HOVER_THRUST_N, AltitudeEnv
 
 SEED = 30  # start and target heights, never used in training or tuning
 FLIGHTS = 100

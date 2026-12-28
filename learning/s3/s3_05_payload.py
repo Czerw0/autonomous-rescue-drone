@@ -14,8 +14,8 @@ import numpy as np
 import torch
 from stable_baselines3 import PPO
 
-sys.path.append(str(Path(__file__).parent.parent))  # altitude_env.py is one folder up
-from altitude_env import AltitudeEnv
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
+from envs.altitude_env import AltitudeEnv
 
 SEE_LAST_ACTION = [False, True]
 TRAINING_SEEDS = [0, 1, 2]

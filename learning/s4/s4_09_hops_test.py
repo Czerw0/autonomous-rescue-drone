@@ -17,10 +17,10 @@ import torch
 from s4_06_route_exam import NETWORKS, ROOT, load_network
 from s4_07_landing_test import why_failed, why_not_standing
 
-from hops_env import HopsEnv, random_hop
-from landing_env import ZONE_RADIUS_M
+from envs.hops_env import HopsEnv, random_hop
+from envs.landing_env import ZONE_RADIUS_M
 from live_preview import draw_route
-from route_env import SLIDE_S
+from envs.route_env import SLIDE_S
 
 PILOT_SEED = 1
 VALIDATION_SEED = 90  # for comparing versions, not for an exam

@@ -83,7 +83,7 @@ The heavy drone does not need to search, because it flies to the position report
 1. Question and success criterion (a number).
 2. Theory in a nutshell, only what is needed now.
 3. The simplest version that works.
-4. Experiment: predict first, then run. We change one thing at a time.
+4. Experiment: we change one thing at a time. No predictions before the run any more (Karol's decision 2026-12-27).
 5. Exam on 100 random trials the model has not seen.
 6. Short note (what works, what does not, why) and a commit.
 
@@ -205,6 +205,22 @@ Rules for working with Blender through MCP:
 - We do: a world generator with zones, a distance sensor, wind. Option: real Tyrolean terrain from elevation data.
 - You learn: generating terrain from noise, collisions, noisy sensors, randomising conditions (domain randomization), splitting worlds into training and test sets.
 - Yourself: generator rules (where the forest is, where the rocks are). AI: textures and look.
+- First test (2026-12-27, `s5_01_wind_payload`, seed 100): the pilot of stage 4 lands 100 of 100 times in calm air, 42 in a steady wind of 8 m/s (16 knots), 0 with a payload of 1 kg. The motors are strong enough in a hover, the network was never trained for this.
+- New observation (Karol's decision 2026-12-27): the network also sees its last 4 motor settings. It is compared with the same training without them.
+- First training in weather (2026-12-27, `s5_02_train_weather`): the best network makes 88 of 100 landings in random weather (pilot 46), but the landings got worse during every training, because the practice routes had no landing. Karol's decision: the network practises real landings with its own reward.
+- Training with real landings (2026-12-27, `s5_03_train_landing`, seed 104): no gain, the best network is still `s5_02_train_weather_20261227_150148_A_seed2`, 90 of 100 in random weather and 100 in calm air. Karol's decision: version A stays, so the network sees its last 4 motor settings.
+- The radius of a checkpoint is 30 cm instead of 20 cm (Karol's decision 2026-12-27): the points in the air only show the way, precision matters above the landing place. A planned path must keep this margin from obstacles.
+- Wind is given in knots, 1 knot = 0.514 m/s (Karol's decision 2026-12-27). It has a base and gusts on top of it: usually +5 knots, up to +20 in some scenarios.
+- Gusts (accepted by Karol 2026-12-27): a break of 3-8 s, a length of 1-3 s, a rise of 0.5 s, the direction of the base wind. First test without training (`s5_04_gusts`, seed 108): 180 of 200 landings without gusts, 157 with +20 knots. After training in gusts with the same reward (`s5_05_train_gusts_20261227_185023`, network 0, seed 109): 197 of 200 without gusts, 188 with +10, 169 with +20 knots, 200 in calm air. Landing in a strong gust stays the weak spot.
+- The pilot since 2026-12-27: network 0 of `s5_05_train_gusts_20261227_185023`. Karol's rule: no landing in a gust and 0.5 s after it, the drone waits 1 m above the zone. It is a rule and not a reward. Result (`s5_06_wait_in_gusts`, seed 113): with +20 knots 189 of 200 landings instead of 168, about 0.4 s longer.
+- Karol's decision (2026-12-27): the world has a town and flat ground. The drone starts from the roof of the hospital in the town and flies to the hills. The hospital stands in another place in every world. So the base (point A) and the hospital (point B) are the same place, unless Karol decides otherwise.
+- First world (2026-12-27, `learning/envs/world.py`): 400 x 200 m from a seed: a flat town with 15 buildings, flat meadows, then hills with forest, rocks and clearings. Rules proposed by Claude, accepted by Karol: rock above 35 degrees, clearings below 15 degrees, no trees on the highest 10%, 100 trees per hectare of forest. A river and swamps were added on Karol's request, the drone must not land on them. Snow and a larger world come later.
+- Avoiding obstacles (Karol's decision 2026-12-27: like a real drone): the drone knows the ground and the buildings, finds the trees with a laser scanner, and a planner (A* on a 3D grid, margin 3 m) chooses the points for the network. Result (`s5_08_fly_to_hills`, worlds 100-199): 100 of 100 arrived in calm air and 100 of 100 in bad weather, no collision. With the scanner off 19 of 40. Still open: landing on the terrain, noise of the scanner, speed (1.4 m/s).
+- Fast and smooth flight (2026-12-28): the pilot follows a target that glides along the way in front of it. With 1 m the flight is even, but only 1.7 m/s (100 of 100 arrived in bad weather). Karol's decision: train the pilot at a higher speed (`s5_09_train_fast`), half of the practice are fast ways, half landings in gusts, so landing is not forgotten.
+- Rewards by Karol (`learning/envs/glide_env.py`): progress along the way, minus tilt above 45 degrees and acceleration above 1 m/s2, a small bonus at 4-6 m/s on fast ways, +20 for a landing, -20 for a crash and -10 more above 6 m/s.
+- Success of this training, accepted by Karol before it: at most 5% crashes on fast ways (pilot 22 of 60 at 3.9 m/s), at least 185 of 200 landings with gusts of +20 knots (pilot 189), at least 95 of 100 flights to the hills in bad weather with at least 3 m/s.
+- Result (`s5_09_train_fast_20261228_170934`, crashes and landings of 200, flights to the hills of 100, bad weather, about 4 m/s): pilot 69 crashes, 181 landings, 81 arrived; network 0: 4, 136, 99; network 1: 25, 151, 95. So fast flight works, but no network reaches the goal for landings. The hills flight of network 0 was a separate check by Claude, not saved in `results/`. Karol's decision (2026-12-28): network 1 flies the way, because its flight is much calmer. The old pilot takes over at the target when the drone is slower than 0.75 m/s, tilted less than 10 degrees and at most 15 m from the target (Karol's rule). Result (`s5_10_handover_20261228_175405`, worlds 100-199): 93 of 100 flights reach the target and are held there. The landing itself is not tested yet.
+- For later (Karol's idea 2026-12-27): an interface for choosing the scenario, for example base wind, gusts and payload.
 - Done when: flight without collision in 90 out of 100 trials on terrain outside the training set.
 
 ### 6. Search

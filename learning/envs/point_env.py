@@ -20,7 +20,7 @@ BONUS_RADIUS_M = 0.05
 CRASH_REWARD = -10.0  # chosen by Karol, must cost more than staying far from the target
 SOFT_TILT_DEG = 45.0  # the tilt at which the penalty starts to increase
 
-SCENE_PATH = Path(__file__).parent.parent / "assets" / "skydio_x2" / "scene.xml"
+SCENE_PATH = Path(__file__).parent.parent.parent / "assets" / "skydio_x2" / "scene.xml"
 
 
 class PointEnv(gym.Env):

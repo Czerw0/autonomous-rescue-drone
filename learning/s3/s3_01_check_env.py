@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 from stable_baselines3.common.env_checker import check_env
 
-sys.path.append(str(Path(__file__).parent.parent))  # altitude_env.py is one folder up
-from altitude_env import AltitudeEnv
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
+from envs.altitude_env import AltitudeEnv
 
 
 env = AltitudeEnv()

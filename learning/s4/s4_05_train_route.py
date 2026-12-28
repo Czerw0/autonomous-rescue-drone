@@ -21,9 +21,9 @@ import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_util import make_vec_env
 
-sys.path.append(str(Path(__file__).parent.parent))  # route_env.py is one folder up
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
 from live_preview import Progress, draw_route
-from route_env import CHECKPOINT_RADIUS_M, FINAL_RADIUS_M, JERK_WEIGHT, SLIDE_S, TARGETS, RouteEnv, random_route
+from envs.route_env import CHECKPOINT_RADIUS_M, FINAL_RADIUS_M, JERK_WEIGHT, SLIDE_S, TARGETS, RouteEnv, random_route
 
 FIRST_NETWORKS = "s4_05_train_route_20261226_184634"  # the best networks from before the best moment was saved
 # The name of a run continues that run, "best" the newest run that saved its best moment, None trains from zero.
@@ -149,7 +149,7 @@ class KeepBest(Progress):
             self.best_score, self.best_step = score, self.num_timesteps - self.start_steps
             self.model.save(self.model_path)
         print(f"{self.name:20} {self.num_timesteps - self.start_steps:7} steps, test: {test['successes']} of {CHOICE_ROUTES} routes,"
-              f" motor jump {test['mean_motor_jump'] or np.nan:.2f}{'  <- best so far' if is_best else ''}", flush=True)
+              f" motor jump {test['mean_motor_jump'] or np.nan:.2f}{'  best' if is_best else ''}", flush=True)
 
     def _on_training_start(self):
         super()._on_training_start()

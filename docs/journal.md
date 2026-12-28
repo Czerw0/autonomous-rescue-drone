@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **Stage:** 3, first live learning
-- **Status:** done, criterion met, closed by Karol with `/end-session` 2026-12-26
-- **Next step:** open stage 4, flight to a point and landing, with `/start-stage 4`. Known problem to solve there: overshoot of up to 0.8 m.
+- **Stage:** 4, flight to a point and landing
+- **Status:** done, both criteria met, closed by Karol with `/end-session` 2026-12-26
+- **Next step:** open stage 5, large world and weather, with `/start-stage 5`. First test the light drone with wind and a payload of about 1 kg, then keep it or choose a larger one (open decision in the plan).
 
 ### Stage 0 checklist
 
@@ -19,6 +19,32 @@
 ## Log
 
 Newest entry first.
+
+### 2026-12-26: Stage 4, routes and landing with one network
+
+- One network controls all four motors, without a tilt controller (Karol's decision). The pilot is network 1 of `s4_05_train_route_20261226_184634`.
+- Karol wrote the reward and decided the rules: success, checkpoint radius, 2 more points visible, good landing, legs, vertical approach. Claude wrote the environments, training, tests and the 3D window.
+- Three numbers in a row are the three networks (seeds 0, 1, 2), each on 100 flights. All numbers are good flights out of 100.
+
+| Experiment | Karol's prediction | Result |
+|---|---|---|
+| `s4_02_fly_to_point`, seed 40, several rewards | none recorded | best run 100, 98, 100 |
+| `s4_03_point_exam`, seed 41 | none recorded | **100, 100, 100** |
+| `s4_04_route`, seed 50, networks of `s4_02` | none recorded | 0 full routes; 100, 100, 100 when the network does not see its position in the world |
+| `s4_05_train_route`, seed 60, from zero, reward for progress | none recorded | 74, 95, 89 with a 10 cm checkpoint radius, 100, 100, 100 with 20 cm |
+| `s4_05_train_route`, 2 million more steps | longer training will fix the stopping | wrong: 50, 73, 79 |
+| `s4_05_train_route`, penalty for jerky motors | none recorded | smoother, but 97, 94, 95 and 5 crashes, not used |
+| `s4_06_route_exam`, seed 62 | none recorded | **100, 100, 100** |
+| `s4_07_landing_test`, seed 80, flat, no landing training | none recorded | 1, 97, 97 |
+| `s4_08_landing_exam`, seed 81, network 1 | none recorded | flat 99; slopes 98, but **invalid** (see below) |
+| `s4_09_hops_test`, seed 90, 5 take-offs and landings in a row | none recorded | 73 full sequences, slopes invalid too |
+| checks by Claude with legs and correct contact, seeds 85 and 90 (not saved in `results/`) | none recorded | flat 100, slopes 94, full sequences 87 |
+| `s4_08_landing_exam`, seed 84, legs, propeller rule, vertical approach | none recorded | **flat 100, slopes of 5-20 degrees 98** |
+
+- What works: the network lands without any landing training, because braking at a point on the ground is a soft landing. A calmer input (visible points slide for 0.6 s) calmed the flight without training.
+- What does not: on slopes of about 20 degrees the touch is sometimes too fast. The drone still slows down at some checkpoints (Karol left it on purpose).
+- Mistakes by Claude, corrected: the tilted ground was wrong in the physics twice (first not tilted at all, then touched 3-5 cm too late), so the first slope results were too good. Karol noticed that propellers went through the ground.
+- Not checked: snow and mud, legs with a real mass, tilt above 45 degrees with the calmer flight, a comparison with a simple classical controller. The route exam was flown with a slide of 0.2 s and not repeated with 0.6 s, but every landing exam flight includes a route of 8 points.
 
 ### 2026-12-26: Stage 3, the network beats the PID
 

@@ -18,7 +18,7 @@ from s4_05_train_route import INPUTS_WITH_LAST_ACTION, MODELS_DIR, ROOT, test_ne
 from stable_baselines3 import PPO
 
 from live_preview import draw_route
-from route_env import CHECKPOINT_RADIUS_M, FINAL_RADIUS_M, SLIDE_S, TARGETS, RouteEnv, random_route
+from envs.route_env import CHECKPOINT_RADIUS_M, FINAL_RADIUS_M, SLIDE_S, TARGETS, RouteEnv, random_route
 
 NETWORKS = "s4_05_train_route_20261226_184634"  # chosen on the validation routes (seed 60)
 NETWORK_SEEDS = [0, 1, 2]

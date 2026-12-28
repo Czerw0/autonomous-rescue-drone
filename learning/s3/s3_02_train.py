@@ -18,8 +18,8 @@ import mujoco.viewer
 import numpy as np
 from stable_baselines3 import PPO
 
-sys.path.append(str(Path(__file__).parent.parent))  # altitude_env.py is one folder up
-from altitude_env import DECISION_EVERY_S, AltitudeEnv
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
+from envs.altitude_env import DECISION_EVERY_S, AltitudeEnv
 
 SEED = 0  # start weights of the network, random flights and random attempts
 STEPS_BETWEEN_PREVIEWS = 8192  # decisions of the network, 300 decisions are one flight

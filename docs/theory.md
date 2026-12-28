@@ -770,7 +770,7 @@ With the penalty: Karol's run `s4_02_fly_to_point_20261226_174012`, 0.5 per degr
 - It does what it was taught: the reward paid for staying at the target. It also does not know what comes next, so it cannot prepare a turn.
 - Karol's idea: it should see **2 points further ahead**. After the last point the final target is repeated,
   so three equal offsets mean "stop here".
-- New observation in `learning/route_env.py`, 24 numbers: offsets to 3 points (9), velocity (3), rotation (9), rotation speed (3). No position.
+- New observation in `learning/envs/route_env.py`, 24 numbers: offsets to 3 points (9), velocity (3), rotation (9), rotation speed (3). No position.
 - The old networks can still be used: the weights are moved to the new inputs, and the inputs for the 2 new points start with zero weight.
   The moved networks fly 50 of 50 routes before any new training, so nothing learned is lost.
 
@@ -1009,3 +1009,410 @@ Result (seed 90, 100 sequences, no prediction). First row: Karol's run. The othe
 
 - After the exam Karol changed the look of the legs: from the middle of the body to four sides. The feet stay in the same places.
   The tests on the same routes gave the same results as before (100 flat, 94 slope, 87 sequences), so the exam still holds.
+
+## Stage 5: large world and weather
+
+### Wind and payload: what is the limit of the drone, and what of the pilot?
+
+- Wind pushes with a force that grows with the square of its speed: twice the wind, four times the push. To stay in place the drone
+  must lean into the wind, so that a part of the thrust pushes back.
+- A payload changes the weight and leaves less spare thrust. The motors give at most 52 N together.
+
+Calculated for our drone (a steady wind, hovering in place):
+
+| Drone | Weight | Most thrust / weight | Lean at 5 m/s (push 0.6 N) | at 8 m/s (1.6 N) | at 12 m/s (3.6 N) |
+|---|---|---|---|---|---|
+| empty, 1.325 kg | 13.0 N | 4.0 | 3 deg | 7 deg | 16 deg |
+| with 1 kg | 22.8 N | 2.3 | 2 deg | 4 deg | 9 deg |
+
+- The heavier drone leans less in the same wind, because it has more thrust to lean. It has less spare power, though.
+- These numbers say what the motors allow. Whether our network can use it is another question, only a test answers it.
+  A weak drone needs a new model, a weak pilot needs training.
+- The network has no input for wind or weight. It sees only their effects: speed, tilt and distance from the target.
+- MuJoCo works out the push of the wind from inertia / mass. A larger mass alone would make the drone "smaller" and the wind weaker
+  (0.9 N instead of 1.6 N at 8 m/s), so the test scales the inertia too. The payload tests of stages 2 and 3 changed only the mass.
+- The push is a simplification, not a measurement of a real X2. The test wind is steady, gusts come later.
+
+### Result: the pilot of stage 4 in wind and with a payload
+
+`learning/s5/s5_01_wind_payload.py`, seed 100, the same 100 routes in every condition, landing on flat ground.
+Karol's prediction: about 10 landings in the wind and about the same with the payload, none given for both together.
+
+| Condition | Landings | All 8 checkpoints | Failures |
+|---|---|---|---|
+| calm | 100 | 100 | none |
+| wind 8 m/s | 42 | 56 | 45 too slow, 13 outside the zone |
+| payload 1 kg | 0 | 0 | 91 too slow, 9 fell over |
+| both | 0 | 0 | 95 too slow, 5 fell over |
+
+Where the pilot stops when it only has to hover at one point (one flight of 10 s for each row):
+
+| Condition | Distance from the point |
+|---|---|
+| calm | 1 cm |
+| wind 8 m/s | 17 cm, downwind |
+| payload 0.25 / 0.5 / 1 kg | 5 / 8 / 15 cm too low |
+
+- With 1 kg it holds still on a quarter of the spare power, so the motors are not the limit in a hover.
+- An error of 17 cm is larger than the landing zone (15 cm) and almost as large as a checkpoint (20 cm).
+- Not explained yet: with 1 kg the hover error is below 20 cm, but in 52 routes the drone did not reach even the first checkpoint.
+
+### Why the pilot hangs too low: the same problem as PD in stage 2
+
+- The network has no memory. The same observation always gives the same motor settings.
+- It learned with an empty drone: at the target give the hover thrust, below the target give a little more, the lower the more.
+- With 1 kg the hover thrust is too small, so the drone sinks until the "little more" equals the extra weight. This happens 15 cm too low.
+  There it stands still: the network does give more power, but only as much as is needed to stop sinking. PD stopped at 4.79 m instead of 5 m for this reason.
+- Wind does the same sideways: the drone is pushed away until the lean that comes from the error balances the push.
+- In stage 2 the I part solved it, because it adds up the error over time. The network needs something with a similar role.
+
+| Possible new input | What it gives | Weak side |
+|---|---|---|
+| the last 4 motor settings | "I already give more and still do not rise", so it can add to what it gave before | in stage 3 the benefit was not proven |
+| the error added up over time (3 numbers) | the I part, ready to use | windup, and it is unclear what to add up while flying through checkpoints |
+| the wind and the weight as numbers | the cause itself | a real drone would have to measure them |
+
+- An old network does not fit a new observation. It can still be kept: new inputs start with weights of zero, so at first it flies exactly as before.
+
+### Gusts: a small addition to the wind is a large addition to the push
+
+- Wind is given in knots (Karol's decision), 1 knot = 0.514 m/s. A gust adds its speed to the base wind, but the push grows with the square.
+- Calculated for the empty drone, hovering in a steady wind of this speed:
+
+| Wind | Push | Lean |
+|---|---|---|
+| 15 knots | 1.5 N | 7 deg |
+| 15 + 5 = 20 knots | 2.7 N | 12 deg |
+| 15 + 20 = 35 knots | 8.2 N | 32 deg |
+
+- A gust is also harder than a steady wind of the same speed, because the drone has to change its lean quickly.
+
+### Training in random weather (domain randomization)
+
+- Every practice flight gets its own wind (0-20 knots, any direction) and payload (0-1 kg), chosen by Karol. The network is not told the values.
+  It must find a way of flying that works for all of them, instead of learning one case by heart.
+- `learning/s5/s5_02_train_weather.py` compares two versions: A sees its last 4 motor settings, B does not. Everything else is the same:
+  start from the pilot, reward, practice weather, number of steps. Only then can a difference be credited to the new input.
+- Each version learns three times, because one training can be lucky or unlucky.
+- The tests also repeat the flights in calm air: a network can forget old skills while it learns new ones.
+- B can improve too, by reacting more strongly to an error, like a larger Kp. The price of strong reactions is a jerky flight.
+
+### Result of the first training in weather: it practised something else than the test
+
+Run `s5_02_train_weather_20261227_150148`, 2 million steps (changed by Karol from 1 million), validation seed 101. No prediction recorded.
+
+| Network | Landings in weather | Landings in calm air | Best moment |
+|---|---|---|---|
+| pilot of stage 4 | 46 | 100 | - |
+| A (sees the last motor settings), three trainings | 46, 46, **88** | 100, 100, 100 | 0, 0, 400 thousand steps |
+| B (does not), three trainings | 71, 46, 81 | 98, 100, 100 | 300, 0, 200 thousand steps |
+
+- 46 means that no moment of the training was better than the start, so the saved network is still the pilot.
+- In all six trainings the landings fell sharply in the end: from 19 of 40 at the start to 1-11 of 40 after 2 million steps.
+- A repeated training of 600 thousand steps (check by Claude, not saved in `results/`) showed that the learning itself worked. On the practice routes
+  the final error in weather fell from 12 cm to 3 cm in all six networks. Only the landings got worse.
+- In two of three A trainings and one of three B trainings the drone mostly stops at the last checkpoint: it hovers, still, 20-30 cm to its side,
+  just outside the 20 cm radius, also in calm air. In the two other B trainings it mostly lands outside the zone or too fast.
+- Likely cause: in the practice routes the next point is always 1-2 m further to the side. In a landing the last point lies straight below.
+  The network never practised this turn. The pilot could do it by luck, and nothing in the training protected that skill.
+- Lesson: a rising reward says only that the network gets better at what it practises. The practice must contain what the test asks for.
+- A against B is not decided: the differences between trainings of one version are larger than between the versions.
+
+### Designing the reward for a landing
+
+- Karol's decision (2026-12-27): the network practises real landings on the ground, with its own reward. This also gives it the turn straight down.
+- Scale of the numbers: progress over a whole route with a landing is worth about 14 points, a crash costs 10. A prize much smaller than these is noise.
+- The prize comes once, but the drone must meet it by chance before it can learn from it. Our pilot already lands in 46 of 100 flights, so it will.
+- Points are worth less the later they come: gamma 0.99 for each 0.02 s step means that after 1 s (50 steps) 0.6 of the value is left, after 5 s 0.08.
+  Waiting therefore already costs something, but only when there is a prize to wait for.
+- Always check a reward by asking what the laziest and the most reckless drone would earn: one that hovers forever, and one that dives at the zone.
+
+First version by Karol, checked by adding up its points on 20 flights in calm air before any training:
+
+| Part | A good landing by the pilot (11.4 s) | Flipping over at once (0.16 s) |
+|---|---|---|
+| progress | +14 | 0 |
+| tilt, squared, from 0 degrees | -5 | -1 |
+| distance from the zone, squared | **-84,885** | -3,575 |
+| below 0.5 m | -1 | 0 |
+| end of the flight | +10 | -10 |
+| **sum** | **-84,867** | **-3,586** |
+
+- For this reward an immediate crash is the best flight, because it ends the penalties. The square makes a distance of 8 m cost 284 points in every step,
+  while a step of progress earns about 0.02.
+- Compare the parts of a reward on real flights before training. The largest one is what the network will really learn.
+- A penalty for every step of a needed action (being low, leaning into the wind) also teaches the drone to avoid that action.
+
+Second version: the distance penalty is gone, but the penalty near the ground was divided by the vertical speed instead of multiplied.
+
+- Dividing turns it around: the slower the drone, the larger the number, and at a speed close to 0 it has no limit. The speed also has a sign
+  (down is negative), so the penalty changes into a prize when the drone sinks. A drone hovering 35 cm above the zone got from -2,100,000 to +180,000 points.
+- "Low and fast is bad" is a product: (how low) x (how fast). When either is zero, the penalty disappears.
+- A tilt penalty counted from 0 degrees costs a good flight 14 points, as much as the whole progress earns.
+
+The same flights with both parts corrected (20 routes each, in calm air / in random weather):
+
+| Flight | Points |
+|---|---|
+| good landing | **23 / 23** |
+| hovering 1 m above the zone until the time ends | 13 / 11 |
+| hovering 35 cm above the zone | 13 / 12 |
+| flipping over at once | -10 / -10 |
+
+### Result of the training with real landings: the landing was no longer the main problem
+
+Run `s5_03_train_landing_20261227_182813`, 1 million steps, reward by Karol (progress, tilt above 45 degrees, fast near the ground, +10 / -10),
+new validation flights (seed 104):
+
+| Version | Before | After, three trainings | Calm air after |
+|---|---|---|---|
+| A (sees the last motor settings) | **90** | 82, 88, 90 (no moment better than the start) | 99, 98, 100 |
+| B (does not) | 80 | 86, 78, 79 | 87, 98, 94 |
+
+- This training did not improve A. The big fall of the landings in s5_02 is gone, so practising what the test asks for did help with that.
+- The best moment is chosen on only 40 flights. 37 instead of 35 landings there was luck, not progress.
+- The most common failure now: the drone hovers without moving 20-35 cm from a checkpoint, just outside its radius of 20 cm, and waits until the time ends.
+- Practice does not show this well: in training the network adds random attempts to its actions, and they push the drone out of such a dead point.
+  With them the best A got stuck 1 time in 200 flights, without them 10 times.
+
+Check without any training (by Claude, not saved in `results/`): the networks from before this training with a larger checkpoint radius, landings of 200 (seeds 104 and 105):
+
+| Radius of a checkpoint | A landings | A stuck | B landings | B stuck |
+|---|---|---|---|---|
+| 20 cm | 176 | 10 | 157 | 20 |
+| 30 cm | **187** | 0 | 147 | 0 |
+| 40 cm | 187 | 0 | 136 | 0 |
+
+- B is no longer stuck, but then it touches the ground too fast or outside the zone. A lands well once it gets there.
+- A is better in this comparison, but it is one network of each version. The trainings alone (82, 88, 90 against 86, 78, 79) would not prove it.
+- When a network does not improve, first look at how it fails. The reason may be a rule, not the network.
+
+- Karol's decision: 30 cm. The points in the air only show the way, precision matters above the landing place.
+- Check of the new pilot (`s5_02_train_weather_20261227_150148_A_seed2`) on 200 new flights in random weather (seeds 106 and 107): 181 landings,
+  never stuck, 8 times fell over in the air, 9 outside the zone, 2 bounced off or slid away. In calm air 100 of 100.
+- The pilot itself sees no trees or rocks, only the next 3 points. Something else must choose points that lead around obstacles.
+
+### Gusts: first test of the pilot, no training
+
+`learning/s5/s5_04_gusts.py`, seed 108, the same 200 flights for every strength. Wind 0-20 knots, payload 0-1 kg, gusts on top of the wind.
+A gust comes after 3-8 s of break, lasts 1-3 s and grows for 0.5 s (accepted by Karol). A flight of 12 s has one or two gusts.
+
+| Gusts | Landings | Touch during a gust |
+|---|---|---|
+| none | 180 of 200 | - |
+| +5 knots | 177 | 21 of 26 |
+| +10 knots | 172 | 18 of 26 |
+| +20 knots | **157** | **14 of 37** |
+
+- With +20 knots the touch is the weak moment: 143 of 163 flights that ended without a gust succeeded, but only 14 of 37 that ended in one.
+- "Touch during a gust" counts the wind at the end of the flight, also for flights that ended in another way, for example in the air.
+- A person would wait for the gust to pass. Our reward does not teach that directly: waiting only makes the prize come later.
+
+### Is the reward for landing universal?
+
+- No reward is universal. It fits as long as the task stays the same: reach the zone and land gently. Wind, payload and gusts make this task harder,
+  but do not change what we want, so the reward stays. Keeping it also means that only one thing changes: the weather in practice.
+- It must change when we want something new. It says nothing about trees, the battery or a smooth flight, so the drone does not care about them.
+- Does it pay to wait for a gust to pass? With +20 knots about 14 of 37 flights that ended in a gust succeeded, so trying at once is worth about
+  0.38 x 10 - 0.62 x 10 = -2.4 points. A sure landing 2 s later is worth 10 x 0.99^100 = 3.7. So waiting pays, and the network can discover it.
+
+### Result of the training in gusts
+
+Run `s5_05_train_gusts_20261227_185023`, 1 million steps, validation seed 109, landings of 200:
+
+| Network | Calm air | No gusts | Gusts +10 | Gusts +20 |
+|---|---|---|---|---|
+| pilot before | 200 | 181 | 171 | 151 |
+| **training 0** | **200** | **197** | **188** | **169** |
+| training 1 | 200 | 192 | 185 | 166 |
+| training 2 | 200 | 193 | 176 | 152 |
+
+- What it learned: to catch itself after the start with a payload. The pilot fell over before the first checkpoint 13 times in every weather, networks 0 and 1 never.
+- What it did not learn: landing in a strong gust. With +20 knots the pilot missed the zone 22 times, network 0 still 19 times.
+  Without the falls at the start the pilot landed in 151 of 187 flights (81%), network 0 in 169 of 200 (85%), so almost all of the gain comes from the start.
+- It does not wait for the gust to pass either: the median flight is as long as before (10.3 s against 10.5 s).
+- A total score hides what has changed. Compare the reasons of the failures before and after, too.
+- Network 0 is the best of three on these flights, so its numbers are slightly too good. The exam of stage 5 needs new flights.
+
+### Do not land in a gust: a reward or a rule? (Karol's idea)
+
+Check by Claude without any training (network 0 of s5_05, gusts +20, 200 flights for each of the seeds 109 and 112, not saved in `results/`).
+The rule: when only the landing is left, the drone is above 0.4 m and a gust is on, its target is a point 1 m above the zone.
+
+| Rule | Landings of 400 |
+|---|---|
+| none | 327 (82%) |
+| wait during a gust and 0.5 s after it | 378 (95%) |
+| the same, and also from 0.5 s before it | 379 (95%) |
+
+- Without the rule a touch within 0.5 s of a gust succeeds in 143 of 202 cases (71%), any other touch in 184 of 188 (98%). So the idea is right.
+- The 0.5 s before a gust gives nothing extra, and a real drone cannot know that a gust is coming.
+- Why a rule and not a reward: the network sees no wind, so it cannot tell a gust from a strong steady wind, and it would be punished for something
+  it cannot see. Points for not landing also have a trap: the drone earns the most when it hovers and never lands.
+- The rule needs to know that a gust is on. In this check it got the truth from the simulator, a real drone would have to measure or estimate the wind.
+- What can be said in one sentence and checked by a simple measurement is better as a rule. Learning is for what we cannot write down, like flying itself.
+
+### Result of the waiting rule
+
+`learning/s5/s5_06_wait_in_gusts.py`, new flights (seed 113), 200 for each strength, pilot: network 0 of `s5_05_train_gusts_20261227_185023`:
+
+| Gusts | Lands at once | Waits for the end of the gust | Median time |
+|---|---|---|---|
+| none | 195 | 195 | 10.0 s, no change |
+| +5 knots | 191 | 194 | 10.0 to 10.2 s |
+| +10 knots | 182 | **191** | 10.1 to 10.3 s |
+| +20 knots | 168 | **189** | 10.2 to 10.6 s |
+
+- The drone now finds the gust by itself: it measures the wind and compares it with the calmest wind of the last 5 s. More than 3 knots above it is a gust.
+- The network knows nothing about the rule. While the drone waits, it only gets another target: a point 1 m above the zone.
+  This is the first piece of a layer above the pilot: the rule decides where to fly, the network decides how.
+- The wind sensor has no noise yet.
+
+### Generating terrain from noise
+
+- White noise gives every point its own random height: spikes, not mountains. Smooth noise changes slowly, so neighbouring points are similar.
+- Terrain is a sum of smooth noises: large waves make mountains and valleys, smaller and lower ones add hills and bumps.
+- The same seed always gives the same world, so an error can be repeated. Training and exam get different seeds.
+- Forest, rocks and meadow are not drawn by chance alone. They follow from the height and the steepness of the ground, by rules.
+
+### Second training in gusts: nothing left to gain this way
+
+- Run `s5_05_train_gusts_20261227_191920`: 500 thousand steps from the pilot, with the waiting rule in practice. In all three trainings
+  no moment was better than the start (118 of 120 flights), so the saved networks are the pilot itself.
+- The same 200 new flights (seed 114) for all of them: calm air 200, no gusts 198, +10 knots 196, +20 knots 188.
+- When the start is already almost perfect, more practice mostly spoils something. The good numbers come from the rule, not from this training.
+
+### The first generated world
+
+- `learning/envs/world.py`: at first 200 x 200 m, a height every 1 m, a sum of three smooth noises. Look at it with `learning/s5/s5_07_show_world.py`.
+- Rules, checked in this order, the last one wins: forest everywhere; clearings on ground flatter than 15 degrees; no trees on the highest 10%;
+  rock where it is steeper than 35 degrees.
+- In the first worlds 0-5 this gave 17-24% meadow, 62-71% forest, 5-21% rock and 218-253 trees.
+- The first hills were too gentle: only 0-2% of the ground was steeper than 35 degrees. A rule means nothing without looking at what it produces.
+- Check of the physics: a ray shot down in three places hits the ground at the height from our table.
+- Then Karol added a town and flat ground. The world is now 400 x 200 m: town, meadows, hills. The hills are multiplied by a number that grows
+  smoothly from 0 to 1 along the way from the town, so the ground is exactly flat in the town and there is no step where the hills begin.
+- Now the hills of worlds 0-4 have 2-29% rock, so some worlds are easy and some hard. The drone stands safely on the roof of the hospital.
+- Distance matters now: from the hospital to the far hills it is about 300 m. The pilot flies about 1-2 m/s, so this takes a few minutes.
+- Water and swamps (Karol): a river winds through the meadows, swamps lie next to it and in the lowest places of the hills. In the physics a swamp is
+  ordinary flat ground, so nothing would go wrong in a landing there. The ban has to come from our rule, from the map of zones.
+
+### Finding a way around obstacles
+
+Three layers, each with one question:
+
+| Layer | Question | Method |
+|---|---|---|
+| planner | which way? | search on a map, no learning |
+| rules | is it allowed now? | for example waiting in a gust |
+| pilot | how to set the motors? | our network |
+
+How the planner works:
+
+1. **Grid.** The world is cut into cubes, for example 2 x 2 x 2 m. A cube is occupied when a tree, a building or the ground is in it.
+2. **Margin.** Obstacles are made larger. The drone is about 0.5 m wide, passes a checkpoint within 30 cm and is pushed by gusts, so it needs
+   a few metres. Then the planner can treat the drone as a single point.
+3. **A\*.** For every cube: cost = the way flown so far + the straight distance that is still left. The cheapest cube is always checked next.
+   The second part pulls the search towards the target. Because it never overestimates, the way found is the cheapest one on this grid.
+4. **Price of a cube.** Not only the length: close to an obstacle and climbing can cost more. The planner is told what we value by its prices,
+   as the network by its reward.
+5. **Smoothing.** A way on a grid has sharp corners. It is shortened where the straight line is free, and cut into points every 1-2 m
+   with gentle turns, because the pilot has practised only such routes.
+
+- The highest tree has 15 m. So over the forest the planner will often choose to fly above the trees. This is right: real drones do it too.
+  Going around matters at the start in the town, near slopes, and when the drone comes down to a person among the trees.
+- Why not teach the network to avoid trees? The planner finds a way whenever one exists on the grid, needs no training, and its mistakes
+  can be looked at. A network can get stuck behind a wall, because it sees only its surroundings.
+- The weak side: the planner knows only what is on the map. For things that are not on it the drone needs a distance sensor:
+  a new obstacle is added to the grid and the way is planned again. This is the second step.
+
+### How high may the drone fly, and do real drones use a grid?
+
+- Our simulation has no ceiling yet. The highest hills with trees reach 48-67 m above the town (worlds 0-19).
+- Rule for ordinary drones in the EU (open category): at most 120 m from the closest point of the ground, so over a hill the limit rises with the hill
+  (EASA, UAS.OPEN.010, checked 2026-12-27). Other operations need an authorisation. We did not check the rules for rescue services.
+- Real drones do use such grids. A known one is OctoMap: cubes that are free, occupied or unknown, filled from a depth camera or a laser scanner.
+  A 2016 paper (ICARCV) tested A* on OctoMap on real quadcopters about 0.7 m wide.
+- Three differences from our first version: a real map is built during the flight and has errors, most cubes are unknown at the start, and
+  large empty places are stored as one big cube to save memory.
+- The size of a cube is a trade-off. Large cubes are fast, but close narrow gaps. Small ones are exact, but there are many more of them:
+  half the side means 8 times more cubes.
+
+### First flights from the hospital to the hills
+
+Karol's wish: like a real drone. Before the start it knows the ground and the buildings, as from public maps, but not the trees. A laser scanner
+(range 25 m, 1080 rays, every 0.24 s, no noise yet) finds them during the flight. They are written into the map as occupied cubes, and when they
+block the way, a new way is planned around them.
+
+`learning/s5/s5_08_fly_to_hills.py`, worlds 100-199, a target 6 m above a random clearing in the hills:
+
+| Weather | Arrived | Collisions | Median time | Median speed | Way flown / straight line |
+|---|---|---|---|---|---|
+| calm | **100 of 100** | 0 | 210 s | 1.4 m/s | 1.10 |
+| bad (wind 0-20 knots, gusts up to +10, payload 0-1 kg) | **100 of 100** | 0 | 219 s | 1.4 m/s | 1.10 |
+
+- A perfect result must be checked. The same flights in bad weather with the scanner switched off (worlds 100-139): 19 of 40 arrived, 21 hit a tree.
+  With the scanner 40 of 40, never closer than 3.3 m to a crown (approximately). So collisions are noticed, and the scanner is what saves the drone.
+- A mistake found on the way (by Claude): smoothing left a gap of 3 m at the start of every new way. The pilot has practised steps of 1-2 m
+  and stopped in front of the gap. In 3 of the first 8 flights it got stuck. The fault was in the points, not in the network.
+- A search in Python is slow: planning the whole way takes 1-4 s. The simulation waits for it, a real drone would keep flying.
+  A detour around one tree is planned only to a point 15 m behind it, so it is much shorter.
+- The planner has no learning, so there is no training set. It was built on worlds 0-13, and the test worlds were new.
+
+### Even flight and speed: why the drone jumped, and Karol's first reward for fast flight
+
+- The drone sped up and braked 0.94 times per second, exactly as often as it passed the points of the way. After each point the target moved on.
+  Now the target glides along the way 1 m in front of the drone. Without any training: 200 of 200 flights arrived, speed 1.7-1.8 m/s,
+  mean acceleration about 0.3 m/s2 (before, in one flight in bad weather, 2.4 m/s2).
+- With the target farther ahead the pilot flies faster (1.5 m: 2.7 m/s, 2 m: 3.8 m/s), but falls over in steep descents, which it has never practised.
+- Check every part of a reward with two questions: does it have the right sign, and can it be earned without doing the task?
+  A penalty that is subtracted twice becomes a prize. A prize for speed alone can be earned by circling in one place, a prize for speed along
+  the way is much harder to cheat.
+- Scale: at 5 m/s the progress of one step is worth 0.1. A part of the same size is not a small addition, it doubles the reward.
+- A simple way to keep the signs right: `reward` only collects good things, `penalty` only bad things, both only with plus. There is exactly one
+  minus, at the end: `reward - penalty`. Then test single steps by hand: a calm one, a shaky one, a strongly tilted one.
+- Check a reward before the training: let the present pilot fly on purpose well, jerkily and too fast, and see whether the reward puts these
+  flights in the right order. 60 random ways in bad weather, reward for one flight: even 44, shaken on purpose 12, shaken so hard that
+  22 of 60 crashed -17.
+- The pilot does not count the whole flight. With gamma 0.99 and 50 decisions per second it looks about 2 s ahead, so what counts is the reward
+  per second. Flights without a crash: 1.85 points per second at 1.9 m/s, 3.4 at 3.9 m/s. Fast flight pays, as long as the drone does not crash.
+- One network practises fast ways and landings, so both rewards need the same scale: 1 m of progress = 1 point, the same price of a crash.
+- How large may the prize for a landing be? With gamma 0.99 a prize that comes 1 s (50 decisions) later is worth only 61%. Compare landing now
+  with a certain landing 1 s later, crash -10: with a prize of 10 landing now pays above an 80% chance of success, with a prize of 50 already above
+  67%. So a large prize alone teaches hurry. When the prize and the price of a crash grow together (50 and -50), the limit stays at 80%.
+- A prize for landing must cover the price of the way to it. Measured on 97 good landings of the pilot, sum over the last 0.5 m above the ground:
+  progress +0.44, penalty for speed near the ground -0.50, penalty for shaking -0.36. Together -0.42, so with a prize of 0.2 the drone earns
+  more by hovering at 0.5 m than by landing. The prize has to be clearly larger than that, and also pay for the risk of a crash.
+
+### Result of the training for fast flight
+
+`s5_09_train_fast_20261228_170934`, 2 million steps, bad weather, points 2 m apart (about 4 m/s):
+
+| Network | Crashes on 200 fast ways | Landings of 200, gusts +20 knots | Arrived in the hills of 100 | Mean acceleration in the hills |
+|---|---|---|---|---|
+| pilot | 69 | 181 | 81 | 2.1 m/s2 |
+| 0 (800 thousand steps) | 4 | 136 | 99 (separate check) | 2.4 m/s2 |
+| 1 (300 thousand steps) | 25 | 151 | 95 | 0.7 m/s2 |
+| 2 (no better moment than the start) | 69 | 181 | not flown | |
+
+- One network, two skills: while fast flight got better, the flights with a landing got worse, in all three trainings, although half of the practice were landings.
+- "Too slow" does not mean that the drone is afraid to land. In a check of 80 flights network 0 ran out of time 10 times, and 9 of them were still on the
+  way to the landing place, before one of the 8 checkpoints. Once above the zone it landed 64 of 71 times, the pilot 71 of 79.
+- Possible reason, not tested: the landing flights still use separate points about 1 m apart that must be passed within 30 cm, the fast ways use a gliding target.
+- The best moment was chosen by the sum of both skills. A sum hides a loss: +10 fast ways and -8 landings look like progress.
+- Would more time help (Karol's question)? The same 200 landings without training: network 1 lands 151 times with the normal time, 163 with twice the
+  time and 163 with four times. 12 flights never pass a checkpoint, however long they last. So a part was slow, and a part is stuck.
+
+### Handover: the fast network flies, the old pilot holds (Karol's rule)
+
+- Two networks, each does what it is good at. A rule decides who flies: slower than 0.75 m/s, tilt below 10 degrees, at most 15 m from the target.
+- `s5_10_handover_20261228_175405`, 100 worlds, bad weather, the pilot must hold the drone for 8 s:
+
+| Rule | Held | Fell on the way | Crash at the target |
+|---|---|---|---|
+| at once at the target | 92 | 5 | 3 |
+| Karol's rule | **93** | 5 | 2 |
+| Karol's rule with 20 degrees | 93 | 5 | 2 |
+
+- The rule costs 0.3 s in the middle flight and 3.7 s at most. All handovers happened within 1 m of the target, so the 15 m never decided anything.
+- The 2 crashes left are not the fault of the handover: in the same worlds the drone reached the target tilted by 60-66 degrees at 3.5-6.4 m/s, already falling.

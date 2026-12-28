@@ -63,6 +63,15 @@ def draw_route(viewer, route, start_m=(0.0, 0.0, 5.0)):
     viewer.user_scn.ngeom = 2 * len(route)
 
 
+def draw_wind(viewer, wind_m_s, from_m=(0.0, 0.0, 6.0)):
+    """White arrow above the start: where the wind blows, longer = stronger. Call it after draw_route."""
+    arrow = viewer.user_scn.geoms[viewer.user_scn.ngeom]
+    mujoco.mjv_initGeom(arrow, type=mujoco.mjtGeom.mjGEOM_ARROW, size=np.zeros(3), pos=np.zeros(3),
+                        mat=np.eye(3).flatten(), rgba=[1.0, 1.0, 1.0, 0.8])
+    mujoco.mjv_connector(arrow, mujoco.mjtGeom.mjGEOM_ARROW, 0.05, np.array(from_m), np.array(from_m) + np.array(wind_m_s) / 5.0)
+    viewer.user_scn.ngeom += 1
+
+
 def fly_in_window(viewer, env, network, flight, flight_s):
     """Show one flight at normal speed. flight is (start_m, target_m, payload_kg)."""
     start_m, target_m, payload_kg = flight

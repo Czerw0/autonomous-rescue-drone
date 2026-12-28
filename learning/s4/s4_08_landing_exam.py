@@ -17,9 +17,9 @@ import torch
 from s4_06_route_exam import NETWORKS, ROOT, load_network
 from s4_07_landing_test import WAIT_AFTER_LANDING_S, fly_landing
 
-from landing_env import ZONE_RADIUS_M, LandingEnv, random_landing_route, random_uphill
+from envs.landing_env import ZONE_RADIUS_M, LandingEnv, random_landing_route, random_uphill
 from live_preview import draw_route
-from route_env import SLIDE_S
+from envs.route_env import SLIDE_S
 
 PILOT_SEED = 1  # the best network in the landing test (seed 80) together with network 2, and without delays
 # Seed 81 was the exam before the legs, the rule about propellers and the calmer flight (SLIDE_S 0.6).

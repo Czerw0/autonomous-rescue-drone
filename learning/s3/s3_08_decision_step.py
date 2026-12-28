@@ -13,8 +13,8 @@ import mujoco.viewer
 import numpy as np
 from stable_baselines3 import PPO
 
-sys.path.append(str(Path(__file__).parent.parent))  # altitude_env.py is one folder up
-from altitude_env import AltitudeEnv
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
+from envs.altitude_env import AltitudeEnv
 from live_preview import fly_in_window
 
 DECISION_STEPS_S = [0.05, 0.10, 0.25, 0.50]  # 0.05 s was used in training

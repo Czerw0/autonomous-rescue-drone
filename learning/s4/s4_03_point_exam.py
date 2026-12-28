@@ -15,8 +15,8 @@ import numpy as np
 import torch
 from stable_baselines3 import PPO
 
-sys.path.append(str(Path(__file__).parent.parent))  # point_env.py is one folder up
-from point_env import PointEnv
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
+from envs.point_env import PointEnv
 
 NETWORKS = "s4_02_fly_to_point_20261226_174012"  # chosen on the validation flights (seed 40): 100, 98, 100
 NETWORK_SEEDS = [0, 1, 2]

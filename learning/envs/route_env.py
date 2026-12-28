@@ -3,7 +3,7 @@
 import gymnasium as gym
 import numpy as np
 
-from point_env import BONUS_RADIUS_M, CRASH_REWARD, DECISION_EVERY_S, SOFT_TILT_DEG, START_HEIGHT_M, PointEnv
+from envs.point_env import BONUS_RADIUS_M, CRASH_REWARD, DECISION_EVERY_S, SOFT_TILT_DEG, START_HEIGHT_M, PointEnv
 
 TARGETS = 8  # 7 checkpoints and the final target
 # A smooth route, like the output of a path planner: short steps and gentle turns instead of random jumps.
@@ -12,7 +12,9 @@ MAX_TURN_DEG = 40.0  # change of direction at a checkpoint
 MAX_CLIMB_M = 0.5  # change of height from one target to the next
 MIN_HEIGHT_M, MAX_HEIGHT_M = 2.0, 8.0
 
-CHECKPOINT_RADIUS_M = 0.20  # Karol's rule: fly through a checkpoint, stop only at the final target
+# Karol's rule: fly through a checkpoint, stop only at the final target. Checkpoints only show the way, so they need no
+# precision. It was 0.20 in stage 4 and up to s5_03, where the drone sometimes hovered just outside it and waited.
+CHECKPOINT_RADIUS_M = 0.30
 FINAL_RADIUS_M = 0.05  # Karol's rule: stop this close to the final target
 # After a checkpoint the visible points slide to the next ones in this time instead of jumping. 0 = jump.
 # Longer is smoother, but slower. The exams s4_06 and s4_08 were flown with 0.2, changed to 0.6 after s4_09.
@@ -48,7 +50,8 @@ def closest_approach_m(from_m, to_m, target_m):
 class RouteEnv(PointEnv):
     """One episode is one route. The motors, the physics and the crash rules come from PointEnv."""
 
-    def __init__(self, see_last_action=SEE_LAST_ACTION, **settings):
+    def __init__(self, see_last_action=SEE_LAST_ACTION, jerk_weight=JERK_WEIGHT, **settings):
+        self.jerk_weight = jerk_weight
         self.route = np.tile([0.0, 0.0, START_HEIGHT_M], (TARGETS, 1))
         self.reached = 0  # how many checkpoints are behind the drone
         self.limit_s = 0.0
@@ -88,7 +91,7 @@ class RouteEnv(PointEnv):
             return 0.1  # every step, so it pays to stay here
         excess_deg = max(0.0, self.tilt_deg() - SOFT_TILT_DEG)
         penalty = self.speed_weight * abs(self.velocity_m_s()[2]) + self.tilt_weight * excess_deg
-        return float(self.progress_m - penalty / 100 - JERK_WEIGHT * self.action_change ** 2)
+        return float(self.progress_m - penalty / 100 - self.jerk_weight * self.action_change ** 2)
 
     def reset(self, seed=None, options=None):
         gym.Env.reset(self, seed=seed)  # sets self.np_random, so the same seed gives the same routes

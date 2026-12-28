@@ -11,6 +11,8 @@ dependencies = [
     "gymnasium>=1.4.0",
     "matplotlib>=3.11.2",
     "mujoco>=4.2.0",
+    "pillow>=13.0.0",
+    "scipy>=1.18.1",
     "stable-baselines3>=2.9.2",
     "tensorboard>=2.22.0",
 ]

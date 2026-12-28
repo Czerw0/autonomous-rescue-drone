@@ -4,8 +4,8 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
-from point_env import CRASH_REWARD, MAX_DISTANCE_M, MAX_TILT_DEG, SOFT_TILT_DEG, START_HEIGHT_M
-from route_env import MAX_TURN_DEG, MAX_STEP_M, MIN_STEP_M, TARGETS, RouteEnv
+from envs.point_env import CRASH_REWARD, MAX_DISTANCE_M, MAX_TILT_DEG, SOFT_TILT_DEG, START_HEIGHT_M
+from envs.route_env import MAX_TURN_DEG, MAX_STEP_M, MIN_STEP_M, TARGETS, RouteEnv
 
 # Karol's rules for a good touchdown. Anything worse counts as a crash. A propeller may never touch the ground.
 MAX_TOUCH_SPEED_M_S = 0.5
@@ -62,7 +62,7 @@ class LandingEnv(RouteEnv):
     so the offset to it also tells the network how high it is.
     """
 
-    def __init__(self, max_slope_deg=0.0, **settings):
+    def __init__(self, max_slope_deg=0.0, see_last_action=False, **settings):
         self.max_slope_deg = max_slope_deg
         self.normal = np.array([0.0, 0.0, 1.0])  # direction straight out of the ground
         self.ground_point_m = np.zeros(3)  # any point of the ground, together with the normal it describes the plane
@@ -70,7 +70,7 @@ class LandingEnv(RouteEnv):
         self.touched = False
         self.propeller_hit = False
         self.touch_speed_m_s = self.touch_tilt_deg = self.touch_distance_m = 0.0
-        super().__init__(see_last_action=False, **settings)
+        super().__init__(see_last_action=see_last_action, **settings)
         # MuJoCo remembers that the floor was level when the model was loaded and would ignore its new tilt.
         self.model.geom("floor").sameframe[:] = 0
         # A quick filter of collisions also remembers the level floor and would notice a touch of a slope 3-5 cm too late.
@@ -160,11 +160,19 @@ class LandingEnv(RouteEnv):
         return bool(self.zone_distance_m() <= ZONE_RADIUS_M and self.tilt_to_ground_deg() <= MAX_TOUCH_TILT_DEG)
 
     def reward(self, crashed, landed):
-        # TODO(Karol): points for one step. landed is True only in the step of a good touchdown, which ends the flight.
-        # Ready numbers: self.progress_m, self.over_zone(), self.zone_distance_m(), self.position_m()[2] (height),
-        # self.velocity_m_s(), self.tilt_deg().
-        # Hint: progress pays for speed also towards the ground. What should the drone lose when it is low and still fast?
-        raise NotImplementedError("TODO(Karol): write reward() in landing_env.py")
+        """Points for one step of 0.02 s. A crash and a good touchdown both end the flight."""
+        if crashed:
+            return CRASH_REWARD
+        if landed:
+            return 10
+        excess_deg = max(0.0, self.tilt_deg() - SOFT_TILT_DEG)
+        points = self.progress_m
+        penalty = 0.0
+        penalty += 0.1 * excess_deg / SOFT_TILT_DEG
+        speed_m_s = np.linalg.norm(self.velocity_m_s())
+        if self.height_above_ground_m() < 0.5:
+            penalty += 0.1 * (0.5 - self.height_above_ground_m()) * speed_m_s 
+        return float(points - penalty)
 
     def advance(self, action):
         """One decision without the reward, so the tests also work before the reward is written."""

@@ -1,0 +1,3610 @@
+{
+ "experiment": "s5_08_fly_to_hills",
+ "pilot": "s5_05_train_gusts/s5_05_train_gusts_20261227_185023_seed0",
+ "margin_m": 3.0,
+ "comfort_m": 7.0,
+ "cube_m": 2.0,
+ "lead_m": 1.0,
+ "flights": [
+  {
+   "world": 100,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 116.0,
+   "plans": 5,
+   "direct_m": 233,
+   "flown_m": 255,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    43.7,
+    70.3,
+    40.1
+   ]
+  },
+  {
+   "world": 101,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 190.4,
+   "plans": 5,
+   "direct_m": 338,
+   "flown_m": 362,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    158.7,
+    -36.9,
+    31.2
+   ]
+  },
+  {
+   "world": 102,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 203.3,
+   "plans": 2,
+   "direct_m": 306,
+   "flown_m": 332,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    166.7,
+    -71.7,
+    32.3
+   ]
+  },
+  {
+   "world": 103,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 126.5,
+   "plans": 2,
+   "direct_m": 210,
+   "flown_m": 228,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    107.6,
+    9.3,
+    52.8
+   ]
+  },
+  {
+   "world": 104,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 191.9,
+   "plans": 3,
+   "direct_m": 337,
+   "flown_m": 352,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    158.7,
+    50.1,
+    46.6
+   ]
+  },
+  {
+   "world": 105,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 140.6,
+   "plans": 7,
+   "direct_m": 238,
+   "flown_m": 259,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    100.0,
+    -22.4,
+    45.1
+   ]
+  },
+  {
+   "world": 106,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 166.7,
+   "plans": 4,
+   "direct_m": 289,
+   "flown_m": 306,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    188.6,
+    10.2,
+    60.7
+   ]
+  },
+  {
+   "world": 107,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 155.6,
+   "plans": 3,
+   "direct_m": 250,
+   "flown_m": 274,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    66.0,
+    -90.5,
+    45.9
+   ]
+  },
+  {
+   "world": 108,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 218.4,
+   "plans": 5,
+   "direct_m": 346,
+   "flown_m": 377,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    156.8,
+    -89.7,
+    12.5
+   ]
+  },
+  {
+   "world": 109,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 180.2,
+   "plans": 4,
+   "direct_m": 317,
+   "flown_m": 340,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    138.7,
+    -3.7,
+    32.2
+   ]
+  },
+  {
+   "world": 110,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 145.4,
+   "plans": 4,
+   "direct_m": 233,
+   "flown_m": 262,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    132.0,
+    50.5,
+    49.3
+   ]
+  },
+  {
+   "world": 111,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 108.1,
+   "plans": 5,
+   "direct_m": 183,
+   "flown_m": 207,
+   "mean_acceleration_m_s2": 0.4,
+   "end_m": [
+    79.2,
+    44.7,
+    48.9
+   ]
+  },
+  {
+   "world": 112,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 147.9,
+   "plans": 3,
+   "direct_m": 222,
+   "flown_m": 241,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    52.7,
+    -72.7,
+    12.4
+   ]
+  },
+  {
+   "world": 113,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 200.6,
+   "plans": 5,
+   "direct_m": 304,
+   "flown_m": 337,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    95.0,
+    -89.6,
+    42.2
+   ]
+  },
+  {
+   "world": 114,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 216.9,
+   "plans": 5,
+   "direct_m": 324,
+   "flown_m": 351,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    135.7,
+    -90.6,
+    34.4
+   ]
+  },
+  {
+   "world": 115,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 150.8,
+   "plans": 1,
+   "direct_m": 265,
+   "flown_m": 291,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    117.7,
+    62.0,
+    63.0
+   ]
+  },
+  {
+   "world": 116,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 193.9,
+   "plans": 7,
+   "direct_m": 297,
+   "flown_m": 324,
+   "mean_acceleration_m_s2": 0.25,
+   "end_m": [
+    172.7,
+    -78.7,
+    43.4
+   ]
+  },
+  {
+   "world": 117,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 102.5,
+   "plans": 2,
+   "direct_m": 171,
+   "flown_m": 181,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    68.6,
+    -67.0,
+    45.6
+   ]
+  },
+  {
+   "world": 118,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 183.0,
+   "plans": 11,
+   "direct_m": 317,
+   "flown_m": 343,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    176.6,
+    77.9,
+    52.0
+   ]
+  },
+  {
+   "world": 119,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 178.8,
+   "plans": 4,
+   "direct_m": 316,
+   "flown_m": 340,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    129.6,
+    -15.8,
+    66.8
+   ]
+  },
+  {
+   "world": 120,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 196.0,
+   "plans": 6,
+   "direct_m": 337,
+   "flown_m": 355,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    160.0,
+    -43.6,
+    32.7
+   ]
+  },
+  {
+   "world": 121,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 107.9,
+   "plans": 1,
+   "direct_m": 189,
+   "flown_m": 205,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    45.6,
+    -14.8,
+    60.2
+   ]
+  },
+  {
+   "world": 122,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 158.8,
+   "plans": 6,
+   "direct_m": 273,
+   "flown_m": 288,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    95.6,
+    26.2,
+    29.9
+   ]
+  },
+  {
+   "world": 123,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 263.7,
+   "plans": 1,
+   "direct_m": 402,
+   "flown_m": 437,
+   "mean_acceleration_m_s2": 0.2,
+   "end_m": [
+    185.6,
+    -87.7,
+    50.1
+   ]
+  },
+  {
+   "world": 124,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 140.2,
+   "plans": 7,
+   "direct_m": 262,
+   "flown_m": 294,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    132.6,
+    51.0,
+    6.7
+   ]
+  },
+  {
+   "world": 125,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 155.4,
+   "plans": 4,
+   "direct_m": 287,
+   "flown_m": 311,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    129.6,
+    26.0,
+    52.8
+   ]
+  },
+  {
+   "world": 126,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 132.9,
+   "plans": 1,
+   "direct_m": 205,
+   "flown_m": 226,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    44.7,
+    -43.6,
+    54.4
+   ]
+  },
+  {
+   "world": 127,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 129.7,
+   "plans": 1,
+   "direct_m": 223,
+   "flown_m": 238,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    41.7,
+    -2.6,
+    62.6
+   ]
+  },
+  {
+   "world": 128,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 142.6,
+   "plans": 4,
+   "direct_m": 241,
+   "flown_m": 255,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    102.7,
+    58.3,
+    28.6
+   ]
+  },
+  {
+   "world": 129,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 179.8,
+   "plans": 4,
+   "direct_m": 281,
+   "flown_m": 316,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    128.7,
+    -36.8,
+    59.3
+   ]
+  },
+  {
+   "world": 130,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 159.5,
+   "plans": 7,
+   "direct_m": 258,
+   "flown_m": 279,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    155.8,
+    43.4,
+    52.5
+   ]
+  },
+  {
+   "world": 131,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 166.3,
+   "plans": 7,
+   "direct_m": 295,
+   "flown_m": 317,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    150.6,
+    -16.9,
+    50.0
+   ]
+  },
+  {
+   "world": 132,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 129.8,
+   "plans": 1,
+   "direct_m": 223,
+   "flown_m": 238,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    40.7,
+    -6.7,
+    67.0
+   ]
+  },
+  {
+   "world": 133,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 166.0,
+   "plans": 8,
+   "direct_m": 278,
+   "flown_m": 298,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    139.7,
+    -19.6,
+    40.9
+   ]
+  },
+  {
+   "world": 134,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 147.5,
+   "plans": 1,
+   "direct_m": 232,
+   "flown_m": 251,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    42.7,
+    10.3,
+    34.6
+   ]
+  },
+  {
+   "world": 135,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 171.3,
+   "plans": 6,
+   "direct_m": 288,
+   "flown_m": 310,
+   "mean_acceleration_m_s2": 0.34,
+   "end_m": [
+    109.7,
+    13.2,
+    13.9
+   ]
+  },
+  {
+   "world": 136,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 176.2,
+   "plans": 8,
+   "direct_m": 319,
+   "flown_m": 349,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    169.7,
+    15.0,
+    18.0
+   ]
+  },
+  {
+   "world": 137,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 133.0,
+   "plans": 5,
+   "direct_m": 227,
+   "flown_m": 249,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    126.6,
+    -19.8,
+    57.1
+   ]
+  },
+  {
+   "world": 138,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 98.2,
+   "plans": 1,
+   "direct_m": 207,
+   "flown_m": 219,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    56.6,
+    58.0,
+    55.6
+   ]
+  },
+  {
+   "world": 139,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 165.7,
+   "plans": 3,
+   "direct_m": 301,
+   "flown_m": 309,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    123.7,
+    -11.1,
+    14.1
+   ]
+  },
+  {
+   "world": 140,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 184.4,
+   "plans": 8,
+   "direct_m": 293,
+   "flown_m": 323,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    108.7,
+    -11.6,
+    50.7
+   ]
+  },
+  {
+   "world": 141,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 181.1,
+   "plans": 2,
+   "direct_m": 327,
+   "flown_m": 359,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    130.7,
+    68.3,
+    56.6
+   ]
+  },
+  {
+   "world": 142,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 176.7,
+   "plans": 1,
+   "direct_m": 268,
+   "flown_m": 293,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    89.7,
+    -54.7,
+    52.4
+   ]
+  },
+  {
+   "world": 143,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 99.9,
+   "plans": 2,
+   "direct_m": 189,
+   "flown_m": 199,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    81.7,
+    66.1,
+    24.4
+   ]
+  },
+  {
+   "world": 144,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 185.8,
+   "plans": 14,
+   "direct_m": 279,
+   "flown_m": 326,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    172.7,
+    -30.9,
+    20.4
+   ]
+  },
+  {
+   "world": 145,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 144.9,
+   "plans": 3,
+   "direct_m": 231,
+   "flown_m": 247,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    84.7,
+    16.3,
+    23.9
+   ]
+  },
+  {
+   "world": 146,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 165.7,
+   "plans": 8,
+   "direct_m": 283,
+   "flown_m": 306,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    105.9,
+    58.1,
+    29.0
+   ]
+  },
+  {
+   "world": 147,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 166.5,
+   "plans": 4,
+   "direct_m": 307,
+   "flown_m": 331,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    190.5,
+    65.1,
+    57.9
+   ]
+  },
+  {
+   "world": 148,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 193.2,
+   "plans": 8,
+   "direct_m": 344,
+   "flown_m": 366,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    158.6,
+    -11.0,
+    56.9
+   ]
+  },
+  {
+   "world": 149,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 118.9,
+   "plans": 2,
+   "direct_m": 200,
+   "flown_m": 216,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    57.6,
+    58.2,
+    55.7
+   ]
+  },
+  {
+   "world": 150,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 129.6,
+   "plans": 10,
+   "direct_m": 226,
+   "flown_m": 246,
+   "mean_acceleration_m_s2": 0.35,
+   "end_m": [
+    120.6,
+    42.2,
+    67.6
+   ]
+  },
+  {
+   "world": 151,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 166.4,
+   "plans": 3,
+   "direct_m": 293,
+   "flown_m": 311,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    108.5,
+    -30.9,
+    65.2
+   ]
+  },
+  {
+   "world": 152,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 129.8,
+   "plans": 1,
+   "direct_m": 228,
+   "flown_m": 243,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    45.7,
+    -12.3,
+    61.8
+   ]
+  },
+  {
+   "world": 153,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 163.4,
+   "plans": 9,
+   "direct_m": 282,
+   "flown_m": 306,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    180.6,
+    60.1,
+    67.5
+   ]
+  },
+  {
+   "world": 154,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 171.8,
+   "plans": 2,
+   "direct_m": 263,
+   "flown_m": 291,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    134.6,
+    -31.9,
+    62.6
+   ]
+  },
+  {
+   "world": 155,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 109.9,
+   "plans": 4,
+   "direct_m": 173,
+   "flown_m": 189,
+   "mean_acceleration_m_s2": 0.34,
+   "end_m": [
+    66.7,
+    -10.8,
+    30.1
+   ]
+  },
+  {
+   "world": 156,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 173.9,
+   "plans": 4,
+   "direct_m": 332,
+   "flown_m": 364,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    188.7,
+    90.3,
+    53.3
+   ]
+  },
+  {
+   "world": 157,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 137.8,
+   "plans": 5,
+   "direct_m": 216,
+   "flown_m": 236,
+   "mean_acceleration_m_s2": 0.25,
+   "end_m": [
+    69.7,
+    -59.7,
+    19.8
+   ]
+  },
+  {
+   "world": 158,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 139.9,
+   "plans": 5,
+   "direct_m": 232,
+   "flown_m": 247,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    50.7,
+    0.3,
+    35.5
+   ]
+  },
+  {
+   "world": 159,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 156.8,
+   "plans": 4,
+   "direct_m": 270,
+   "flown_m": 296,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    130.6,
+    71.0,
+    48.8
+   ]
+  },
+  {
+   "world": 160,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 150.6,
+   "plans": 4,
+   "direct_m": 254,
+   "flown_m": 275,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    78.0,
+    -5.8,
+    20.9
+   ]
+  },
+  {
+   "world": 161,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 211.0,
+   "plans": 3,
+   "direct_m": 359,
+   "flown_m": 380,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    179.6,
+    -17.0,
+    59.7
+   ]
+  },
+  {
+   "world": 162,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 219.2,
+   "plans": 10,
+   "direct_m": 367,
+   "flown_m": 419,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    185.7,
+    22.4,
+    27.4
+   ]
+  },
+  {
+   "world": 163,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 140.9,
+   "plans": 4,
+   "direct_m": 254,
+   "flown_m": 272,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    105.6,
+    -13.9,
+    59.5
+   ]
+  },
+  {
+   "world": 164,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 222.2,
+   "plans": 3,
+   "direct_m": 364,
+   "flown_m": 405,
+   "mean_acceleration_m_s2": 0.25,
+   "end_m": [
+    185.7,
+    48.2,
+    33.7
+   ]
+  },
+  {
+   "world": 165,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 164.6,
+   "plans": 12,
+   "direct_m": 280,
+   "flown_m": 316,
+   "mean_acceleration_m_s2": 0.38,
+   "end_m": [
+    177.6,
+    12.9,
+    49.1
+   ]
+  },
+  {
+   "world": 166,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 191.4,
+   "plans": 6,
+   "direct_m": 329,
+   "flown_m": 347,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    150.6,
+    85.2,
+    51.9
+   ]
+  },
+  {
+   "world": 167,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 188.7,
+   "plans": 10,
+   "direct_m": 340,
+   "flown_m": 371,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    149.6,
+    62.1,
+    22.0
+   ]
+  },
+  {
+   "world": 168,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 167.9,
+   "plans": 4,
+   "direct_m": 299,
+   "flown_m": 326,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    108.6,
+    1.2,
+    60.8
+   ]
+  },
+  {
+   "world": 169,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 86.6,
+   "plans": 1,
+   "direct_m": 147,
+   "flown_m": 158,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    41.6,
+    65.3,
+    61.8
+   ]
+  },
+  {
+   "world": 170,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 137.8,
+   "plans": 4,
+   "direct_m": 222,
+   "flown_m": 240,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    40.6,
+    38.3,
+    19.1
+   ]
+  },
+  {
+   "world": 171,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 172.7,
+   "plans": 5,
+   "direct_m": 303,
+   "flown_m": 328,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    117.7,
+    60.0,
+    62.8
+   ]
+  },
+  {
+   "world": 172,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 108.0,
+   "plans": 2,
+   "direct_m": 170,
+   "flown_m": 180,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    51.8,
+    -39.6,
+    8.3
+   ]
+  },
+  {
+   "world": 173,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 162.6,
+   "plans": 4,
+   "direct_m": 280,
+   "flown_m": 292,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    142.6,
+    65.3,
+    35.6
+   ]
+  },
+  {
+   "world": 174,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 158.1,
+   "plans": 1,
+   "direct_m": 245,
+   "flown_m": 271,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    120.6,
+    -18.7,
+    65.3
+   ]
+  },
+  {
+   "world": 175,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 134.0,
+   "plans": 3,
+   "direct_m": 213,
+   "flown_m": 237,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    62.7,
+    16.3,
+    48.5
+   ]
+  },
+  {
+   "world": 176,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 157.3,
+   "plans": 1,
+   "direct_m": 239,
+   "flown_m": 261,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    102.7,
+    -82.7,
+    54.0
+   ]
+  },
+  {
+   "world": 177,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 121.7,
+   "plans": 4,
+   "direct_m": 204,
+   "flown_m": 219,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    65.7,
+    62.3,
+    33.9
+   ]
+  },
+  {
+   "world": 178,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 155.4,
+   "plans": 11,
+   "direct_m": 239,
+   "flown_m": 270,
+   "mean_acceleration_m_s2": 0.36,
+   "end_m": [
+    127.7,
+    9.1,
+    54.7
+   ]
+  },
+  {
+   "world": 179,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 104.5,
+   "plans": 1,
+   "direct_m": 211,
+   "flown_m": 227,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    68.6,
+    89.1,
+    57.1
+   ]
+  },
+  {
+   "world": 180,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 163.5,
+   "plans": 8,
+   "direct_m": 283,
+   "flown_m": 300,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    146.7,
+    -1.7,
+    20.1
+   ]
+  },
+  {
+   "world": 181,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 211.0,
+   "plans": 7,
+   "direct_m": 328,
+   "flown_m": 355,
+   "mean_acceleration_m_s2": 0.25,
+   "end_m": [
+    127.7,
+    -28.6,
+    64.2
+   ]
+  },
+  {
+   "world": 182,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 172.7,
+   "plans": 7,
+   "direct_m": 318,
+   "flown_m": 344,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    160.5,
+    73.1,
+    46.6
+   ]
+  },
+  {
+   "world": 183,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 153.2,
+   "plans": 6,
+   "direct_m": 262,
+   "flown_m": 286,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    164.6,
+    89.1,
+    38.9
+   ]
+  },
+  {
+   "world": 184,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 185.4,
+   "plans": 3,
+   "direct_m": 280,
+   "flown_m": 305,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    56.7,
+    -66.7,
+    49.8
+   ]
+  },
+  {
+   "world": 185,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 200.9,
+   "plans": 9,
+   "direct_m": 329,
+   "flown_m": 354,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    185.7,
+    -13.6,
+    49.0
+   ]
+  },
+  {
+   "world": 186,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 123.0,
+   "plans": 1,
+   "direct_m": 196,
+   "flown_m": 216,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    44.7,
+    -18.7,
+    56.1
+   ]
+  },
+  {
+   "world": 187,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 157.6,
+   "plans": 8,
+   "direct_m": 248,
+   "flown_m": 274,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    98.7,
+    7.3,
+    39.2
+   ]
+  },
+  {
+   "world": 188,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 165.7,
+   "plans": 9,
+   "direct_m": 291,
+   "flown_m": 322,
+   "mean_acceleration_m_s2": 0.35,
+   "end_m": [
+    107.7,
+    -10.9,
+    17.1
+   ]
+  },
+  {
+   "world": 189,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 143.2,
+   "plans": 4,
+   "direct_m": 247,
+   "flown_m": 277,
+   "mean_acceleration_m_s2": 0.36,
+   "end_m": [
+    59.9,
+    13.6,
+    66.8
+   ]
+  },
+  {
+   "world": 190,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 200.7,
+   "plans": 6,
+   "direct_m": 325,
+   "flown_m": 358,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    143.7,
+    -42.8,
+    51.5
+   ]
+  },
+  {
+   "world": 191,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 169.4,
+   "plans": 4,
+   "direct_m": 289,
+   "flown_m": 308,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    108.8,
+    76.4,
+    60.0
+   ]
+  },
+  {
+   "world": 192,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 147.1,
+   "plans": 3,
+   "direct_m": 263,
+   "flown_m": 287,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    120.6,
+    59.1,
+    12.8
+   ]
+  },
+  {
+   "world": 193,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 139.7,
+   "plans": 3,
+   "direct_m": 245,
+   "flown_m": 263,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    103.7,
+    -2.7,
+    54.6
+   ]
+  },
+  {
+   "world": 194,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 198.6,
+   "plans": 2,
+   "direct_m": 359,
+   "flown_m": 394,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    165.6,
+    72.1,
+    39.3
+   ]
+  },
+  {
+   "world": 195,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 124.5,
+   "plans": 7,
+   "direct_m": 189,
+   "flown_m": 210,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    71.1,
+    -80.7,
+    38.6
+   ]
+  },
+  {
+   "world": 196,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 177.4,
+   "plans": 5,
+   "direct_m": 271,
+   "flown_m": 309,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    123.9,
+    -19.5,
+    59.1
+   ]
+  },
+  {
+   "world": 197,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 133.6,
+   "plans": 4,
+   "direct_m": 246,
+   "flown_m": 267,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    132.7,
+    90.4,
+    39.6
+   ]
+  },
+  {
+   "world": 198,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 181.2,
+   "plans": 13,
+   "direct_m": 286,
+   "flown_m": 318,
+   "mean_acceleration_m_s2": 0.35,
+   "end_m": [
+    173.7,
+    -79.6,
+    59.0
+   ]
+  },
+  {
+   "world": 199,
+   "weather": "calm",
+   "wind_knots": 0.0,
+   "gust_knots": 0.0,
+   "payload_kg": 0.0,
+   "result": "arrived",
+   "time_s": 125.6,
+   "plans": 3,
+   "direct_m": 208,
+   "flown_m": 228,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    106.7,
+    -6.7,
+    60.9
+   ]
+  },
+  {
+   "world": 100,
+   "weather": "bad",
+   "wind_knots": 11.9,
+   "gust_knots": 0.2,
+   "payload_kg": 0.04,
+   "result": "arrived",
+   "time_s": 131.3,
+   "plans": 5,
+   "direct_m": 233,
+   "flown_m": 267,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    43.7,
+    70.3,
+    40.1
+   ]
+  },
+  {
+   "world": 101,
+   "weather": "bad",
+   "wind_knots": 7.2,
+   "gust_knots": 9.8,
+   "payload_kg": 0.59,
+   "result": "arrived",
+   "time_s": 210.1,
+   "plans": 5,
+   "direct_m": 338,
+   "flown_m": 362,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    158.6,
+    -37.0,
+    31.1
+   ]
+  },
+  {
+   "world": 102,
+   "weather": "bad",
+   "wind_knots": 11.7,
+   "gust_knots": 8.7,
+   "payload_kg": 0.3,
+   "result": "arrived",
+   "time_s": 242.7,
+   "plans": 2,
+   "direct_m": 306,
+   "flown_m": 333,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    166.6,
+    -71.7,
+    32.2
+   ]
+  },
+  {
+   "world": 103,
+   "weather": "bad",
+   "wind_knots": 4.5,
+   "gust_knots": 1.7,
+   "payload_kg": 0.86,
+   "result": "arrived",
+   "time_s": 139.4,
+   "plans": 2,
+   "direct_m": 210,
+   "flown_m": 228,
+   "mean_acceleration_m_s2": 0.17,
+   "end_m": [
+    107.6,
+    9.3,
+    52.7
+   ]
+  },
+  {
+   "world": 104,
+   "weather": "bad",
+   "wind_knots": 13.8,
+   "gust_knots": 9.2,
+   "payload_kg": 0.13,
+   "result": "arrived",
+   "time_s": 205.3,
+   "plans": 3,
+   "direct_m": 337,
+   "flown_m": 351,
+   "mean_acceleration_m_s2": 0.35,
+   "end_m": [
+    158.6,
+    50.0,
+    46.5
+   ]
+  },
+  {
+   "world": 105,
+   "weather": "bad",
+   "wind_knots": 19.8,
+   "gust_knots": 9.1,
+   "payload_kg": 0.51,
+   "result": "arrived",
+   "time_s": 180.1,
+   "plans": 8,
+   "direct_m": 238,
+   "flown_m": 257,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    99.6,
+    -22.2,
+    44.9
+   ]
+  },
+  {
+   "world": 106,
+   "weather": "bad",
+   "wind_knots": 0.8,
+   "gust_knots": 0.7,
+   "payload_kg": 0.46,
+   "result": "arrived",
+   "time_s": 173.4,
+   "plans": 4,
+   "direct_m": 289,
+   "flown_m": 306,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    188.6,
+    10.2,
+    60.6
+   ]
+  },
+  {
+   "world": 107,
+   "weather": "bad",
+   "wind_knots": 9.6,
+   "gust_knots": 0.7,
+   "payload_kg": 0.73,
+   "result": "arrived",
+   "time_s": 164.0,
+   "plans": 3,
+   "direct_m": 250,
+   "flown_m": 274,
+   "mean_acceleration_m_s2": 0.19,
+   "end_m": [
+    66.0,
+    -90.5,
+    45.8
+   ]
+  },
+  {
+   "world": 108,
+   "weather": "bad",
+   "wind_knots": 12.6,
+   "gust_knots": 9.7,
+   "payload_kg": 0.35,
+   "result": "arrived",
+   "time_s": 239.5,
+   "plans": 7,
+   "direct_m": 346,
+   "flown_m": 377,
+   "mean_acceleration_m_s2": 0.34,
+   "end_m": [
+    156.6,
+    -90.0,
+    12.4
+   ]
+  },
+  {
+   "world": 109,
+   "weather": "bad",
+   "wind_knots": 16.8,
+   "gust_knots": 3.1,
+   "payload_kg": 0.33,
+   "result": "arrived",
+   "time_s": 201.8,
+   "plans": 4,
+   "direct_m": 317,
+   "flown_m": 340,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    138.7,
+    -3.7,
+    32.2
+   ]
+  },
+  {
+   "world": 110,
+   "weather": "bad",
+   "wind_knots": 10.2,
+   "gust_knots": 3.6,
+   "payload_kg": 0.5,
+   "result": "arrived",
+   "time_s": 149.2,
+   "plans": 4,
+   "direct_m": 233,
+   "flown_m": 250,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    131.8,
+    50.4,
+    49.4
+   ]
+  },
+  {
+   "world": 111,
+   "weather": "bad",
+   "wind_knots": 3.4,
+   "gust_knots": 4.7,
+   "payload_kg": 0.66,
+   "result": "arrived",
+   "time_s": 119.5,
+   "plans": 6,
+   "direct_m": 183,
+   "flown_m": 223,
+   "mean_acceleration_m_s2": 0.51,
+   "end_m": [
+    79.1,
+    45.0,
+    49.1
+   ]
+  },
+  {
+   "world": 112,
+   "weather": "bad",
+   "wind_knots": 16.9,
+   "gust_knots": 6.7,
+   "payload_kg": 0.02,
+   "result": "arrived",
+   "time_s": 192.6,
+   "plans": 3,
+   "direct_m": 222,
+   "flown_m": 241,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    52.6,
+    -72.7,
+    12.3
+   ]
+  },
+  {
+   "world": 113,
+   "weather": "bad",
+   "wind_knots": 3.0,
+   "gust_knots": 8.6,
+   "payload_kg": 0.61,
+   "result": "arrived",
+   "time_s": 215.5,
+   "plans": 5,
+   "direct_m": 304,
+   "flown_m": 338,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    95.0,
+    -89.5,
+    42.1
+   ]
+  },
+  {
+   "world": 114,
+   "weather": "bad",
+   "wind_knots": 2.8,
+   "gust_knots": 2.9,
+   "payload_kg": 0.7,
+   "result": "arrived",
+   "time_s": 234.8,
+   "plans": 5,
+   "direct_m": 324,
+   "flown_m": 353,
+   "mean_acceleration_m_s2": 0.14,
+   "end_m": [
+    135.7,
+    -90.6,
+    34.3
+   ]
+  },
+  {
+   "world": 115,
+   "weather": "bad",
+   "wind_knots": 12.1,
+   "gust_knots": 6.0,
+   "payload_kg": 0.82,
+   "result": "arrived",
+   "time_s": 154.3,
+   "plans": 1,
+   "direct_m": 265,
+   "flown_m": 290,
+   "mean_acceleration_m_s2": 0.2,
+   "end_m": [
+    117.6,
+    62.0,
+    62.8
+   ]
+  },
+  {
+   "world": 116,
+   "weather": "bad",
+   "wind_knots": 17.5,
+   "gust_knots": 2.7,
+   "payload_kg": 0.95,
+   "result": "arrived",
+   "time_s": 275.4,
+   "plans": 9,
+   "direct_m": 297,
+   "flown_m": 329,
+   "mean_acceleration_m_s2": 0.15,
+   "end_m": [
+    172.7,
+    -78.7,
+    43.3
+   ]
+  },
+  {
+   "world": 117,
+   "weather": "bad",
+   "wind_knots": 3.2,
+   "gust_knots": 3.0,
+   "payload_kg": 0.36,
+   "result": "arrived",
+   "time_s": 105.6,
+   "plans": 2,
+   "direct_m": 171,
+   "flown_m": 181,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    68.5,
+    -66.9,
+    45.5
+   ]
+  },
+  {
+   "world": 118,
+   "weather": "bad",
+   "wind_knots": 18.8,
+   "gust_knots": 1.2,
+   "payload_kg": 0.22,
+   "result": "arrived",
+   "time_s": 178.8,
+   "plans": 10,
+   "direct_m": 317,
+   "flown_m": 345,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    176.6,
+    77.7,
+    51.9
+   ]
+  },
+  {
+   "world": 119,
+   "weather": "bad",
+   "wind_knots": 14.6,
+   "gust_knots": 7.9,
+   "payload_kg": 0.14,
+   "result": "arrived",
+   "time_s": 218.9,
+   "plans": 4,
+   "direct_m": 316,
+   "flown_m": 340,
+   "mean_acceleration_m_s2": 0.37,
+   "end_m": [
+    129.6,
+    -15.8,
+    66.8
+   ]
+  },
+  {
+   "world": 120,
+   "weather": "bad",
+   "wind_knots": 1.1,
+   "gust_knots": 9.9,
+   "payload_kg": 0.65,
+   "result": "arrived",
+   "time_s": 205.6,
+   "plans": 5,
+   "direct_m": 337,
+   "flown_m": 355,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    160.0,
+    -43.6,
+    32.7
+   ]
+  },
+  {
+   "world": 121,
+   "weather": "bad",
+   "wind_knots": 6.0,
+   "gust_knots": 6.5,
+   "payload_kg": 0.58,
+   "result": "arrived",
+   "time_s": 118.6,
+   "plans": 1,
+   "direct_m": 189,
+   "flown_m": 205,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    45.6,
+    -14.8,
+    60.1
+   ]
+  },
+  {
+   "world": 122,
+   "weather": "bad",
+   "wind_knots": 3.5,
+   "gust_knots": 4.4,
+   "payload_kg": 0.21,
+   "result": "arrived",
+   "time_s": 159.7,
+   "plans": 6,
+   "direct_m": 273,
+   "flown_m": 288,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    95.6,
+    26.2,
+    29.8
+   ]
+  },
+  {
+   "world": 123,
+   "weather": "bad",
+   "wind_knots": 4.4,
+   "gust_knots": 0.6,
+   "payload_kg": 0.18,
+   "result": "arrived",
+   "time_s": 269.0,
+   "plans": 1,
+   "direct_m": 402,
+   "flown_m": 437,
+   "mean_acceleration_m_s2": 0.17,
+   "end_m": [
+    185.6,
+    -87.7,
+    50.1
+   ]
+  },
+  {
+   "world": 124,
+   "weather": "bad",
+   "wind_knots": 15.7,
+   "gust_knots": 3.2,
+   "payload_kg": 0.75,
+   "result": "arrived",
+   "time_s": 164.7,
+   "plans": 5,
+   "direct_m": 262,
+   "flown_m": 291,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    132.5,
+    51.0,
+    6.5
+   ]
+  },
+  {
+   "world": 125,
+   "weather": "bad",
+   "wind_knots": 9.9,
+   "gust_knots": 6.9,
+   "payload_kg": 0.18,
+   "result": "arrived",
+   "time_s": 151.7,
+   "plans": 6,
+   "direct_m": 287,
+   "flown_m": 316,
+   "mean_acceleration_m_s2": 0.36,
+   "end_m": [
+    129.6,
+    26.2,
+    52.7
+   ]
+  },
+  {
+   "world": 126,
+   "weather": "bad",
+   "wind_knots": 18.8,
+   "gust_knots": 1.9,
+   "payload_kg": 0.98,
+   "result": "arrived",
+   "time_s": 171.8,
+   "plans": 1,
+   "direct_m": 205,
+   "flown_m": 226,
+   "mean_acceleration_m_s2": 0.12,
+   "end_m": [
+    44.6,
+    -43.7,
+    54.2
+   ]
+  },
+  {
+   "world": 127,
+   "weather": "bad",
+   "wind_knots": 4.2,
+   "gust_knots": 5.1,
+   "payload_kg": 0.91,
+   "result": "arrived",
+   "time_s": 142.3,
+   "plans": 1,
+   "direct_m": 223,
+   "flown_m": 238,
+   "mean_acceleration_m_s2": 0.15,
+   "end_m": [
+    41.7,
+    -2.6,
+    62.5
+   ]
+  },
+  {
+   "world": 128,
+   "weather": "bad",
+   "wind_knots": 8.7,
+   "gust_knots": 2.0,
+   "payload_kg": 0.08,
+   "result": "arrived",
+   "time_s": 137.8,
+   "plans": 4,
+   "direct_m": 241,
+   "flown_m": 255,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    102.8,
+    58.4,
+    28.6
+   ]
+  },
+  {
+   "world": 129,
+   "weather": "bad",
+   "wind_knots": 4.7,
+   "gust_knots": 6.7,
+   "payload_kg": 0.89,
+   "result": "arrived",
+   "time_s": 204.4,
+   "plans": 3,
+   "direct_m": 281,
+   "flown_m": 315,
+   "mean_acceleration_m_s2": 0.19,
+   "end_m": [
+    128.6,
+    -36.8,
+    59.1
+   ]
+  },
+  {
+   "world": 130,
+   "weather": "bad",
+   "wind_knots": 1.6,
+   "gust_knots": 6.9,
+   "payload_kg": 0.41,
+   "result": "arrived",
+   "time_s": 164.4,
+   "plans": 7,
+   "direct_m": 258,
+   "flown_m": 279,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    155.8,
+    43.4,
+    52.5
+   ]
+  },
+  {
+   "world": 131,
+   "weather": "bad",
+   "wind_knots": 12.0,
+   "gust_knots": 1.7,
+   "payload_kg": 0.15,
+   "result": "arrived",
+   "time_s": 160.4,
+   "plans": 7,
+   "direct_m": 295,
+   "flown_m": 317,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    150.6,
+    -16.8,
+    50.0
+   ]
+  },
+  {
+   "world": 132,
+   "weather": "bad",
+   "wind_knots": 16.1,
+   "gust_knots": 3.2,
+   "payload_kg": 0.88,
+   "result": "arrived",
+   "time_s": 149.4,
+   "plans": 1,
+   "direct_m": 223,
+   "flown_m": 238,
+   "mean_acceleration_m_s2": 0.16,
+   "end_m": [
+    40.7,
+    -6.6,
+    66.9
+   ]
+  },
+  {
+   "world": 133,
+   "weather": "bad",
+   "wind_knots": 10.2,
+   "gust_knots": 4.5,
+   "payload_kg": 0.58,
+   "result": "arrived",
+   "time_s": 175.7,
+   "plans": 9,
+   "direct_m": 278,
+   "flown_m": 318,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    140.0,
+    -19.5,
+    40.8
+   ]
+  },
+  {
+   "world": 134,
+   "weather": "bad",
+   "wind_knots": 10.1,
+   "gust_knots": 6.7,
+   "payload_kg": 0.78,
+   "result": "arrived",
+   "time_s": 156.4,
+   "plans": 1,
+   "direct_m": 232,
+   "flown_m": 251,
+   "mean_acceleration_m_s2": 0.16,
+   "end_m": [
+    42.7,
+    10.4,
+    34.5
+   ]
+  },
+  {
+   "world": 135,
+   "weather": "bad",
+   "wind_knots": 5.6,
+   "gust_knots": 4.8,
+   "payload_kg": 0.99,
+   "result": "arrived",
+   "time_s": 192.8,
+   "plans": 6,
+   "direct_m": 288,
+   "flown_m": 311,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    109.6,
+    13.2,
+    13.7
+   ]
+  },
+  {
+   "world": 136,
+   "weather": "bad",
+   "wind_knots": 2.3,
+   "gust_knots": 7.4,
+   "payload_kg": 0.84,
+   "result": "arrived",
+   "time_s": 186.8,
+   "plans": 9,
+   "direct_m": 319,
+   "flown_m": 354,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    169.6,
+    14.9,
+    17.9
+   ]
+  },
+  {
+   "world": 137,
+   "weather": "bad",
+   "wind_knots": 8.5,
+   "gust_knots": 1.5,
+   "payload_kg": 0.47,
+   "result": "arrived",
+   "time_s": 136.8,
+   "plans": 5,
+   "direct_m": 227,
+   "flown_m": 248,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    126.6,
+    -19.8,
+    57.0
+   ]
+  },
+  {
+   "world": 138,
+   "weather": "bad",
+   "wind_knots": 15.7,
+   "gust_knots": 3.0,
+   "payload_kg": 0.94,
+   "result": "arrived",
+   "time_s": 99.7,
+   "plans": 1,
+   "direct_m": 207,
+   "flown_m": 218,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    56.5,
+    58.0,
+    55.4
+   ]
+  },
+  {
+   "world": 139,
+   "weather": "bad",
+   "wind_knots": 11.6,
+   "gust_knots": 5.0,
+   "payload_kg": 0.07,
+   "result": "arrived",
+   "time_s": 181.7,
+   "plans": 3,
+   "direct_m": 301,
+   "flown_m": 309,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    123.7,
+    -11.1,
+    14.1
+   ]
+  },
+  {
+   "world": 140,
+   "weather": "bad",
+   "wind_knots": 12.4,
+   "gust_knots": 8.0,
+   "payload_kg": 0.22,
+   "result": "arrived",
+   "time_s": 192.1,
+   "plans": 7,
+   "direct_m": 293,
+   "flown_m": 320,
+   "mean_acceleration_m_s2": 0.34,
+   "end_m": [
+    108.9,
+    -11.5,
+    50.7
+   ]
+  },
+  {
+   "world": 141,
+   "weather": "bad",
+   "wind_knots": 19.9,
+   "gust_knots": 6.5,
+   "payload_kg": 0.18,
+   "result": "arrived",
+   "time_s": 267.6,
+   "plans": 3,
+   "direct_m": 327,
+   "flown_m": 365,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    130.6,
+    68.2,
+    56.5
+   ]
+  },
+  {
+   "world": 142,
+   "weather": "bad",
+   "wind_knots": 13.0,
+   "gust_knots": 3.5,
+   "payload_kg": 0.77,
+   "result": "arrived",
+   "time_s": 224.3,
+   "plans": 1,
+   "direct_m": 268,
+   "flown_m": 293,
+   "mean_acceleration_m_s2": 0.14,
+   "end_m": [
+    89.6,
+    -54.7,
+    52.3
+   ]
+  },
+  {
+   "world": 143,
+   "weather": "bad",
+   "wind_knots": 19.5,
+   "gust_knots": 8.7,
+   "payload_kg": 0.65,
+   "result": "arrived",
+   "time_s": 91.7,
+   "plans": 2,
+   "direct_m": 189,
+   "flown_m": 199,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    81.6,
+    66.1,
+    24.3
+   ]
+  },
+  {
+   "world": 144,
+   "weather": "bad",
+   "wind_knots": 1.2,
+   "gust_knots": 7.8,
+   "payload_kg": 0.09,
+   "result": "arrived",
+   "time_s": 184.5,
+   "plans": 10,
+   "direct_m": 279,
+   "flown_m": 322,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    172.7,
+    -30.8,
+    20.3
+   ]
+  },
+  {
+   "world": 145,
+   "weather": "bad",
+   "wind_knots": 5.4,
+   "gust_knots": 7.2,
+   "payload_kg": 0.21,
+   "result": "arrived",
+   "time_s": 159.7,
+   "plans": 3,
+   "direct_m": 231,
+   "flown_m": 247,
+   "mean_acceleration_m_s2": 0.25,
+   "end_m": [
+    84.6,
+    16.3,
+    23.9
+   ]
+  },
+  {
+   "world": 146,
+   "weather": "bad",
+   "wind_knots": 7.6,
+   "gust_knots": 2.3,
+   "payload_kg": 0.34,
+   "result": "arrived",
+   "time_s": 163.5,
+   "plans": 8,
+   "direct_m": 283,
+   "flown_m": 305,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    105.8,
+    57.8,
+    28.9
+   ]
+  },
+  {
+   "world": 147,
+   "weather": "bad",
+   "wind_knots": 12.7,
+   "gust_knots": 4.8,
+   "payload_kg": 0.78,
+   "result": "arrived",
+   "time_s": 167.8,
+   "plans": 6,
+   "direct_m": 307,
+   "flown_m": 331,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    190.5,
+    65.1,
+    57.8
+   ]
+  },
+  {
+   "world": 148,
+   "weather": "bad",
+   "wind_knots": 11.0,
+   "gust_knots": 1.1,
+   "payload_kg": 0.67,
+   "result": "arrived",
+   "time_s": 211.6,
+   "plans": 8,
+   "direct_m": 344,
+   "flown_m": 372,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    158.8,
+    -11.4,
+    56.7
+   ]
+  },
+  {
+   "world": 149,
+   "weather": "bad",
+   "wind_knots": 4.4,
+   "gust_knots": 2.7,
+   "payload_kg": 0.46,
+   "result": "arrived",
+   "time_s": 126.2,
+   "plans": 2,
+   "direct_m": 200,
+   "flown_m": 216,
+   "mean_acceleration_m_s2": 0.2,
+   "end_m": [
+    57.6,
+    58.2,
+    55.7
+   ]
+  },
+  {
+   "world": 150,
+   "weather": "bad",
+   "wind_knots": 18.6,
+   "gust_knots": 0.2,
+   "payload_kg": 0.33,
+   "result": "arrived",
+   "time_s": 153.3,
+   "plans": 11,
+   "direct_m": 226,
+   "flown_m": 249,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    120.7,
+    42.3,
+    67.6
+   ]
+  },
+  {
+   "world": 151,
+   "weather": "bad",
+   "wind_knots": 7.2,
+   "gust_knots": 7.5,
+   "payload_kg": 0.69,
+   "result": "arrived",
+   "time_s": 175.1,
+   "plans": 4,
+   "direct_m": 293,
+   "flown_m": 309,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    108.5,
+    -30.8,
+    65.1
+   ]
+  },
+  {
+   "world": 152,
+   "weather": "bad",
+   "wind_knots": 5.2,
+   "gust_knots": 4.2,
+   "payload_kg": 0.54,
+   "result": "arrived",
+   "time_s": 139.9,
+   "plans": 1,
+   "direct_m": 228,
+   "flown_m": 243,
+   "mean_acceleration_m_s2": 0.2,
+   "end_m": [
+    45.7,
+    -12.3,
+    61.7
+   ]
+  },
+  {
+   "world": 153,
+   "weather": "bad",
+   "wind_knots": 10.9,
+   "gust_knots": 8.1,
+   "payload_kg": 0.86,
+   "result": "arrived",
+   "time_s": 187.6,
+   "plans": 8,
+   "direct_m": 282,
+   "flown_m": 304,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    180.5,
+    60.1,
+    67.3
+   ]
+  },
+  {
+   "world": 154,
+   "weather": "bad",
+   "wind_knots": 13.2,
+   "gust_knots": 5.0,
+   "payload_kg": 0.2,
+   "result": "arrived",
+   "time_s": 173.9,
+   "plans": 2,
+   "direct_m": 263,
+   "flown_m": 291,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    134.5,
+    -32.0,
+    62.6
+   ]
+  },
+  {
+   "world": 155,
+   "weather": "bad",
+   "wind_knots": 16.6,
+   "gust_knots": 0.6,
+   "payload_kg": 0.64,
+   "result": "arrived",
+   "time_s": 104.7,
+   "plans": 5,
+   "direct_m": 173,
+   "flown_m": 189,
+   "mean_acceleration_m_s2": 0.39,
+   "end_m": [
+    66.6,
+    -10.9,
+    30.1
+   ]
+  },
+  {
+   "world": 156,
+   "weather": "bad",
+   "wind_knots": 0.1,
+   "gust_knots": 7.0,
+   "payload_kg": 0.07,
+   "result": "arrived",
+   "time_s": 176.5,
+   "plans": 4,
+   "direct_m": 332,
+   "flown_m": 364,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    188.7,
+    90.3,
+    53.3
+   ]
+  },
+  {
+   "world": 157,
+   "weather": "bad",
+   "wind_knots": 17.2,
+   "gust_knots": 4.9,
+   "payload_kg": 0.2,
+   "result": "arrived",
+   "time_s": 117.7,
+   "plans": 5,
+   "direct_m": 216,
+   "flown_m": 236,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    69.7,
+    -59.6,
+    19.8
+   ]
+  },
+  {
+   "world": 158,
+   "weather": "bad",
+   "wind_knots": 15.6,
+   "gust_knots": 6.1,
+   "payload_kg": 0.59,
+   "result": "arrived",
+   "time_s": 143.5,
+   "plans": 5,
+   "direct_m": 232,
+   "flown_m": 249,
+   "mean_acceleration_m_s2": 0.25,
+   "end_m": [
+    50.9,
+    0.5,
+    35.4
+   ]
+  },
+  {
+   "world": 159,
+   "weather": "bad",
+   "wind_knots": 11.5,
+   "gust_knots": 8.3,
+   "payload_kg": 0.29,
+   "result": "arrived",
+   "time_s": 150.0,
+   "plans": 5,
+   "direct_m": 270,
+   "flown_m": 298,
+   "mean_acceleration_m_s2": 0.36,
+   "end_m": [
+    130.6,
+    70.9,
+    48.7
+   ]
+  },
+  {
+   "world": 160,
+   "weather": "bad",
+   "wind_knots": 11.8,
+   "gust_knots": 5.1,
+   "payload_kg": 0.64,
+   "result": "arrived",
+   "time_s": 145.0,
+   "plans": 3,
+   "direct_m": 254,
+   "flown_m": 268,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    78.0,
+    -6.0,
+    20.9
+   ]
+  },
+  {
+   "world": 161,
+   "weather": "bad",
+   "wind_knots": 14.5,
+   "gust_knots": 9.1,
+   "payload_kg": 0.26,
+   "result": "arrived",
+   "time_s": 222.4,
+   "plans": 6,
+   "direct_m": 359,
+   "flown_m": 386,
+   "mean_acceleration_m_s2": 0.33,
+   "end_m": [
+    179.5,
+    -16.9,
+    59.7
+   ]
+  },
+  {
+   "world": 162,
+   "weather": "bad",
+   "wind_knots": 4.7,
+   "gust_knots": 6.8,
+   "payload_kg": 0.81,
+   "result": "arrived",
+   "time_s": 221.8,
+   "plans": 11,
+   "direct_m": 367,
+   "flown_m": 407,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    185.7,
+    22.4,
+    27.3
+   ]
+  },
+  {
+   "world": 163,
+   "weather": "bad",
+   "wind_knots": 0.5,
+   "gust_knots": 6.7,
+   "payload_kg": 0.8,
+   "result": "arrived",
+   "time_s": 151.4,
+   "plans": 7,
+   "direct_m": 254,
+   "flown_m": 276,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    105.5,
+    -13.8,
+    59.4
+   ]
+  },
+  {
+   "world": 164,
+   "weather": "bad",
+   "wind_knots": 7.1,
+   "gust_knots": 3.0,
+   "payload_kg": 0.16,
+   "result": "arrived",
+   "time_s": 219.3,
+   "plans": 3,
+   "direct_m": 364,
+   "flown_m": 405,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    185.6,
+    48.2,
+    33.7
+   ]
+  },
+  {
+   "world": 165,
+   "weather": "bad",
+   "wind_knots": 15.4,
+   "gust_knots": 6.8,
+   "payload_kg": 0.86,
+   "result": "arrived",
+   "time_s": 206.0,
+   "plans": 11,
+   "direct_m": 280,
+   "flown_m": 307,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    177.6,
+    13.2,
+    48.9
+   ]
+  },
+  {
+   "world": 166,
+   "weather": "bad",
+   "wind_knots": 3.4,
+   "gust_knots": 8.6,
+   "payload_kg": 0.23,
+   "result": "arrived",
+   "time_s": 196.1,
+   "plans": 6,
+   "direct_m": 329,
+   "flown_m": 347,
+   "mean_acceleration_m_s2": 0.26,
+   "end_m": [
+    150.6,
+    85.2,
+    51.9
+   ]
+  },
+  {
+   "world": 167,
+   "weather": "bad",
+   "wind_knots": 13.0,
+   "gust_knots": 9.8,
+   "payload_kg": 0.16,
+   "result": "arrived",
+   "time_s": 178.2,
+   "plans": 9,
+   "direct_m": 340,
+   "flown_m": 370,
+   "mean_acceleration_m_s2": 0.36,
+   "end_m": [
+    149.7,
+    62.2,
+    22.1
+   ]
+  },
+  {
+   "world": 168,
+   "weather": "bad",
+   "wind_knots": 0.8,
+   "gust_knots": 4.6,
+   "payload_kg": 0.81,
+   "result": "arrived",
+   "time_s": 179.5,
+   "plans": 4,
+   "direct_m": 299,
+   "flown_m": 327,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    108.6,
+    1.2,
+    60.7
+   ]
+  },
+  {
+   "world": 169,
+   "weather": "bad",
+   "wind_knots": 15.2,
+   "gust_knots": 7.9,
+   "payload_kg": 0.71,
+   "result": "arrived",
+   "time_s": 85.1,
+   "plans": 1,
+   "direct_m": 147,
+   "flown_m": 158,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    41.6,
+    65.3,
+    61.7
+   ]
+  },
+  {
+   "world": 170,
+   "weather": "bad",
+   "wind_knots": 19.2,
+   "gust_knots": 5.1,
+   "payload_kg": 0.96,
+   "result": "arrived",
+   "time_s": 198.6,
+   "plans": 4,
+   "direct_m": 222,
+   "flown_m": 241,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    40.6,
+    38.3,
+    19.0
+   ]
+  },
+  {
+   "world": 171,
+   "weather": "bad",
+   "wind_knots": 15.2,
+   "gust_knots": 9.7,
+   "payload_kg": 0.27,
+   "result": "arrived",
+   "time_s": 166.6,
+   "plans": 6,
+   "direct_m": 303,
+   "flown_m": 336,
+   "mean_acceleration_m_s2": 0.39,
+   "end_m": [
+    117.7,
+    60.1,
+    62.8
+   ]
+  },
+  {
+   "world": 172,
+   "weather": "bad",
+   "wind_knots": 18.5,
+   "gust_knots": 9.0,
+   "payload_kg": 0.31,
+   "result": "arrived",
+   "time_s": 110.0,
+   "plans": 2,
+   "direct_m": 170,
+   "flown_m": 181,
+   "mean_acceleration_m_s2": 0.32,
+   "end_m": [
+    52.0,
+    -39.5,
+    8.2
+   ]
+  },
+  {
+   "world": 173,
+   "weather": "bad",
+   "wind_knots": 10.1,
+   "gust_knots": 0.6,
+   "payload_kg": 0.49,
+   "result": "arrived",
+   "time_s": 168.0,
+   "plans": 4,
+   "direct_m": 280,
+   "flown_m": 292,
+   "mean_acceleration_m_s2": 0.19,
+   "end_m": [
+    142.6,
+    65.3,
+    35.6
+   ]
+  },
+  {
+   "world": 174,
+   "weather": "bad",
+   "wind_knots": 16.6,
+   "gust_knots": 6.3,
+   "payload_kg": 0.41,
+   "result": "arrived",
+   "time_s": 222.2,
+   "plans": 1,
+   "direct_m": 245,
+   "flown_m": 271,
+   "mean_acceleration_m_s2": 0.24,
+   "end_m": [
+    120.6,
+    -18.8,
+    65.2
+   ]
+  },
+  {
+   "world": 175,
+   "weather": "bad",
+   "wind_knots": 10.5,
+   "gust_knots": 5.5,
+   "payload_kg": 0.04,
+   "result": "arrived",
+   "time_s": 152.2,
+   "plans": 2,
+   "direct_m": 213,
+   "flown_m": 243,
+   "mean_acceleration_m_s2": 0.28,
+   "end_m": [
+    62.6,
+    16.1,
+    48.5
+   ]
+  },
+  {
+   "world": 176,
+   "weather": "bad",
+   "wind_knots": 3.0,
+   "gust_knots": 3.6,
+   "payload_kg": 0.87,
+   "result": "arrived",
+   "time_s": 179.3,
+   "plans": 1,
+   "direct_m": 239,
+   "flown_m": 261,
+   "mean_acceleration_m_s2": 0.13,
+   "end_m": [
+    102.7,
+    -82.7,
+    53.8
+   ]
+  },
+  {
+   "world": 177,
+   "weather": "bad",
+   "wind_knots": 6.3,
+   "gust_knots": 2.2,
+   "payload_kg": 0.54,
+   "result": "arrived",
+   "time_s": 126.5,
+   "plans": 4,
+   "direct_m": 204,
+   "flown_m": 219,
+   "mean_acceleration_m_s2": 0.22,
+   "end_m": [
+    65.7,
+    62.3,
+    33.9
+   ]
+  },
+  {
+   "world": 178,
+   "weather": "bad",
+   "wind_knots": 0.9,
+   "gust_knots": 7.0,
+   "payload_kg": 0.76,
+   "result": "arrived",
+   "time_s": 168.8,
+   "plans": 13,
+   "direct_m": 239,
+   "flown_m": 266,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    127.6,
+    9.0,
+    54.7
+   ]
+  },
+  {
+   "world": 179,
+   "weather": "bad",
+   "wind_knots": 18.8,
+   "gust_knots": 4.3,
+   "payload_kg": 0.13,
+   "result": "arrived",
+   "time_s": 134.2,
+   "plans": 1,
+   "direct_m": 211,
+   "flown_m": 228,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    68.5,
+    89.1,
+    57.0
+   ]
+  },
+  {
+   "world": 180,
+   "weather": "bad",
+   "wind_knots": 13.4,
+   "gust_knots": 8.0,
+   "payload_kg": 0.21,
+   "result": "arrived",
+   "time_s": 156.2,
+   "plans": 5,
+   "direct_m": 283,
+   "flown_m": 299,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    146.7,
+    -1.7,
+    20.1
+   ]
+  },
+  {
+   "world": 181,
+   "weather": "bad",
+   "wind_knots": 11.8,
+   "gust_knots": 8.2,
+   "payload_kg": 0.6,
+   "result": "arrived",
+   "time_s": 209.0,
+   "plans": 6,
+   "direct_m": 328,
+   "flown_m": 354,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    127.7,
+    -28.6,
+    64.1
+   ]
+  },
+  {
+   "world": 182,
+   "weather": "bad",
+   "wind_knots": 6.4,
+   "gust_knots": 9.5,
+   "payload_kg": 0.3,
+   "result": "arrived",
+   "time_s": 171.3,
+   "plans": 7,
+   "direct_m": 318,
+   "flown_m": 344,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    160.5,
+    73.1,
+    46.5
+   ]
+  },
+  {
+   "world": 183,
+   "weather": "bad",
+   "wind_knots": 18.1,
+   "gust_knots": 6.3,
+   "payload_kg": 0.08,
+   "result": "arrived",
+   "time_s": 156.3,
+   "plans": 5,
+   "direct_m": 262,
+   "flown_m": 290,
+   "mean_acceleration_m_s2": 0.35,
+   "end_m": [
+    164.7,
+    89.2,
+    38.9
+   ]
+  },
+  {
+   "world": 184,
+   "weather": "bad",
+   "wind_knots": 11.7,
+   "gust_knots": 6.8,
+   "payload_kg": 0.72,
+   "result": "arrived",
+   "time_s": 230.1,
+   "plans": 3,
+   "direct_m": 280,
+   "flown_m": 305,
+   "mean_acceleration_m_s2": 0.18,
+   "end_m": [
+    56.7,
+    -66.7,
+    49.7
+   ]
+  },
+  {
+   "world": 185,
+   "weather": "bad",
+   "wind_knots": 10.7,
+   "gust_knots": 5.9,
+   "payload_kg": 0.38,
+   "result": "arrived",
+   "time_s": 195.1,
+   "plans": 8,
+   "direct_m": 329,
+   "flown_m": 351,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    185.7,
+    -13.6,
+    49.0
+   ]
+  },
+  {
+   "world": 186,
+   "weather": "bad",
+   "wind_knots": 12.7,
+   "gust_knots": 3.4,
+   "payload_kg": 0.72,
+   "result": "arrived",
+   "time_s": 154.2,
+   "plans": 1,
+   "direct_m": 196,
+   "flown_m": 216,
+   "mean_acceleration_m_s2": 0.17,
+   "end_m": [
+    44.6,
+    -18.7,
+    56.0
+   ]
+  },
+  {
+   "world": 187,
+   "weather": "bad",
+   "wind_knots": 7.0,
+   "gust_knots": 5.3,
+   "payload_kg": 0.3,
+   "result": "arrived",
+   "time_s": 159.5,
+   "plans": 7,
+   "direct_m": 248,
+   "flown_m": 273,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    98.7,
+    7.4,
+    39.1
+   ]
+  },
+  {
+   "world": 188,
+   "weather": "bad",
+   "wind_knots": 14.4,
+   "gust_knots": 7.0,
+   "payload_kg": 0.61,
+   "result": "arrived",
+   "time_s": 198.4,
+   "plans": 8,
+   "direct_m": 291,
+   "flown_m": 317,
+   "mean_acceleration_m_s2": 0.29,
+   "end_m": [
+    107.6,
+    -10.9,
+    16.9
+   ]
+  },
+  {
+   "world": 189,
+   "weather": "bad",
+   "wind_knots": 2.8,
+   "gust_knots": 0.8,
+   "payload_kg": 0.83,
+   "result": "arrived",
+   "time_s": 151.5,
+   "plans": 4,
+   "direct_m": 247,
+   "flown_m": 274,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    59.8,
+    13.6,
+    66.7
+   ]
+  },
+  {
+   "world": 190,
+   "weather": "bad",
+   "wind_knots": 1.7,
+   "gust_knots": 9.1,
+   "payload_kg": 0.65,
+   "result": "arrived",
+   "time_s": 218.3,
+   "plans": 7,
+   "direct_m": 325,
+   "flown_m": 361,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    143.7,
+    -42.9,
+    51.5
+   ]
+  },
+  {
+   "world": 191,
+   "weather": "bad",
+   "wind_knots": 15.9,
+   "gust_knots": 1.6,
+   "payload_kg": 0.4,
+   "result": "arrived",
+   "time_s": 196.4,
+   "plans": 3,
+   "direct_m": 289,
+   "flown_m": 308,
+   "mean_acceleration_m_s2": 0.21,
+   "end_m": [
+    108.5,
+    76.0,
+    60.0
+   ]
+  },
+  {
+   "world": 192,
+   "weather": "bad",
+   "wind_knots": 12.1,
+   "gust_knots": 3.3,
+   "payload_kg": 0.09,
+   "result": "arrived",
+   "time_s": 171.0,
+   "plans": 3,
+   "direct_m": 263,
+   "flown_m": 287,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    120.6,
+    59.0,
+    12.7
+   ]
+  },
+  {
+   "world": 193,
+   "weather": "bad",
+   "wind_knots": 5.0,
+   "gust_knots": 4.9,
+   "payload_kg": 0.13,
+   "result": "arrived",
+   "time_s": 142.1,
+   "plans": 3,
+   "direct_m": 245,
+   "flown_m": 263,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    103.6,
+    -2.7,
+    54.6
+   ]
+  },
+  {
+   "world": 194,
+   "weather": "bad",
+   "wind_knots": 17.3,
+   "gust_knots": 8.1,
+   "payload_kg": 0.48,
+   "result": "arrived",
+   "time_s": 208.9,
+   "plans": 2,
+   "direct_m": 359,
+   "flown_m": 394,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    165.6,
+    72.0,
+    39.3
+   ]
+  },
+  {
+   "world": 195,
+   "weather": "bad",
+   "wind_knots": 1.7,
+   "gust_knots": 3.8,
+   "payload_kg": 0.3,
+   "result": "arrived",
+   "time_s": 126.9,
+   "plans": 6,
+   "direct_m": 189,
+   "flown_m": 206,
+   "mean_acceleration_m_s2": 0.27,
+   "end_m": [
+    70.7,
+    -81.1,
+    38.6
+   ]
+  },
+  {
+   "world": 196,
+   "weather": "bad",
+   "wind_knots": 14.5,
+   "gust_knots": 1.9,
+   "payload_kg": 0.11,
+   "result": "arrived",
+   "time_s": 228.0,
+   "plans": 5,
+   "direct_m": 271,
+   "flown_m": 310,
+   "mean_acceleration_m_s2": 0.23,
+   "end_m": [
+    123.8,
+    -19.5,
+    59.0
+   ]
+  },
+  {
+   "world": 197,
+   "weather": "bad",
+   "wind_knots": 15.7,
+   "gust_knots": 4.5,
+   "payload_kg": 0.57,
+   "result": "arrived",
+   "time_s": 154.7,
+   "plans": 4,
+   "direct_m": 246,
+   "flown_m": 269,
+   "mean_acceleration_m_s2": 0.25,
+   "end_m": [
+    132.7,
+    90.4,
+    39.6
+   ]
+  },
+  {
+   "world": 198,
+   "weather": "bad",
+   "wind_knots": 16.4,
+   "gust_knots": 9.7,
+   "payload_kg": 0.57,
+   "result": "arrived",
+   "time_s": 214.5,
+   "plans": 13,
+   "direct_m": 286,
+   "flown_m": 314,
+   "mean_acceleration_m_s2": 0.3,
+   "end_m": [
+    173.6,
+    -79.7,
+    58.9
+   ]
+  },
+  {
+   "world": 199,
+   "weather": "bad",
+   "wind_knots": 12.1,
+   "gust_knots": 6.7,
+   "payload_kg": 0.13,
+   "result": "arrived",
+   "time_s": 141.5,
+   "plans": 4,
+   "direct_m": 208,
+   "flown_m": 228,
+   "mean_acceleration_m_s2": 0.31,
+   "end_m": [
+    106.6,
+    -6.8,
+    60.8
+   ]
+  }
+ ]
+}

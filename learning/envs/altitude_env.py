@@ -13,7 +13,7 @@ CEILING_M = 12.0  # a flight above this height is cut off, otherwise a beginner 
 HOVER_THRUST_N = 3.2495625  # per motor
 MAX_THRUST_N = 13.0  # per motor, the limit of the X2 motors
 
-SCENE_PATH = Path(__file__).parent.parent / "assets" / "skydio_x2" / "scene.xml"
+SCENE_PATH = Path(__file__).parent.parent.parent / "assets" / "skydio_x2" / "scene.xml"
 
 
 class AltitudeEnv(gym.Env):

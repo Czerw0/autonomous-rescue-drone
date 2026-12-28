@@ -19,9 +19,9 @@ import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_util import make_vec_env
 
-sys.path.append(str(Path(__file__).parent.parent))  # point_env.py is one folder up
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
 from live_preview import Progress
-from point_env import START_HEIGHT_M, PointEnv
+from envs.point_env import START_HEIGHT_M, PointEnv
 
 # "best" continues the best earlier run (Karol's rule): training 0 from its seed 0, and so on. None trains from zero.
 # The name of a run continues that run. The old files stay, the result is saved under a new name.

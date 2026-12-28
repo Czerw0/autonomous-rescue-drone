@@ -18,10 +18,10 @@ import numpy as np
 import torch
 from stable_baselines3 import PPO
 
-sys.path.append(str(Path(__file__).parent.parent))  # point_env.py is one folder up
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
 from live_preview import draw_route
-from point_env import START_HEIGHT_M, PointEnv
-from route_env import CHECKPOINT_RADIUS_M, FINAL_RADIUS_M, MAX_CLIMB_M, MAX_STEP_M, MAX_TURN_DEG, MIN_STEP_M, TARGETS, closest_approach_m, random_route
+from envs.point_env import START_HEIGHT_M, PointEnv
+from envs.route_env import CHECKPOINT_RADIUS_M, FINAL_RADIUS_M, MAX_CLIMB_M, MAX_STEP_M, MAX_TURN_DEG, MIN_STEP_M, TARGETS, closest_approach_m, random_route
 
 NETWORKS = "s4_02_fly_to_point_20261226_174012"
 NETWORK_SEEDS = [0, 1, 2]

@@ -15,8 +15,8 @@ import numpy as np
 import torch
 from stable_baselines3 import PPO
 
-sys.path.append(str(Path(__file__).parent.parent))  # altitude_env.py is one folder up
-from altitude_env import AltitudeEnv
+sys.path.append(str(Path(__file__).parent.parent))  # the folder envs is one folder up
+from envs.altitude_env import AltitudeEnv
 from live_preview import Progress, watch
 
 START_FROM = None  # None starts from zero, a path inside the learning folder continues a saved network (fine-tuning)
